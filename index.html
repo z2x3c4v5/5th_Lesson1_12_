@@ -47,15 +47,15 @@
                display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
   .unit .num b { font-size: 1.6rem; }
   .unit .num small { font-size: .68rem; font-weight: 700; margin-top: 3px; opacity: .9; }
-  .unit .ko { margin: 0; font-size: 1.22rem; font-weight: 800; line-height: 1.3; }
-  .unit .en { margin: 2px 0 0; font-size: .98rem; color: var(--muted); font-weight: 600; }
+  .unit .title-en { margin: 0; font-size: 1.25rem; font-weight: 800; line-height: 1.3; }
   .unit .emoji { margin-left: auto; font-size: 2rem; }
 
   .unit .body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-  .expr { margin: 0; padding: 10px 12px; border-radius: 12px; background: #faf9f6; border: 1px dashed var(--line);
-          font-size: .98rem; }
+  .expr { display: flex; flex-direction: column; gap: 6px; }
+  .expr p { margin: 0; padding: 8px 12px; border-radius: 12px; background: #faf9f6; border-left: 4px solid var(--c); font-size: .98rem; }
   .expr .q { display: block; font-weight: 700; }
   .expr .a { display: block; color: var(--muted); }
+  .expr .title, .sheets .title { font-size: .88rem; font-weight: 800; color: var(--muted); }
 
   .open { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px;
           border-radius: 14px; background: var(--c); color: #fff; text-decoration: none; font-weight: 800;
@@ -64,16 +64,17 @@
   .open .arrow { font-size: 1.2rem; }
 
   .sheets { display: flex; flex-direction: column; gap: 8px; }
-  .sheets .title { font-size: .88rem; font-weight: 800; color: var(--muted); }
   .dl { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 12px; border-radius: 12px;
         border: 2px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 700; font-size: .98rem; }
   .dl:hover, .dl:focus-visible { border-color: var(--c); background: var(--soft); outline: none; }
-  .dl .name { flex: 1; }
+  .dl .kind { font-size: 1.2rem; }
+  .dl .name { flex: 1; line-height: 1.3; }
+  .dl .name small { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); }
   .dl .type { flex: none; font-size: .78rem; font-weight: 800; padding: 3px 8px; border-radius: 8px;
               background: var(--soft); color: var(--c); }
 
   .unit.off { --c: #a9aeb5; --soft: #f0f1f3; }
-  .unit.off .ko { color: var(--muted); }
+  .unit.off .title-en { color: var(--muted); }
   .soon { margin: auto 0 0; min-height: 54px; display: flex; align-items: center; justify-content: center;
           border-radius: 14px; border: 2px dashed #d2d5da; color: #8a9098; font-weight: 800; }
 
@@ -103,7 +104,7 @@
   <ul class="how">
     <li>① 위에서 <b>단원 번호</b>를 누르면 그 단원으로 이동해요.</li>
     <li>② <b>웹 앱 열기</b>를 누르면 새 창에서 열려요.</li>
-    <li>③ <b>워크시트</b>는 눌러서 내려받아요.</li>
+    <li>③ <b>워크시트</b>는 눌러서 내려받아요. (🗣️ 말하기 활동 · ✍️ 쓰고 공유하기 · 📱 웹 앱 연계)</li>
   </ul>
 </header>
 
@@ -128,46 +129,77 @@
 const GH = 'https://z2x3c4v5.github.io/';
 
 const UNITS = [
-  { no: 1,  emoji: '🌏', ko: '어디에서 왔니?',        en: 'Where are you from?',
-    q: 'Where are you from?',          a: "I'm from Korea.",
-    color: '#d9485f', app: 'https://gemini.google.com/share/b1f0b671c126', sheets: [] },
-  { no: 2,  emoji: '✂️', ko: '이것들은 무엇이니?',     en: 'What are these?',
-    q: 'What are these?',              a: "They're scissors.",
-    color: '#e8590c', app: 'https://gemini.google.com/share/379f28967332', sheets: [] },
-  { no: 3,  emoji: '🚲', ko: '~해도 되니?',            en: 'Can I ride a bike?',
-    q: 'Can I ride a bike?',           a: "Yes, you can. / No, you can't.",
-    color: '#c08a00', app: 'https://gemini.google.com/share/ccba1088d40e', sheets: [] },
-  { no: 4,  emoji: '✏️', ko: '누구의 것이니?',         en: 'Whose pencil case is this?',
-    q: 'Whose pencil case is this?',   a: "It's mine. / It's Tom's.",
-    color: '#2b8a3e', app: 'https://gemini.google.com/share/6a72d1885dd0', sheets: [] },
-  { no: 5,  emoji: '🏊', ko: '함께 ~하자!',            en: "Let's go swimming.",
-    q: "Let's go swimming.",           a: "Sounds good. / Sorry, I can't.",
-    color: '#0c8599', app: GH + '5th-grade_Let-s_/', sheets: [] },
-  { no: 6,  emoji: '☀️', ko: '여름방학에 무엇을 할 거니?', en: 'What will you do this summer?',
-    q: 'What will you do this summer?', a: "I'll grow tomatoes.",
-    color: '#1971c2', app: GH + '5th_My-summer-vacation/', sheets: [] },
-  { no: 7,  emoji: '🏀', ko: '어제 무엇을 했니?',      en: 'What did you do yesterday?',
-    q: 'What did you do yesterday?',   a: 'I played basketball.',
-    color: '#5f3dc4', app: GH + '5th_Past_Tense_Practice/',
+  { no: 1, emoji: '🌏', title: 'Where Are You From?', color: '#d9485f',
+    app: 'https://gemini.google.com/share/b1f0b671c126',
+    expr: [['Where are you from?', "I'm from Korea."], ['Nice to meet you.', 'Nice to meet you, too.']],
     sheets: [
-      { name: '과거형 학습지 (1~3장)', file: 'worksheets/07_과거형_학습지.docx' },
-      { name: '과거형 평가지 (A·B)',  file: 'worksheets/07_과거형_평가지_A_B.docx' },
+      { kind: 'talk',  name: 'Where are you from? 말하기 활동지', drive: '1CdWpitSiAQXaIFeKMKsX_g3peYw0w-5D' },
+      { kind: 'share', name: '나의 AI 친구 소개하기',            drive: '1u72kxhHUqGUph-Et41zQwxq-H8Gip1sG' },
     ] },
-  { no: 8,  emoji: '🍕', ko: '무엇을 먹고 싶니?',      en: 'What would you like?',
-    q: 'What would you like?',         a: "I'd like pizza, please.",
-    color: '#ae3ec9', app: GH + 'K_FOOD_INTRODUCTION/', sheets: [] },
-  { no: 9,  emoji: '🛍️', ko: '얼마예요?',              en: 'How much are the socks?',
-    q: 'How much are the socks?',      a: "They're ten thousand won.",
-    color: '#c2255c', app: GH + 'K_ITMES/', sheets: [] },
-  { no: 10, emoji: '⏰', ko: '몇 시에 하니?',          en: 'What time do you get up?',
-    q: 'What time do you get up?',     a: 'I get up at seven.',
-    color: '#364fc7', app: GH + '5th_What_Time_Do_You/',
+  { no: 2, emoji: '✂️', title: 'What Are These?', color: '#e8590c',
+    app: 'https://gemini.google.com/share/379f28967332',
+    expr: [['What are these?', "They're scissors."], ['What are those?', "They're maps."]],
     sheets: [
-      { name: '요일별 하루 일과 활동지', file: 'worksheets/10_요일별_하루일과_활동지.hwpx' },
-      { name: '활동지 미리보기',        file: 'worksheets/10_활동지_미리보기.png' },
+      { kind: 'talk',  name: 'What are these? 말하기 활동지', drive: '1Gw4tK_KaKXzT23y09ayiuQSnUrbOFWnw' },
+      { kind: 'share', name: '내 물건 친구들에게 소개하기',    drive: '1HsQQhTBKTNpVD2wCTGr68W2FeMXFDBOS' },
     ] },
-  { no: 11, emoji: '', ko: '준비 중이에요', en: '', app: '', sheets: [] },
-  { no: 12, emoji: '', ko: '준비 중이에요', en: '', app: '', sheets: [] },
+  { no: 3, emoji: '📷', title: 'Can I Take Pictures?', color: '#c08a00',
+    app: 'https://gemini.google.com/share/ccba1088d40e',
+    expr: [['Can I take pictures?', 'Yes, you can.'], ['Can I eat here?', "No, you can't."]],
+    sheets: [
+      { kind: 'talk',  name: 'Can I take pictures? 서베이',  drive: '1FAa_v6jNkBzWEnYrlZ0spIKM4g5jYJoL' },
+      { kind: 'share', name: '부산의 공공장소 소개하기',       drive: '12dWeet_UOj7yQNi4Dod11rksQhqbntd0' },
+    ] },
+  { no: 4, emoji: '✏️', title: 'Whose Pen Is This?', color: '#2b8a3e',
+    app: 'https://gemini.google.com/share/6a72d1885dd0',
+    expr: [['Whose pen is this?', "It's mine."], ['Whose bag is that?', "It's Eric's."]],
+    sheets: [
+      { kind: 'talk',  name: 'Whose pen is this? 말하기 활동지', drive: '1w6NF0-N-EyRuSCU9OpFcaNs52q3rcimr' },
+      { kind: 'share', name: '우리나라 주요 인물과 물건 소개하기', drive: '1AgxHFv9HS0TQDFOXtskk0bDRjHjVzIRA' },
+    ] },
+  { no: 5, emoji: '🛍️', title: "Let's Go Shopping", color: '#0c8599',
+    app: GH + '5th-grade_Let-s_/',
+    expr: [["Let's go shopping.", 'Sounds good.'], ["Let's play a board game.", "Sorry, I can't."]],
+    sheets: [
+      { kind: 'talk',  name: "Let's go shopping 말하기 활동지", drive: '1n8ljZdcgJpKAirtHbsZKr8Jq5326Lo2O' },
+      { kind: 'talk',  name: '다양한 활동 제안하기 서베이',      drive: '17cUTVsQpVklrGCWm-y-NS7nsxbFXNWOP' },
+    ] },
+  { no: 6, emoji: '☀️', title: 'What Will You Do This Summer?', color: '#1971c2',
+    app: GH + '5th_My-summer-vacation/',
+    expr: [['What will you do this summer?', "I'll grow tomatoes."], ['What will you do this summer?', "I'll visit my grandpa."]],
+    sheets: [
+      { kind: 'talk',  name: 'What will you do? 말하기 활동지', drive: '1g5_-C3iHKzjJTK1bdHwu8TElsWLFX_Za' },
+      { kind: 'share', name: '나의 여름방학 계획 공유하기',      drive: '1y083N_DjLZc_SOrF6SMp2KZC3Pbc9k5U' },
+    ] },
+  { no: 7, emoji: '🏀', title: 'What Did You Do Yesterday?', color: '#5f3dc4',
+    app: GH + '5th_Past_Tense_Practice/',
+    expr: [['What did you do yesterday?', 'I played basketball.'], ['How was your weekend?', 'It was great. I went to a festival.']],
+    sheets: [
+      { kind: 'app', name: '과거형 학습지 (1~3장)', file: 'worksheets/07_과거형_학습지.docx' },
+      { kind: 'app', name: '과거형 평가지 (A·B)',  file: 'worksheets/07_과거형_평가지_A_B.docx' },
+    ] },
+  { no: 8, emoji: '🍕', title: 'What Would You Like?', color: '#ae3ec9',
+    app: GH + 'K_FOOD_INTRODUCTION/',
+    expr: [['What would you like?', "I'd like pizza, please."], ['Do you want some more?', 'Yes, please. / No, thanks.']],
+    sheets: [
+      { kind: 'app', name: 'K-Food 소개하기 워크시트', drive: '1TcFcRJbLMML4uEGszHWu01EvlKp8nT6c' },
+    ] },
+  { no: 9, emoji: '🧦', title: 'How Much Are the Socks?', color: '#c2255c',
+    app: GH + 'K_ITMES/',
+    expr: [['How much are the socks?', "They're ten thousand won."], ['What color do you want?', 'I want red, please.']],
+    sheets: [
+      { kind: 'talk', name: 'How much? 말하기·쓰기 활동지', drive: '1sJddXOaNsBkcRxMhPxrUrbyeh4bAaTft' },
+      { kind: 'app',  name: 'K-Item 쇼핑 워크시트',         drive: '1uYbpqTv9HYhew_lhxzCJFFrA0Qx_KieT' },
+    ] },
+  { no: 10, emoji: '⏰', title: 'What Time Do You Get Up?', color: '#364fc7',
+    app: GH + '5th_What_Time_Do_You/',
+    expr: [['What time do you get up?', 'I get up at seven.'], ['What time do you go to bed?', 'I go to bed at ten.']],
+    sheets: [
+      { kind: 'talk', name: '하루 일과 인포메이션 갭',   drive: '1I7WTX5aKBrD8b_ZoxHrbjxgZqf-tx_KM' },
+      { kind: 'app',  name: '요일별 하루 일과 활동지',   drive: '1viRMgqQ8ksSeJj7Mt20BknP1JDWWNpp5' },
+    ] },
+  { no: 11, title: '', app: '', expr: [], sheets: [] },
+  { no: 12, title: '', app: '', expr: [], sheets: [] },
 ];
 
 const REVIEWS = [
@@ -182,23 +214,39 @@ const TYPE = { hwpx: '한글', hwp: '한글', docx: '워드', doc: '워드', pdf
 const fileType = (f) => TYPE[f.split('.').pop().toLowerCase()] || '파일';
 const soft = (hex) => `color-mix(in srgb, ${hex} 12%, white)`;
 
+const KIND = {
+  talk:  ['🗣️', '말하기 활동'],   // Survey · Information Gap
+  share: ['✍️', '쓰고 공유하기'],
+  app:   ['📱', '웹 앱 연계'],
+};
+const sheetHref = (s) => s.drive ? `https://drive.google.com/uc?export=download&id=${encodeURIComponent(s.drive)}` : s.file;
+const sheetType = (s) => s.drive ? '한글' : fileType(s.file);
+
 function unitCard(u) {
   const ready = !!u.app;
   const style = ready ? `--c:${u.color};--soft:${soft(u.color)}` : '';
+  const expr = u.expr.length
+    ? `<div class="expr"><div class="title">💬 주요 표현</div>${u.expr.map(([q, a]) =>
+        `<p><span class="q">${esc(q)}</span><span class="a">${esc(a)}</span></p>`).join('')}</div>`
+    : '';
   const sheets = u.sheets.length
-    ? `<div class="sheets"><div class="title">📄 워크시트 내려받기</div>${u.sheets.map((s) =>
-        `<a class="dl" href="${esc(s.file)}" download><span class="name">${esc(s.name)}</span><span class="type">${fileType(s.file)}</span></a>`).join('')}</div>`
+    ? `<div class="sheets"><div class="title">📄 워크시트</div>${u.sheets.map((s) => {
+        const [icon, label] = KIND[s.kind] || ['📄', '워크시트'];
+        return `<a class="dl" href="${esc(sheetHref(s))}" ${s.drive ? 'target="_blank" rel="noopener"' : 'download'}>
+          <span class="kind" title="${label}" aria-hidden="true">${icon}</span>
+          <span class="name">${esc(s.name)}<small>${label}</small></span>
+          <span class="type">${sheetType(s)}</span></a>`; }).join('')}</div>`
     : '';
   return `<section class="unit${ready ? '' : ' off'}" id="u${u.no}" style="${style}" aria-labelledby="t${u.no}">
     <div class="top">
       <div class="num"><b>${u.no}</b><small>단원</small></div>
-      <div><p class="ko" id="t${u.no}">${esc(u.ko)}</p>${u.en ? `<p class="en">${esc(u.en)}</p>` : ''}</div>
+      <p class="title-en" id="t${u.no}">${u.title ? esc(u.title) : '준비 중'}</p>
       ${u.emoji ? `<div class="emoji" aria-hidden="true">${u.emoji}</div>` : ''}
     </div>
     <div class="body">
-      ${ready ? `<p class="expr"><span class="q">Q. ${esc(u.q)}</span><span class="a">A. ${esc(u.a)}</span></p>
-      <a class="open" href="${esc(u.app)}" target="_blank" rel="noopener">웹 앱 열기 <span class="arrow" aria-hidden="true">→</span></a>`
-      : `<div class="soon">곧 만나요!</div>`}
+      ${ready ? `<a class="open" href="${esc(u.app)}" target="_blank" rel="noopener">웹 앱 열기 <span class="arrow" aria-hidden="true">→</span></a>`
+              : `<div class="soon">곧 만나요!</div>`}
+      ${expr}
       ${sheets}
     </div>
   </section>`;
