@@ -63,7 +63,7 @@
   <div class="grid" id="extras"></div>
 </main>
 <footer>
-  배지 뜻 — <span class="badge ok">확인됨</span> 주소가 실제로 열리는 것을 확인함 ·
+  배지 뜻 — <span class="badge ok">확인됨</span> 선생님이 알려 주신(확인한) 주소 ·
   <span class="badge check">주소 확인</span> 저장소 이름으로 추정한 주소 ·
   <span class="badge todo">준비 중</span> 아직 링크·파일 없음
 </footer>
@@ -78,16 +78,16 @@ const GH = 'https://z2x3c4v5.github.io/';
 
 const UNITS = [
   { no: 1, title: 'Where are you from?', expr: "Where are you from? — I'm from Korea.",
-    apps: [{ name: '1단원 웹 앱 (Gemini 캔버스)', url: '', note: '패들렛 2022학년 게시물의 링크를 넣어 주세요', status: 'todo' }],
+    apps: [{ name: '1단원 웹 앱 (Gemini 캔버스)', url: 'https://gemini.google.com/share/b1f0b671c126', note: 'Gemini 공유 링크', status: 'ok' }],
     sheets: [] },
   { no: 2, title: 'What are these?', expr: "What are these/those? — They're scissors.",
-    apps: [{ name: '2단원 웹 앱 (Gemini 캔버스)', url: '', note: '패들렛 2022학년 게시물의 링크를 넣어 주세요', status: 'todo' }],
+    apps: [{ name: '2단원 웹 앱 (Gemini 캔버스)', url: 'https://gemini.google.com/share/379f28967332', note: 'Gemini 공유 링크', status: 'ok' }],
     sheets: [] },
   { no: 3, title: 'Can I ride a bike?', expr: "Can I ~? — Yes, you can. / No, you can't.",
-    apps: [{ name: '3단원 웹 앱 (Gemini 캔버스)', url: '', note: '패들렛 2022학년 게시물의 링크를 넣어 주세요', status: 'todo' }],
+    apps: [{ name: '3단원 웹 앱 (Gemini 캔버스)', url: 'https://gemini.google.com/share/ccba1088d40e', note: 'Gemini 공유 링크', status: 'ok' }],
     sheets: [] },
   { no: 4, title: 'Whose pencil case is this?', expr: "Whose ~ is this? — It's mine. / It's Tom's.",
-    apps: [{ name: '4단원 웹 앱 (Gemini 캔버스)', url: '', note: '패들렛 2022학년 게시물의 링크를 넣어 주세요', status: 'todo' }],
+    apps: [{ name: '4단원 웹 앱 (Gemini 캔버스)', url: 'https://gemini.google.com/share/6a72d1885dd0', note: 'Gemini 공유 링크', status: 'ok' }],
     sheets: [] },
   { no: 5, title: "Let's go swimming", expr: "Let's ~. — Sounds good. / Sorry, but I'm busy.",
     apps: [{ name: "Let's ~ 권유하기 · 듣고 따라 말하기", url: GH + '5th-grade_Let-s_/', note: '권유 문장 25개 × 3난이도', status: 'check' }],
@@ -105,12 +105,11 @@ const UNITS = [
       { name: '과거형 평가지 A·B', file: 'worksheets/07_과거형_평가지_A_B.docx' },
     ] },
   { no: 8, title: 'What would you like?', expr: "What would you like? — I'd like pizza, please.",
-    apps: [{ name: '냠냠 영어 식당', url: 'https://claude.ai/artifact/DT4cXLWQCdMpHKqjPFUThG', note: '지금은 선생님 계정에서만 열림 → 공유 설정 필요', status: 'check' }],
+    apps: [{ name: 'K-Food Introduction', url: GH + 'K_FOOD_INTRODUCTION/', note: '음식 소개 · 주문하기', status: 'ok' }],
     sheets: [] },
   { no: 9, title: 'How much are the socks?', expr: "How much are the ~? — They're ten thousand won.",
     apps: [
-      { name: 'Pairs Shopping Korea', url: 'https://claude.ai/artifact/SNUawYGhhkqNV99WjsuQwU', note: '지금은 선생님 계정에서만 열림 → 공유 설정 필요', status: 'check' },
-      { name: '부산 K-Items Shop', url: 'https://claude.ai/artifact/S2cE7cQZQuHf2tivsy16r4', note: '지금은 선생님 계정에서만 열림 → 공유 설정 필요', status: 'check' },
+      { name: '부산 K-Items Shop', url: GH + 'K_ITMES/', note: 'How much are the ___? 물건 사기', status: 'ok' },
     ],
     sheets: [] },
   { no: 10, title: 'What time do you get up?', expr: 'What time do you ~ on Monday? — I ~ at seven.',
