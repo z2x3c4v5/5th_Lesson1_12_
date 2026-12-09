@@ -47,7 +47,8 @@
   .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
   .chip { align-self: flex-start; font-size: .8rem; font-weight: 800; color: var(--accent-dark);
           background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; }
-  .unit h3 { margin: -6px 0 0; font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.25; }
+  .unit h3 { margin: -6px 0 0; font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.25;
+    min-height: 2.5em; /* 제목이 한 줄이든 두 줄이든 두 줄 높이를 잡아 버튼 위치를 맞춤 */ }
 
   .open { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 14px;
           background: var(--accent); color: #fff; text-decoration: none; font-weight: 800; font-size: 1.08rem; }
