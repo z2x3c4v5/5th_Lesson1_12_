@@ -4,31 +4,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>5학년 영어 단원별 웹 앱 · 워크시트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #fff8ef; --card: #ffffff; --ink: #2b2b2b; --muted: #7a7068; --line: #efe3d3;
+    --display: "Jua", "Noto Sans KR", sans-serif;
     --accent: #ff8a3d; --accent-dark: #e8701f; --accent-soft: #fff1e4;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55; font-size: 17px;
-         font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; }
+         font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; }
 
-  header { text-align: center; padding: 36px 20px 8px; }
-  h1 { margin: 0; font-size: 2rem; font-weight: 800; }
-  .sub { margin: 6px 0 0; color: var(--muted); }
+  header { text-align: center; padding: 40px 20px 6px; }
+  .badge { display: inline-block; margin-bottom: 10px; padding: 5px 14px; border-radius: 999px; background: var(--card);
+           border: 2px solid var(--line); font-size: .88rem; font-weight: 700; color: var(--muted); }
+  h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 2.6rem; line-height: 1.2; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .sub { margin: 10px 0 0; color: var(--muted); font-size: 1.02rem; }
 
   nav { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 14px 0 12px; }
   nav .inner { max-width: 1120px; margin: 0 auto; padding: 0 20px; display: flex; gap: 8px; justify-content: center;
                flex-wrap: wrap; }
-  nav a { min-width: 46px; height: 42px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center;
+  nav a { font-family: var(--display); font-weight: 400; font-size: 1.1rem; min-width: 46px; height: 42px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center;
           border-radius: 999px; background: var(--card); border: 2px solid var(--line); color: var(--ink);
           text-decoration: none; font-weight: 800; }
   nav a:hover, nav a:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; outline: none; }
   nav a.off { color: #c4b8aa; pointer-events: none; }
 
   main { max-width: 1120px; margin: 0 auto; padding: 8px 20px 24px; }
-  h2 { margin: 28px 0 14px; font-size: 1.3rem; font-weight: 800; }
+  h2 { margin: 40px 0 14px; font-family: var(--display); font-weight: 400; font-size: 1.7rem; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
 
   .unit { background: var(--card); border: 2px solid var(--line); border-radius: 18px; overflow: hidden;
@@ -40,7 +47,7 @@
   .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
   .chip { align-self: flex-start; font-size: .8rem; font-weight: 800; color: var(--accent-dark);
           background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; }
-  .unit h3 { margin: -6px 0 0; font-size: 1.3rem; font-weight: 800; line-height: 1.3; }
+  .unit h3 { margin: -6px 0 0; font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.25; }
 
   .open { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 14px;
           background: var(--accent); color: #fff; text-decoration: none; font-weight: 800; font-size: 1.08rem; }
@@ -64,23 +71,29 @@
   .dl .get { flex: none; font-size: .82rem; font-weight: 800; color: var(--accent-dark); }
 
   .unit.off { background: transparent; border-style: dashed; }
-  .unit.off .pic { display: flex; align-items: center; justify-content: center; color: #c4b8aa; font-weight: 800; font-size: 2.4rem; background: #fbf1e5; }
+  .unit.off .pic { display: flex; align-items: center; justify-content: center; color: #c4b8aa; font-family: var(--display); font-size: 2.4rem; background: #fbf1e5; }
   .unit.off h3 { color: #b3a79a; }
   .soon { margin: auto 0 0; color: #b3a79a; }
 
-  .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-  .game { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 16px; background: var(--card);
+  .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .game { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: var(--card);
           border: 2px solid var(--line); text-decoration: none; color: var(--ink); }
   .game:hover, .game:focus-visible { border-color: var(--accent); outline: none; }
-  .game b { display: block; font-size: 1.08rem; }
-  .game span { color: var(--muted); font-size: .92rem; }
-  .game .go { margin-left: auto; flex: none; font-weight: 800; color: var(--accent-dark); }
+  .gpic { display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+  .gpic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
+  .game:hover .gpic img { transform: scale(1.03); }
+  .gbody { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px 16px; }
+  .gbody b { font-family: var(--display); font-weight: 400; font-size: 1.3rem; }
+  .gbody span { color: var(--muted); font-size: .95rem; }
+  .gbody .go { margin-top: 10px; display: flex; align-items: center; justify-content: center; min-height: 46px;
+               border-radius: 14px; border: 2px solid var(--accent); color: var(--accent-dark); font-weight: 800; }
+  .game:hover .go { background: var(--accent); color: #fff; }
 
   footer { text-align: center; margin: 28px auto 44px; padding: 0 20px; color: var(--muted); font-size: .9rem; }
 
   @media (max-width: 560px) {
     body { font-size: 16px; }
-    h1 { font-size: 1.55rem; }
+    h1 { font-size: 2rem; }
     nav .inner { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
     .grid, .games { grid-template-columns: 1fr; }
   }
@@ -89,8 +102,9 @@
 </head>
 <body>
 <header>
-  <h1>5학년 영어 단원별 웹 앱</h1>
-  <p class="sub">천재교육(함순애) · 그림이나 버튼을 누르면 웹 앱이 열려요</p>
+  <span class="badge">천재교육(함순애) · 5학년 영어</span>
+  <h1>단원별 <em>웹 앱</em> 모음</h1>
+  <p class="sub">그림이나 <b>웹 앱 열기</b>를 누르면 새 창에서 열려요. 워크시트는 바로 내려받을 수 있어요.</p>
 </header>
 
 <nav aria-label="단원 바로가기"><div class="inner" id="nav"></div></nav>
@@ -156,7 +170,7 @@ const UNITS = [
       { kind: 'share', name: '나의 여름방학 계획 공유하기',      file: 'worksheets/06단원_나의 여름방학 계획 공유하기.hwpx' },
     ] },
   { no: 7, title: 'What Did You Do Yesterday?',
-    app: GH + '5th_Past_Tense_Practice/',
+    app: 'https://5th-past-tense-practice.vercel.app/',
     expr: [['What did you do yesterday?', 'I played basketball.'], ['How was your weekend?', 'It was great. I went to a festival.']],
     sheets: [
       { kind: 'app', name: '과거형 학습지 (1~3장)', file: 'worksheets/07단원_과거형 학습지.docx' },
@@ -187,9 +201,9 @@ const UNITS = [
 ];
 
 const REVIEWS = [
-  { name: '1~4단원 복습 보드게임', desc: '1·2·3·4단원 표현',           url: GH + '5th_1_4_Review/' },
-  { name: '1~6단원 복습 보드게임', desc: '단원을 골라 시작 · 쓰기 포함', url: GH + '5th_1_6_Review/' },
-  { name: '7~9단원 복습 보드게임', desc: '어제 한 일 · 음식 주문 · 물건 사기', url: GH + '5th_Review_7_9/' },
+  { img: 'images/review_1_4.jpg', name: '1~4단원 복습 보드게임', desc: '1·2·3·4단원 표현',           url: GH + '5th_1_4_Review/' },
+  { img: 'images/review_1_6.jpg', name: '1~6단원 복습 보드게임', desc: '단원을 골라 시작 · 쓰기 포함', url: GH + '5th_1_6_Review/' },
+  { img: 'images/review_7_9.jpg', name: '7~9단원 복습 보드게임', desc: '어제 한 일 · 음식 주문 · 물건 사기', url: GH + '5th_Review_7_9/' },
 ];
 
 /* ---------------- 아래는 화면을 그리는 코드 ---------------- */
@@ -228,7 +242,8 @@ function unitCard(u) {
 
 function gameRow(g) {
   return `<a class="game" href="${esc(g.url)}" target="_blank" rel="noopener">
-    <div><b>${esc(g.name)}</b><span>${esc(g.desc)}</span></div><span class="go">열기</span></a>`;
+    <span class="gpic"><img src="${esc(g.img)}" alt="" loading="lazy"></span>
+    <span class="gbody"><b>${esc(g.name)}</b><span>${esc(g.desc)}</span><span class="go">게임 열기</span></span></a>`;
 }
 
 document.getElementById('units').innerHTML = UNITS.map(unitCard).join('');
