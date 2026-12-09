@@ -3,166 +3,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>5학년 영어 단원별 웹 앱 · 워크시트 모음</title>
+<title>5학년 영어 단원별 웹 앱 · 워크시트</title>
 <style>
   :root {
-    --bg: #f7f5ef; --card: #ffffff; --ink: #23262b; --muted: #6b7078;
-    --line: #e4e0d6; --accent: #2f6f4f; --accent-soft: #e5f1ea;
-    --warn: #9a6a00; --warn-soft: #fdf3dc; --todo: #8a8f98; --todo-soft: #eef0f2;
+    --bg: #f6f4ee; --card: #ffffff; --ink: #1f2328; --muted: #5d636b; --line: #e3dfd4;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-         background: var(--bg); color: var(--ink); line-height: 1.5; }
-  header { padding: 28px 20px 12px; max-width: 1100px; margin: 0 auto; }
-  h1 { margin: 0 0 4px; font-size: 1.7rem; }
-  header p { margin: 0; color: var(--muted); }
-  nav { position: sticky; top: 0; z-index: 5; background: rgba(247,245,239,.95); backdrop-filter: blur(4px);
-        border-bottom: 1px solid var(--line); }
-  nav .inner { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 6px; flex-wrap: wrap; }
-  nav a { text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line);
-          border-radius: 999px; padding: 4px 12px; font-size: .9rem; font-weight: 600; }
-  nav a:hover { border-color: var(--accent); color: var(--accent); }
-  main { max-width: 1100px; margin: 0 auto; padding: 20px; }
-  h2 { font-size: 1.2rem; margin: 28px 0 12px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
-          display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 70px; }
-  .card.todo { background: #fbfbfa; }
-  .unit-no { font-size: .8rem; font-weight: 700; color: var(--accent); letter-spacing: .04em; }
-  .card h3 { margin: 0; font-size: 1.12rem; }
-  .expr { margin: 0; color: var(--muted); font-size: .92rem; }
-  .label { font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .btn { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink);
-         border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: .95rem; }
-  a.btn:hover { border-color: var(--accent); background: var(--accent-soft); }
-  .btn .name { flex: 1; font-weight: 600; }
-  .btn .note { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
-  .btn.disabled { color: var(--todo); background: var(--todo-soft); border-style: dashed; }
-  .badge { font-size: .72rem; font-weight: 700; border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
-  .badge.ok { background: var(--accent-soft); color: var(--accent); }
-  .badge.check { background: var(--warn-soft); color: var(--warn); }
-  .badge.todo { background: var(--todo-soft); color: var(--todo); }
-  .empty { color: var(--todo); font-size: .88rem; }
-  footer { max-width: 1100px; margin: 10px auto 40px; padding: 0 20px; color: var(--muted); font-size: .85rem; }
-  @media print { nav { display: none; } .card { break-inside: avoid; } }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55;
+         font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+         font-size: 17px; word-break: keep-all; }
+
+  /* ---------- 머리말 ---------- */
+  header { max-width: 1120px; margin: 0 auto; padding: 32px 20px 8px; }
+  h1 { margin: 0; font-size: 1.9rem; line-height: 1.3; }
+  .sub { margin: 6px 0 0; color: var(--muted); font-size: 1.02rem; }
+  .how { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 0; padding: 0; list-style: none;
+         color: var(--muted); font-size: .95rem; }
+  .how b { color: var(--ink); }
+
+  /* ---------- 단원 바로가기 ---------- */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(246,244,238,.96);
+        backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  nav .inner { max-width: 1120px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 8px;
+               overflow-x: auto; scrollbar-width: none; }
+  nav .inner::-webkit-scrollbar { display: none; }
+  nav a { flex: none; min-width: 48px; height: 44px; padding: 0 12px; display: inline-flex; align-items: center;
+          justify-content: center; gap: 4px; border-radius: 12px; text-decoration: none; font-weight: 800;
+          font-size: 1rem; color: var(--c, var(--ink)); background: var(--card); border: 2px solid var(--c, var(--line)); }
+  nav a:hover, nav a:focus-visible { background: var(--c, var(--ink)); color: #fff; outline: none; }
+  nav a.off { --c: #b9bdc3; }
+
+  /* ---------- 본문 ---------- */
+  main { max-width: 1120px; margin: 0 auto; padding: 8px 20px 24px; }
+  h2 { font-size: 1.35rem; margin: 30px 0 14px; display: flex; align-items: center; gap: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+
+  .unit { position: relative; background: var(--card); border: 2px solid var(--line); border-radius: 18px;
+          overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 80px; }
+  .unit:target { border-color: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent); }
+  .unit .top { background: var(--soft); padding: 16px 18px 14px; display: flex; gap: 14px; align-items: center; }
+  .unit .num { flex: none; width: 56px; height: 56px; border-radius: 16px; background: var(--c); color: #fff;
+               display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+  .unit .num b { font-size: 1.6rem; }
+  .unit .num small { font-size: .68rem; font-weight: 700; margin-top: 3px; opacity: .9; }
+  .unit .ko { margin: 0; font-size: 1.22rem; font-weight: 800; line-height: 1.3; }
+  .unit .en { margin: 2px 0 0; font-size: .98rem; color: var(--muted); font-weight: 600; }
+  .unit .emoji { margin-left: auto; font-size: 2rem; }
+
+  .unit .body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .expr { margin: 0; padding: 10px 12px; border-radius: 12px; background: #faf9f6; border: 1px dashed var(--line);
+          font-size: .98rem; }
+  .expr .q { display: block; font-weight: 700; }
+  .expr .a { display: block; color: var(--muted); }
+
+  .open { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px;
+          border-radius: 14px; background: var(--c); color: #fff; text-decoration: none; font-weight: 800;
+          font-size: 1.12rem; border: none; }
+  .open:hover, .open:focus-visible { filter: brightness(.92); outline: 3px solid color-mix(in srgb, var(--c) 40%, transparent); outline-offset: 2px; }
+  .open .arrow { font-size: 1.2rem; }
+
+  .sheets { display: flex; flex-direction: column; gap: 8px; }
+  .sheets .title { font-size: .88rem; font-weight: 800; color: var(--muted); }
+  .dl { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 12px; border-radius: 12px;
+        border: 2px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 700; font-size: .98rem; }
+  .dl:hover, .dl:focus-visible { border-color: var(--c); background: var(--soft); outline: none; }
+  .dl .name { flex: 1; }
+  .dl .type { flex: none; font-size: .78rem; font-weight: 800; padding: 3px 8px; border-radius: 8px;
+              background: var(--soft); color: var(--c); }
+
+  .unit.off { --c: #a9aeb5; --soft: #f0f1f3; }
+  .unit.off .ko { color: var(--muted); }
+  .soon { margin: auto 0 0; min-height: 54px; display: flex; align-items: center; justify-content: center;
+          border-radius: 14px; border: 2px dashed #d2d5da; color: #8a9098; font-weight: 800; }
+
+  /* ---------- 복습 보드게임 ---------- */
+  .game { display: flex; align-items: center; gap: 14px; padding: 16px 18px; min-height: 84px;
+          background: var(--card); border: 2px solid var(--line); border-radius: 18px; text-decoration: none; color: var(--ink); }
+  .game:hover, .game:focus-visible { border-color: #2f6f4f; background: #eef6f1; outline: none; }
+  .game .icon { font-size: 2rem; }
+  .game b { display: block; font-size: 1.1rem; }
+  .game span { color: var(--muted); font-size: .92rem; }
+  .game .go { margin-left: auto; font-weight: 800; color: #2f6f4f; white-space: nowrap; }
+
+  footer { max-width: 1120px; margin: 0 auto 40px; padding: 0 20px; color: var(--muted); font-size: .88rem; }
+
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    h1 { font-size: 1.5rem; }
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>🍀 5학년 영어 단원별 웹 앱 · 워크시트 모음</h1>
-  <p>천재교육(함순애) 5학년 · 단원을 골라 웹 앱을 열거나 워크시트를 내려받으세요.</p>
+  <h1>🍀 5학년 영어 단원별 웹 앱 · 워크시트</h1>
+  <p class="sub">천재교육(함순애) 5학년 영어 · 배우는 단원을 찾아 눌러 보세요.</p>
+  <ul class="how">
+    <li>① 위에서 <b>단원 번호</b>를 누르면 그 단원으로 이동해요.</li>
+    <li>② <b>웹 앱 열기</b>를 누르면 새 창에서 열려요.</li>
+    <li>③ <b>워크시트</b>는 눌러서 내려받아요.</li>
+  </ul>
 </header>
-<nav><div class="inner" id="nav"></div></nav>
+
+<nav aria-label="단원 바로가기"><div class="inner" id="nav"></div></nav>
+
 <main>
-  <h2>📚 단원별 자료</h2>
+  <h2 id="units-title">📚 단원별 웹 앱</h2>
   <div class="grid" id="units"></div>
+
   <h2 id="review">🎲 복습 보드게임</h2>
   <div class="grid" id="reviews"></div>
-  <h2 id="extra">➕ 더 해 보기</h2>
-  <div class="grid" id="extras"></div>
 </main>
-<footer>
-  배지 뜻 — <span class="badge ok">확인됨</span> 선생님이 알려 주신(확인한) 주소 ·
-  <span class="badge check">주소 확인</span> 저장소 이름으로 추정한 주소 ·
-  <span class="badge todo">준비 중</span> 아직 링크·파일 없음
-</footer>
+
+<footer>Chrome 브라우저에서 열면 말하기(마이크)·듣기 기능이 가장 잘 돼요.</footer>
 
 <script>
-/* ===============================================================
-   ✏️ 자료를 고칠 때는 이 부분만 바꾸면 됩니다.
-   - app:  { name, url, note, status: 'ok' | 'check' | 'todo' }
-   - sheet: { name, file }   (worksheets 폴더 안의 파일)
-   =============================================================== */
+/* =================================================================
+   ✏️ 선생님용: 링크나 파일을 바꿀 때는 이 목록만 고치면 됩니다.
+   - app:    웹 앱 주소 (단원마다 하나). 비워 두면 '준비 중'으로 보여요.
+   - sheets: worksheets 폴더 안의 파일 [{ name, file }]
+   ================================================================= */
 const GH = 'https://z2x3c4v5.github.io/';
 
 const UNITS = [
-  { no: 1, title: 'Where are you from?', expr: "Where are you from? — I'm from Korea.",
-    apps: [{ name: '1단원 웹 앱 (Gemini 캔버스)', url: 'https://gemini.google.com/share/b1f0b671c126', note: 'Gemini 공유 링크', status: 'ok' }],
-    sheets: [] },
-  { no: 2, title: 'What are these?', expr: "What are these/those? — They're scissors.",
-    apps: [{ name: '2단원 웹 앱 (Gemini 캔버스)', url: 'https://gemini.google.com/share/379f28967332', note: 'Gemini 공유 링크', status: 'ok' }],
-    sheets: [] },
-  { no: 3, title: 'Can I ride a bike?', expr: "Can I ~? — Yes, you can. / No, you can't.",
-    apps: [{ name: '3단원 웹 앱 (Gemini 캔버스)', url: 'https://gemini.google.com/share/ccba1088d40e', note: 'Gemini 공유 링크', status: 'ok' }],
-    sheets: [] },
-  { no: 4, title: 'Whose pencil case is this?', expr: "Whose ~ is this? — It's mine. / It's Tom's.",
-    apps: [{ name: '4단원 웹 앱 (Gemini 캔버스)', url: 'https://gemini.google.com/share/6a72d1885dd0', note: 'Gemini 공유 링크', status: 'ok' }],
-    sheets: [] },
-  { no: 5, title: "Let's go swimming", expr: "Let's ~. — Sounds good. / Sorry, but I'm busy.",
-    apps: [{ name: "Let's ~ 권유하기 · 듣고 따라 말하기", url: GH + '5th-grade_Let-s_/', note: '권유 문장 25개 × 3난이도', status: 'check' }],
-    sheets: [] },
-  { no: 6, title: 'What will you do this summer?', expr: "What will you do this summer? — I'll grow tomatoes.",
-    apps: [
-      { name: 'Summer Plan Makers', url: GH + '5th_My-summer-vacation/', note: '여름방학 계획 72문장 · 나만의 문장 만들기', status: 'check' },
-      { name: 'Summer Plan Makers (공개수업판)', url: GH + 'OpenClass_5th_My_Summer_Vacation/', note: '교사용 대시보드 포함', status: 'check' },
-    ],
-    sheets: [] },
-  { no: 7, title: 'What did you do yesterday?', expr: 'What did you do? — I played basketball.',
-    apps: [{ name: '하루 한 장 · 과거형 말하기', url: GH + '5th_Past_Tense_Practice/', note: 'Day 1~6, 워크시트와 연계', status: 'check' }],
+  { no: 1,  emoji: '🌏', ko: '어디에서 왔니?',        en: 'Where are you from?',
+    q: 'Where are you from?',          a: "I'm from Korea.",
+    color: '#d9485f', app: 'https://gemini.google.com/share/b1f0b671c126', sheets: [] },
+  { no: 2,  emoji: '✂️', ko: '이것들은 무엇이니?',     en: 'What are these?',
+    q: 'What are these?',              a: "They're scissors.",
+    color: '#e8590c', app: 'https://gemini.google.com/share/379f28967332', sheets: [] },
+  { no: 3,  emoji: '🚲', ko: '~해도 되니?',            en: 'Can I ride a bike?',
+    q: 'Can I ride a bike?',           a: "Yes, you can. / No, you can't.",
+    color: '#c08a00', app: 'https://gemini.google.com/share/ccba1088d40e', sheets: [] },
+  { no: 4,  emoji: '✏️', ko: '누구의 것이니?',         en: 'Whose pencil case is this?',
+    q: 'Whose pencil case is this?',   a: "It's mine. / It's Tom's.",
+    color: '#2b8a3e', app: 'https://gemini.google.com/share/6a72d1885dd0', sheets: [] },
+  { no: 5,  emoji: '🏊', ko: '함께 ~하자!',            en: "Let's go swimming.",
+    q: "Let's go swimming.",           a: "Sounds good. / Sorry, I can't.",
+    color: '#0c8599', app: GH + '5th-grade_Let-s_/', sheets: [] },
+  { no: 6,  emoji: '☀️', ko: '여름방학에 무엇을 할 거니?', en: 'What will you do this summer?',
+    q: 'What will you do this summer?', a: "I'll grow tomatoes.",
+    color: '#1971c2', app: GH + '5th_My-summer-vacation/', sheets: [] },
+  { no: 7,  emoji: '🏀', ko: '어제 무엇을 했니?',      en: 'What did you do yesterday?',
+    q: 'What did you do yesterday?',   a: 'I played basketball.',
+    color: '#5f3dc4', app: GH + '5th_Past_Tense_Practice/',
     sheets: [
-      { name: '과거형 학습지 1~3 (앞·뒷면)', file: 'worksheets/07_과거형_학습지.docx' },
-      { name: '과거형 평가지 A·B', file: 'worksheets/07_과거형_평가지_A_B.docx' },
+      { name: '과거형 학습지 (1~3장)', file: 'worksheets/07_과거형_학습지.docx' },
+      { name: '과거형 평가지 (A·B)',  file: 'worksheets/07_과거형_평가지_A_B.docx' },
     ] },
-  { no: 8, title: 'What would you like?', expr: "What would you like? — I'd like pizza, please.",
-    apps: [{ name: 'K-Food Introduction', url: GH + 'K_FOOD_INTRODUCTION/', note: '음식 소개 · 주문하기', status: 'ok' }],
-    sheets: [] },
-  { no: 9, title: 'How much are the socks?', expr: "How much are the ~? — They're ten thousand won.",
-    apps: [
-      { name: '부산 K-Items Shop', url: GH + 'K_ITMES/', note: 'How much are the ___? 물건 사기', status: 'ok' },
-    ],
-    sheets: [] },
-  { no: 10, title: 'What time do you get up?', expr: 'What time do you ~ on Monday? — I ~ at seven.',
-    apps: [{ name: 'What Time Do You Get Up?', url: GH + '5th_What_Time_Do_You/', note: '요일별 하루 일과 · 친구 인터뷰', status: 'ok' }],
+  { no: 8,  emoji: '🍕', ko: '무엇을 먹고 싶니?',      en: 'What would you like?',
+    q: 'What would you like?',         a: "I'd like pizza, please.",
+    color: '#ae3ec9', app: GH + 'K_FOOD_INTRODUCTION/', sheets: [] },
+  { no: 9,  emoji: '🛍️', ko: '얼마예요?',              en: 'How much are the socks?',
+    q: 'How much are the socks?',      a: "They're ten thousand won.",
+    color: '#c2255c', app: GH + 'K_ITMES/', sheets: [] },
+  { no: 10, emoji: '⏰', ko: '몇 시에 하니?',          en: 'What time do you get up?',
+    q: 'What time do you get up?',     a: 'I get up at seven.',
+    color: '#364fc7', app: GH + '5th_What_Time_Do_You/',
     sheets: [
-      { name: '요일별 하루일과 활동지 (한글)', file: 'worksheets/10_요일별_하루일과_활동지.hwpx' },
-      { name: '활동지 미리보기 (그림)', file: 'worksheets/10_활동지_미리보기.png' },
+      { name: '요일별 하루 일과 활동지', file: 'worksheets/10_요일별_하루일과_활동지.hwpx' },
+      { name: '활동지 미리보기',        file: 'worksheets/10_활동지_미리보기.png' },
     ] },
-  { no: 11, title: '11단원', expr: '', apps: [], sheets: [] },
-  { no: 12, title: '12단원', expr: '', apps: [], sheets: [] },
+  { no: 11, emoji: '', ko: '준비 중이에요', en: '', app: '', sheets: [] },
+  { no: 12, emoji: '', ko: '준비 중이에요', en: '', app: '', sheets: [] },
 ];
 
 const REVIEWS = [
-  { name: '1~4단원 표현 보드게임', url: GH + '5th_1_4_Review/', note: '🦁 주사위 보드게임', status: 'check' },
-  { name: '1~6단원 주요표현 보드게임 with Writing', url: GH + '5th_1_6_Review/', note: '🏖️ 단원 골라 시작', status: 'check' },
-  { name: '7~9단원 주요표현 보드게임 with Writing', url: GH + '5th_Review_7_9/', note: '과거형 · 음식 주문 · 물건 사기', status: 'check' },
+  { icon: '🦁', name: '1~4단원 복습 보드게임', desc: '1·2·3·4단원 표현',           url: GH + '5th_1_4_Review/' },
+  { icon: '🏖️', name: '1~6단원 복습 보드게임', desc: '단원을 골라 시작 · 쓰기 포함', url: GH + '5th_1_6_Review/' },
+  { icon: '🍉', name: '7~9단원 복습 보드게임', desc: '어제 한 일 · 음식 주문 · 물건 사기', url: GH + '5th_Review_7_9/' },
 ];
 
-const EXTRAS = [
-  { name: "What's your favorite subject?", url: GH + '5th_My_Favorite/', note: '좋아하는 과목 · I\'m good at ___.', status: 'check' },
-];
+/* ---------------- 아래는 화면을 그리는 코드 ---------------- */
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const TYPE = { hwpx: '한글', hwp: '한글', docx: '워드', doc: '워드', pdf: 'PDF', png: '그림', jpg: '그림' };
+const fileType = (f) => TYPE[f.split('.').pop().toLowerCase()] || '파일';
+const soft = (hex) => `color-mix(in srgb, ${hex} 12%, white)`;
 
-/* ---------------- 화면 그리기 ---------------- */
-const BADGE = { ok: ['ok', '확인됨'], check: ['check', '주소 확인'], todo: ['todo', '준비 중'] };
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-function appItem(a) {
-  const [cls, txt] = BADGE[a.url ? a.status : 'todo'];
-  const inner = `<span class="name">${esc(a.name)}${a.note ? `<span class="note">${esc(a.note)}</span>` : ''}</span><span class="badge ${cls}">${txt}</span>`;
-  return a.url
-    ? `<li><a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">🖥️ ${inner}</a></li>`
-    : `<li><span class="btn disabled">🖥️ ${inner}</span></li>`;
-}
-function sheetItem(s) {
-  return `<li><a class="btn" href="${esc(s.file)}" download>📄 <span class="name">${esc(s.name)}</span><span class="badge ok">내려받기</span></a></li>`;
-}
 function unitCard(u) {
-  const empty = !u.apps.length && !u.sheets.length;
-  return `<section class="card${empty ? ' todo' : ''}" id="u${u.no}">
-    <div class="unit-no">UNIT ${u.no}</div>
-    <h3>${esc(u.title)}</h3>
-    ${u.expr ? `<p class="expr">${esc(u.expr)}</p>` : ''}
-    <div><div class="label">웹 앱</div>${u.apps.length ? `<ul>${u.apps.map(appItem).join('')}</ul>` : '<div class="empty">아직 없음</div>'}</div>
-    <div><div class="label">워크시트</div>${u.sheets.length ? `<ul>${u.sheets.map(sheetItem).join('')}</ul>` : '<div class="empty">아직 없음</div>'}</div>
+  const ready = !!u.app;
+  const style = ready ? `--c:${u.color};--soft:${soft(u.color)}` : '';
+  const sheets = u.sheets.length
+    ? `<div class="sheets"><div class="title">📄 워크시트 내려받기</div>${u.sheets.map((s) =>
+        `<a class="dl" href="${esc(s.file)}" download><span class="name">${esc(s.name)}</span><span class="type">${fileType(s.file)}</span></a>`).join('')}</div>`
+    : '';
+  return `<section class="unit${ready ? '' : ' off'}" id="u${u.no}" style="${style}" aria-labelledby="t${u.no}">
+    <div class="top">
+      <div class="num"><b>${u.no}</b><small>단원</small></div>
+      <div><p class="ko" id="t${u.no}">${esc(u.ko)}</p>${u.en ? `<p class="en">${esc(u.en)}</p>` : ''}</div>
+      ${u.emoji ? `<div class="emoji" aria-hidden="true">${u.emoji}</div>` : ''}
+    </div>
+    <div class="body">
+      ${ready ? `<p class="expr"><span class="q">Q. ${esc(u.q)}</span><span class="a">A. ${esc(u.a)}</span></p>
+      <a class="open" href="${esc(u.app)}" target="_blank" rel="noopener">웹 앱 열기 <span class="arrow" aria-hidden="true">→</span></a>`
+      : `<div class="soon">곧 만나요!</div>`}
+      ${sheets}
+    </div>
   </section>`;
 }
-function linkCard(a) { return `<section class="card"><ul>${appItem(a)}</ul></section>`; }
+
+function gameCard(g) {
+  return `<a class="game" href="${esc(g.url)}" target="_blank" rel="noopener">
+    <span class="icon" aria-hidden="true">${g.icon}</span>
+    <div><b>${esc(g.name)}</b><span>${esc(g.desc)}</span></div>
+    <span class="go">열기 →</span></a>`;
+}
 
 document.getElementById('units').innerHTML = UNITS.map(unitCard).join('');
-document.getElementById('reviews').innerHTML = REVIEWS.map(linkCard).join('');
-document.getElementById('extras').innerHTML = EXTRAS.map(linkCard).join('');
+document.getElementById('reviews').innerHTML = REVIEWS.map(gameCard).join('');
 document.getElementById('nav').innerHTML =
-  UNITS.map((u) => `<a href="#u${u.no}">${u.no}단원</a>`).join('') + '<a href="#review">🎲 복습</a>';
+  UNITS.map((u) => `<a href="#u${u.no}"${u.app ? ` style="--c:${u.color}"` : ' class="off"'} aria-label="${u.no}단원">${u.no}</a>`).join('') +
+  `<a href="#review" style="--c:#2f6f4f">🎲 복습</a>`;
 </script>
 </body>
 </html>
