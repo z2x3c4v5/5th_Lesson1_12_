@@ -6,119 +6,109 @@
 <title>5학년 영어 단원별 웹 앱 · 워크시트</title>
 <style>
   :root {
-    --bg: #f6f4ee; --card: #ffffff; --ink: #1f2328; --muted: #5d636b; --line: #e3dfd4;
+    --bg: #fbfaf7; --paper: #ffffff; --ink: #1c1c1c; --muted: #6a6a6a; --faint: #9a9a9a;
+    --rule: #e6e3dc; --strong-rule: #cfcac0; --btn: #1f3a2e; --btn-hover: #152a21;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55;
-         font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-         font-size: 17px; word-break: keep-all; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55; font-size: 17px;
+         font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; }
+  a { color: inherit; }
 
-  /* ---------- 머리말 ---------- */
-  header { max-width: 1120px; margin: 0 auto; padding: 32px 20px 8px; }
-  h1 { margin: 0; font-size: 1.9rem; line-height: 1.3; }
-  .sub { margin: 6px 0 0; color: var(--muted); font-size: 1.02rem; }
-  .how { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 0; padding: 0; list-style: none;
-         color: var(--muted); font-size: .95rem; }
-  .how b { color: var(--ink); }
+  header { max-width: 1120px; margin: 0 auto; padding: 40px 24px 20px; }
+  .eyebrow { margin: 0 0 6px; font-size: .82rem; letter-spacing: .12em; color: var(--muted); }
+  h1 { margin: 0; font-size: 2rem; font-weight: 800; letter-spacing: -.01em; }
+  .sub { margin: 8px 0 0; color: var(--muted); }
 
-  /* ---------- 단원 바로가기 ---------- */
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(246,244,238,.96);
-        backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
-  nav .inner { max-width: 1120px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 8px;
-               overflow-x: auto; scrollbar-width: none; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--bg);
+        border-top: 1px solid var(--strong-rule); border-bottom: 1px solid var(--strong-rule); }
+  nav .inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; display: flex; overflow-x: auto; scrollbar-width: none; }
   nav .inner::-webkit-scrollbar { display: none; }
-  nav a { flex: none; min-width: 48px; height: 44px; padding: 0 12px; display: inline-flex; align-items: center;
-          justify-content: center; gap: 4px; border-radius: 12px; text-decoration: none; font-weight: 800;
-          font-size: 1rem; color: var(--c, var(--ink)); background: var(--card); border: 2px solid var(--c, var(--line)); }
-  nav a:hover, nav a:focus-visible { background: var(--c, var(--ink)); color: #fff; outline: none; }
-  nav a.off { --c: #b9bdc3; }
+  nav a { flex: none; padding: 12px 14px; text-decoration: none; font-weight: 700; color: var(--ink);
+          border-bottom: 2px solid transparent; font-variant-numeric: tabular-nums; }
+  nav a:hover, nav a:focus-visible { border-bottom-color: var(--ink); outline: none; }
+  nav a.off { color: var(--faint); }
+  nav .sep { flex: none; width: 1px; margin: 12px 8px; background: var(--strong-rule); }
 
-  /* ---------- 본문 ---------- */
-  main { max-width: 1120px; margin: 0 auto; padding: 8px 20px 24px; }
-  h2 { font-size: 1.35rem; margin: 30px 0 14px; display: flex; align-items: center; gap: 8px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  main { max-width: 1120px; margin: 0 auto; padding: 8px 24px 24px; }
+  h2 { margin: 36px 0 16px; font-size: 1.05rem; font-weight: 800; letter-spacing: .02em;
+       padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
 
-  .unit { position: relative; background: var(--card); border: 2px solid var(--line); border-radius: 18px;
-          overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 80px; }
-  .unit:target { border-color: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent); }
-  .unit .top { background: var(--soft); padding: 16px 18px 14px; display: flex; gap: 14px; align-items: center; }
-  .unit .num { flex: none; width: 56px; height: 56px; border-radius: 16px; background: var(--c); color: #fff;
-               display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
-  .unit .num b { font-size: 1.6rem; }
-  .unit .num small { font-size: .68rem; font-weight: 700; margin-top: 3px; opacity: .9; }
-  .unit .title-en { margin: 0; font-size: 1.25rem; font-weight: 800; line-height: 1.3; }
-  .unit .emoji { margin-left: auto; font-size: 2rem; }
+  .unit { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 22px 22px 20px;
+          display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 70px; }
+  .unit:target { border-color: var(--ink); }
+  .unit-no { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .14em; color: var(--muted); }
+  .unit h3 { margin: 4px 0 0; font-size: 1.3rem; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; }
 
-  .unit .body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-  .expr { display: flex; flex-direction: column; gap: 6px; }
-  .expr p { margin: 0; padding: 8px 12px; border-radius: 12px; background: #faf9f6; border-left: 4px solid var(--c); font-size: .98rem; }
-  .expr .q { display: block; font-weight: 700; }
-  .expr .a { display: block; color: var(--muted); }
-  .expr .title, .sheets .title { font-size: .88rem; font-weight: 800; color: var(--muted); }
+  .open { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 18px;
+          border-radius: 6px; background: var(--btn); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem; }
+  .open:hover { background: var(--btn-hover); }
+  .open:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-  .open { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px;
-          border-radius: 14px; background: var(--c); color: #fff; text-decoration: none; font-weight: 800;
-          font-size: 1.12rem; border: none; }
-  .open:hover, .open:focus-visible { filter: brightness(.92); outline: 3px solid color-mix(in srgb, var(--c) 40%, transparent); outline-offset: 2px; }
-  .open .arrow { font-size: 1.2rem; }
+  .label { margin: 0 0 6px; font-size: .8rem; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+  dl.expr { margin: 0; }
+  .pair { display: grid; grid-template-columns: 22px 1fr; padding: 8px 0; border-top: 1px solid var(--rule); font-size: .98rem; }
+  .pair:last-child { border-bottom: 1px solid var(--rule); }
+  .pair dt, .pair dd { margin: 0; }
+  .pair .k { color: var(--faint); font-weight: 700; font-size: .85rem; padding-top: 2px; }
+  .pair dt.t { font-weight: 700; }
+  .pair dd.t { color: #3d3d3d; }
 
-  .sheets { display: flex; flex-direction: column; gap: 8px; }
-  .dl { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 12px; border-radius: 12px;
-        border: 2px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 700; font-size: .98rem; }
-  .dl:hover, .dl:focus-visible { border-color: var(--c); background: var(--soft); outline: none; }
-  .dl .kind { font-size: 1.2rem; }
-  .dl .name { flex: 1; line-height: 1.3; }
-  .dl .name small { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); }
-  .dl .type { flex: none; font-size: .78rem; font-weight: 800; padding: 3px 8px; border-radius: 8px;
-              background: var(--soft); color: var(--c); }
+  ul.sheets { list-style: none; margin: 0; padding: 0; }
+  .dl { display: flex; align-items: baseline; gap: 10px; padding: 10px 0; border-top: 1px solid var(--rule);
+        text-decoration: none; }
+  ul.sheets li:last-child .dl { border-bottom: 1px solid var(--rule); }
+  .dl .arrow { flex: none; font-weight: 700; }
+  .dl .name { flex: 1; font-weight: 600; line-height: 1.35; }
+  .dl .name small { display: block; margin-top: 2px; font-size: .8rem; font-weight: 400; color: var(--muted); }
+  .dl .type { flex: none; font-size: .78rem; color: var(--muted); }
+  .dl:hover .name, .dl:focus-visible .name { text-decoration: underline; text-underline-offset: 3px; }
+  .dl:focus-visible { outline: none; }
 
-  .unit.off { --c: #a9aeb5; --soft: #f0f1f3; }
-  .unit.off .title-en { color: var(--muted); }
-  .soon { margin: auto 0 0; min-height: 54px; display: flex; align-items: center; justify-content: center;
-          border-radius: 14px; border: 2px dashed #d2d5da; color: #8a9098; font-weight: 800; }
+  .unit.off { background: transparent; border-style: dashed; }
+  .unit.off h3 { color: var(--faint); }
+  .soon { margin-top: auto; color: var(--faint); font-size: .95rem; }
 
-  /* ---------- 복습 보드게임 ---------- */
-  .game { display: flex; align-items: center; gap: 14px; padding: 16px 18px; min-height: 84px;
-          background: var(--card); border: 2px solid var(--line); border-radius: 18px; text-decoration: none; color: var(--ink); }
-  .game:hover, .game:focus-visible { border-color: #2f6f4f; background: #eef6f1; outline: none; }
-  .game .icon { font-size: 2rem; }
-  .game b { display: block; font-size: 1.1rem; }
-  .game span { color: var(--muted); font-size: .92rem; }
-  .game .go { margin-left: auto; font-weight: 800; color: #2f6f4f; white-space: nowrap; }
+  .games { border-top: 1px solid var(--rule); }
+  .game { display: flex; align-items: baseline; gap: 16px; padding: 16px 4px; border-bottom: 1px solid var(--rule);
+          text-decoration: none; }
+  .game b { font-size: 1.08rem; min-width: 12em; }
+  .game span { flex: 1; color: var(--muted); }
+  .game .go { flex: none; font-weight: 700; color: var(--ink); }
+  .game:hover b { text-decoration: underline; text-underline-offset: 3px; }
 
-  footer { max-width: 1120px; margin: 0 auto 40px; padding: 0 20px; color: var(--muted); font-size: .88rem; }
+  footer { max-width: 1120px; margin: 32px auto 48px; padding: 0 24px; color: var(--muted); font-size: .88rem; }
 
-  @media (max-width: 520px) {
+  @media (max-width: 560px) {
     body { font-size: 16px; }
-    h1 { font-size: 1.5rem; }
+    header { padding-top: 28px; }
+    h1 { font-size: 1.55rem; }
     .grid { grid-template-columns: 1fr; }
+    .game { flex-wrap: wrap; gap: 4px 12px; }
+    .game b { min-width: 0; width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>🍀 5학년 영어 단원별 웹 앱 · 워크시트</h1>
-  <p class="sub">천재교육(함순애) 5학년 영어 · 배우는 단원을 찾아 눌러 보세요.</p>
-  <ul class="how">
-    <li>① 위에서 <b>단원 번호</b>를 누르면 그 단원으로 이동해요.</li>
-    <li>② <b>웹 앱 열기</b>를 누르면 새 창에서 열려요.</li>
-    <li>③ <b>워크시트</b>는 눌러서 내려받아요. (🗣️ 말하기 활동 · ✍️ 쓰고 공유하기 · 📱 웹 앱 연계)</li>
-  </ul>
+  <p class="eyebrow">천재교육(함순애) · 5학년 영어</p>
+  <h1>단원별 웹 앱과 워크시트</h1>
+  <p class="sub">단원 번호를 눌러 이동하고, 웹 앱은 새 창에서 열립니다. 워크시트는 누르면 바로 내려받아집니다.</p>
 </header>
 
 <nav aria-label="단원 바로가기"><div class="inner" id="nav"></div></nav>
 
 <main>
-  <h2 id="units-title">📚 단원별 웹 앱</h2>
+  <h2>단원</h2>
   <div class="grid" id="units"></div>
 
-  <h2 id="review">🎲 복습 보드게임</h2>
-  <div class="grid" id="reviews"></div>
+  <h2 id="review">복습 보드게임</h2>
+  <div class="games" id="reviews"></div>
 </main>
 
-<footer>Chrome 브라우저에서 열면 말하기(마이크)·듣기 기능이 가장 잘 돼요.</footer>
+<footer>말하기·듣기 기능은 Chrome 브라우저에서 가장 잘 작동합니다.</footer>
 
 <script>
 /* =================================================================
@@ -129,69 +119,69 @@
 const GH = 'https://z2x3c4v5.github.io/';
 
 const UNITS = [
-  { no: 1, emoji: '🌏', title: 'Where Are You From?', color: '#d9485f',
+  { no: 1, title: 'Where Are You From?',
     app: 'https://gemini.google.com/share/b1f0b671c126',
     expr: [['Where are you from?', "I'm from Korea."], ['Nice to meet you.', 'Nice to meet you, too.']],
     sheets: [
       { kind: 'talk',  name: 'Where are you from? 말하기 활동지', file: 'worksheets/01단원_Where are you from 말하기 활동지.hwpx' },
       { kind: 'share', name: '나의 AI 친구 소개하기',            file: 'worksheets/01단원_나의 AI 친구 소개하기.hwpx' },
     ] },
-  { no: 2, emoji: '✂️', title: 'What Are These?', color: '#e8590c',
+  { no: 2, title: 'What Are These?',
     app: 'https://gemini.google.com/share/379f28967332',
     expr: [['What are these?', "They're scissors."], ['What are those?', "They're maps."]],
     sheets: [
       { kind: 'talk',  name: 'What are these? 말하기 활동지', file: 'worksheets/02단원_What are these 말하기 활동지.hwpx' },
       { kind: 'share', name: '내 물건 친구들에게 소개하기',    file: 'worksheets/02단원_내 물건 친구들에게 소개하기.hwpx' },
     ] },
-  { no: 3, emoji: '📷', title: 'Can I Take Pictures?', color: '#c08a00',
+  { no: 3, title: 'Can I Take Pictures?',
     app: 'https://gemini.google.com/share/ccba1088d40e',
     expr: [['Can I take pictures?', 'Yes, you can.'], ['Can I eat here?', "No, you can't."]],
     sheets: [
       { kind: 'talk',  name: 'Can I take pictures? 서베이',  file: 'worksheets/03단원_Can I take pictures 서베이.hwpx' },
       { kind: 'share', name: '부산의 공공장소 소개하기',       file: 'worksheets/03단원_부산의 공공장소 소개하기.hwpx' },
     ] },
-  { no: 4, emoji: '✏️', title: 'Whose Pen Is This?', color: '#2b8a3e',
+  { no: 4, title: 'Whose Pen Is This?',
     app: 'https://gemini.google.com/share/6a72d1885dd0',
     expr: [['Whose pen is this?', "It's mine."], ['Whose bag is that?', "It's Eric's."]],
     sheets: [
       { kind: 'talk',  name: 'Whose pen is this? 말하기 활동지', file: 'worksheets/04단원_Whose pen is this 말하기 활동지.hwpx' },
       { kind: 'share', name: '우리나라 주요 인물과 물건 소개하기', file: 'worksheets/04단원_우리나라 주요 인물과 물건 소개하기.hwpx' },
     ] },
-  { no: 5, emoji: '🛍️', title: "Let's Go Shopping", color: '#0c8599',
+  { no: 5, title: "Let's Go Shopping",
     app: GH + '5th-grade_Let-s_/',
     expr: [["Let's go shopping.", 'Sounds good.'], ["Let's play a board game.", "Sorry, I can't."]],
     sheets: [
       { kind: 'talk',  name: "Let's go shopping 말하기 활동지", file: "worksheets/05단원_Let's go shopping 말하기 활동지.hwpx" },
       { kind: 'talk',  name: '다양한 활동 제안하기 서베이',      file: 'worksheets/05단원_다양한 활동 제안하기 서베이.hwpx' },
     ] },
-  { no: 6, emoji: '☀️', title: 'What Will You Do This Summer?', color: '#1971c2',
+  { no: 6, title: 'What Will You Do This Summer?',
     app: GH + '5th_My-summer-vacation/',
     expr: [['What will you do this summer?', "I'll grow tomatoes."], ['What will you do this summer?', "I'll visit my grandpa."]],
     sheets: [
       { kind: 'talk',  name: 'What will you do? 말하기 활동지', file: 'worksheets/06단원_What will you do 말하기 활동지.hwpx' },
       { kind: 'share', name: '나의 여름방학 계획 공유하기',      file: 'worksheets/06단원_나의 여름방학 계획 공유하기.hwpx' },
     ] },
-  { no: 7, emoji: '🏀', title: 'What Did You Do Yesterday?', color: '#5f3dc4',
+  { no: 7, title: 'What Did You Do Yesterday?',
     app: GH + '5th_Past_Tense_Practice/',
     expr: [['What did you do yesterday?', 'I played basketball.'], ['How was your weekend?', 'It was great. I went to a festival.']],
     sheets: [
       { kind: 'app', name: '과거형 학습지 (1~3장)', file: 'worksheets/07단원_과거형 학습지.docx' },
       { kind: 'app', name: '과거형 평가지 (A·B)',  file: 'worksheets/07단원_과거형 평가지 A·B.docx' },
     ] },
-  { no: 8, emoji: '🍕', title: 'What Would You Like?', color: '#ae3ec9',
+  { no: 8, title: 'What Would You Like?',
     app: GH + 'K_FOOD_INTRODUCTION/',
     expr: [['What would you like?', "I'd like pizza, please."], ['Do you want some more?', 'Yes, please. / No, thanks.']],
     sheets: [
       { kind: 'app', name: 'K-Food 소개하기 워크시트', file: 'worksheets/08단원_K-Food 소개하기 워크시트.hwpx' },
     ] },
-  { no: 9, emoji: '🧦', title: 'How Much Are the Socks?', color: '#c2255c',
+  { no: 9, title: 'How Much Are the Socks?',
     app: GH + 'K_ITMES/',
     expr: [['How much are the socks?', "They're ten thousand won."], ['What color do you want?', 'I want red, please.']],
     sheets: [
       { kind: 'talk', name: 'How much? 말하기·쓰기 활동지', file: 'worksheets/09단원_How much 말하기·쓰기 활동지.hwpx' },
       { kind: 'app',  name: 'K-Item 쇼핑 워크시트',         file: 'worksheets/09단원_K-Item 쇼핑 워크시트.hwpx' },
     ] },
-  { no: 10, emoji: '⏰', title: 'What Time Do You Get Up?', color: '#364fc7',
+  { no: 10, title: 'What Time Do You Get Up?',
     app: GH + '5th_What_Time_Do_You/',
     expr: [['What time do you get up?', 'I get up at seven.'], ['What time do you go to bed?', 'I go to bed at ten.']],
     sheets: [
@@ -203,69 +193,52 @@ const UNITS = [
 ];
 
 const REVIEWS = [
-  { icon: '🦁', name: '1~4단원 복습 보드게임', desc: '1·2·3·4단원 표현',           url: GH + '5th_1_4_Review/' },
-  { icon: '🏖️', name: '1~6단원 복습 보드게임', desc: '단원을 골라 시작 · 쓰기 포함', url: GH + '5th_1_6_Review/' },
-  { icon: '🍉', name: '7~9단원 복습 보드게임', desc: '어제 한 일 · 음식 주문 · 물건 사기', url: GH + '5th_Review_7_9/' },
+  { name: '1~4단원 복습 보드게임', desc: '1·2·3·4단원 표현',           url: GH + '5th_1_4_Review/' },
+  { name: '1~6단원 복습 보드게임', desc: '단원을 골라 시작 · 쓰기 포함', url: GH + '5th_1_6_Review/' },
+  { name: '7~9단원 복습 보드게임', desc: '어제 한 일 · 음식 주문 · 물건 사기', url: GH + '5th_Review_7_9/' },
 ];
 
 /* ---------------- 아래는 화면을 그리는 코드 ---------------- */
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const TYPE = { hwpx: '한글', hwp: '한글', docx: '워드', doc: '워드', pdf: 'PDF', png: '그림', jpg: '그림' };
 const fileType = (f) => TYPE[f.split('.').pop().toLowerCase()] || '파일';
-const soft = (hex) => `color-mix(in srgb, ${hex} 12%, white)`;
-
-const KIND = {
-  talk:  ['🗣️', '말하기 활동'],   // Survey · Information Gap
-  share: ['✍️', '쓰고 공유하기'],
-  app:   ['📱', '웹 앱 연계'],
-};
+const KIND = { talk: '말하기 활동', share: '쓰고 공유하기', app: '웹 앱 연계' };
 // 파일 주소 (공백·한글이 있어도 열리도록 인코딩)
 const sheetHref = (s) => s.file.split('/').map(encodeURIComponent).join('/');
-const ext = (f) => f.split('.').pop().toLowerCase();
-const sheetType = (s) => fileType(s.file);
+const two = (n) => String(n).padStart(2, '0');
 
 function unitCard(u) {
   const ready = !!u.app;
-  const style = ready ? `--c:${u.color};--soft:${soft(u.color)}` : '';
   const expr = u.expr.length
-    ? `<div class="expr"><div class="title">💬 주요 표현</div>${u.expr.map(([q, a]) =>
-        `<p><span class="q">${esc(q)}</span><span class="a">${esc(a)}</span></p>`).join('')}</div>`
+    ? `<div><p class="label">주요 표현</p><dl class="expr">${u.expr.map(([q, a]) =>
+        `<div class="pair"><dt class="k">Q</dt><dt class="t">${esc(q)}</dt><dd class="k">A</dd><dd class="t">${esc(a)}</dd></div>`).join('')}</dl></div>`
     : '';
   const sheets = u.sheets.length
-    ? `<div class="sheets"><div class="title">📄 워크시트</div>${u.sheets.map((s) => {
-        const [icon, label] = KIND[s.kind] || ['📄', '워크시트'];
-        return `<a class="dl" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}">
-          <span class="kind" title="${label}" aria-hidden="true">${icon}</span>
-          <span class="name">${esc(s.name)}<small>${label}</small></span>
-          <span class="type">${sheetType(s)}</span></a>`; }).join('')}</div>`
+    ? `<div><p class="label">워크시트</p><ul class="sheets">${u.sheets.map((s) =>
+        `<li><a class="dl" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}">
+          <span class="arrow" aria-hidden="true">↓</span>
+          <span class="name">${esc(s.name)}<small>${KIND[s.kind] || '워크시트'}</small></span>
+          <span class="type">${fileType(s.file)}</span></a></li>`).join('')}</ul></div>`
     : '';
-  return `<section class="unit${ready ? '' : ' off'}" id="u${u.no}" style="${style}" aria-labelledby="t${u.no}">
-    <div class="top">
-      <div class="num"><b>${u.no}</b><small>단원</small></div>
-      <p class="title-en" id="t${u.no}">${u.title ? esc(u.title) : '준비 중'}</p>
-      ${u.emoji ? `<div class="emoji" aria-hidden="true">${u.emoji}</div>` : ''}
-    </div>
-    <div class="body">
-      ${ready ? `<a class="open" href="${esc(u.app)}" target="_blank" rel="noopener">웹 앱 열기 <span class="arrow" aria-hidden="true">→</span></a>`
-              : `<div class="soon">곧 만나요!</div>`}
-      ${expr}
-      ${sheets}
-    </div>
+  return `<section class="unit${ready ? '' : ' off'}" id="u${u.no}" aria-labelledby="t${u.no}">
+    <div><p class="unit-no">UNIT ${two(u.no)}</p><h3 id="t${u.no}">${u.title ? esc(u.title) : '준비 중'}</h3></div>
+    ${ready ? `<a class="open" href="${esc(u.app)}" target="_blank" rel="noopener"><span>웹 앱 열기</span><span aria-hidden="true">→</span></a>`
+            : `<p class="soon">다음에 올라옵니다.</p>`}
+    ${expr}
+    ${sheets}
   </section>`;
 }
 
-function gameCard(g) {
+function gameRow(g) {
   return `<a class="game" href="${esc(g.url)}" target="_blank" rel="noopener">
-    <span class="icon" aria-hidden="true">${g.icon}</span>
-    <div><b>${esc(g.name)}</b><span>${esc(g.desc)}</span></div>
-    <span class="go">열기 →</span></a>`;
+    <b>${esc(g.name)}</b><span>${esc(g.desc)}</span><span class="go">열기 →</span></a>`;
 }
 
 document.getElementById('units').innerHTML = UNITS.map(unitCard).join('');
-document.getElementById('reviews').innerHTML = REVIEWS.map(gameCard).join('');
+document.getElementById('reviews').innerHTML = REVIEWS.map(gameRow).join('');
 document.getElementById('nav').innerHTML =
-  UNITS.map((u) => `<a href="#u${u.no}"${u.app ? ` style="--c:${u.color}"` : ' class="off"'} aria-label="${u.no}단원">${u.no}</a>`).join('') +
-  `<a href="#review" style="--c:#2f6f4f">🎲 복습</a>`;
+  UNITS.map((u) => `<a href="#u${u.no}"${u.app ? '' : ' class="off"'} aria-label="${u.no}단원">${u.no}</a>`).join('') +
+  '<span class="sep" aria-hidden="true"></span><a href="#review">복습</a>';
 </script>
 </body>
 </html>
