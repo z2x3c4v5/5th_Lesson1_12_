@@ -16,7 +16,7 @@ function createChomakleForm() {
   form
     .setDescription(
       '초마클(초등영어마스터클래스) - AI기반 영어말하기튜터시스템!\n' +
-      '학생 말소리를 AI가 듣고 판정해 주는 영어 말하기 연습 도구입니다. 출판사와 상관없이 단원마다 쓸 수 있어요.\n' +
+      '학생 말소리를 AI가 듣고 판정해 주는 영어 말하기 연습 도구입니다. 5·6학년 영어 수업에서 단원마다 쓸 수 있어요.\n' +
       '도입이나 사용을 원하시면 아래 내용을 남겨 주세요. 확인 후 연락드리겠습니다.'
     )
     .setConfirmationMessage('문의가 접수되었습니다. 남겨 주신 연락처로 곧 연락드릴게요. 감사합니다!')
@@ -40,19 +40,27 @@ function createChomakleForm() {
     .setHelpText('답변 받으실 연락처를 적어 주세요.')
     .setRequired(true);
 
-  form.addMultipleChoiceItem()
+  form.addCheckboxItem()
     .setTitle('사용할 학년')
-    .setChoiceValues(['3학년', '4학년', '5학년', '6학년', '여러 학년'])
+    .setHelpText('초마클은 5·6학년용입니다. 해당 학년을 모두 골라 주세요.')
+    .setChoiceValues(['5학년', '6학년'])
     .setRequired(true);
 
-  form.addTextItem()
-    .setTitle('학급 수 / 학생 수')
-    .setHelpText('예: 4학급 / 약 100명');
+  const numHelp = '대략적인 숫자만 적어 주세요. 사용하지 않으면 0';
+  const numCheck = FormApp.createTextValidation()
+    .requireNumberGreaterThanOrEqualTo(0)
+    .setHelpText('숫자만 적어 주세요. (예: 100)')
+    .build();
 
-  form.addMultipleChoiceItem()
-    .setTitle('사용 교과서 (출판사)')
-    .setChoiceValues(['천재(함순애)', '천재(이재근)', '대교', '동아', 'YBM'])
-    .showOtherOption(true);
+  form.addTextItem()
+    .setTitle('5학년 학생 수 (대략)')
+    .setHelpText(numHelp)
+    .setValidation(numCheck);
+
+  form.addTextItem()
+    .setTitle('6학년 학생 수 (대략)')
+    .setHelpText(numHelp)
+    .setValidation(numCheck);
 
   form.addParagraphTextItem()
     .setTitle('문의 내용')
