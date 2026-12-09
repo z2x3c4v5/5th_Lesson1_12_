@@ -90,6 +90,29 @@
                border-radius: 14px; border: 2px solid var(--accent); color: var(--accent-dark); font-weight: 800; }
   .game:hover .go { background: var(--accent); color: #fff; }
 
+
+  /* ---------- 초마클 홍보 배너 ---------- */
+  .promo { background: #1F2D5A; color: #fff; }
+  .promo .inner { max-width: 1120px; margin: 0 auto; padding: 22px 20px; display: grid;
+                  grid-template-columns: 1fr auto; gap: 14px 28px; align-items: center; }
+  .promo .kicker { margin: 0 0 4px; font-size: .88rem; font-weight: 700; color: #c9d2ee; }
+  .promo h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.75rem; line-height: 1.25; }
+  .promo h2 b { font-weight: 400; color: #FFC107; }
+  .promo .desc { margin: 6px 0 0; color: #e4e9f7; font-size: .98rem; }
+  .promo .points { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .promo .points li { padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.1);
+                      border: 1px solid rgba(255,255,255,.22); font-size: .88rem; font-weight: 700; }
+  .promo .cta { display: flex; flex-direction: column; gap: 8px; min-width: 210px; }
+  .promo .cta a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px;
+                  border-radius: 14px; text-decoration: none; font-weight: 800; }
+  .promo .cta .main { background: #FFC107; color: #1F2D5A; }
+  .promo .cta .main:hover { background: #ffd24d; }
+  .promo .cta .sub-btn { border: 2px solid rgba(255,255,255,.5); color: #fff; }
+  .promo .cta .sub-btn:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+  .promo .cta a:focus-visible { outline: 3px solid #FFC107; outline-offset: 2px; }
+  @media (max-width: 760px) { .promo .inner { grid-template-columns: 1fr; padding: 16px 20px; } .promo h2 { font-size: 1.4rem; }
+    .promo .points { display: none; } .promo .cta { flex-direction: row; min-width: 0; } .promo .cta a { flex: 1; min-height: 44px; padding: 0 10px; } }
+
   footer { text-align: center; margin: 28px auto 44px; padding: 0 20px; color: var(--muted); font-size: .9rem; }
 
   @media (max-width: 560px) {
@@ -102,6 +125,26 @@
 </style>
 </head>
 <body>
+<aside class="promo" aria-label="초마클 소개">
+  <div class="inner">
+    <div>
+      <p class="kicker">선생님께 소개합니다</p>
+      <h2><b>초마클</b> · 초등영어마스터클래스</h2>
+      <p class="desc">AI가 학생의 영어 말소리를 듣고 판정해 주는 말하기 튜터예요. 교과서 출판사와 상관없이 단원마다 쓸 수 있어요.</p>
+      <ul class="points">
+        <li>단계별 말하기 연습</li>
+        <li>막히면 힌트 사다리</li>
+        <li>AI와 영어로 대화 (AI Talk)</li>
+        <li>교사용 대시보드</li>
+      </ul>
+    </div>
+    <div class="cta">
+      <a class="main" id="promo-site" href="#" target="_blank" rel="noopener">초마클 둘러보기</a>
+      <a class="sub-btn" href="https://claude.ai/artifact/HqNyZMbWRzawcumVVETM7Y" target="_blank" rel="noopener">수업 영상 7편 보기</a>
+    </div>
+  </div>
+</aside>
+
 <header>
   <span class="badge">천재교육(함순애) · 5학년 영어</span>
   <h1>단원별 <em>웹 앱</em> 모음</h1>
@@ -126,6 +169,9 @@
    - sheets: worksheets 폴더 안의 파일 [{ name, file }]
    ================================================================= */
 const GH = 'https://z2x3c4v5.github.io/';
+
+// 초마클 홍보 배너의 '초마클 둘러보기' 주소 (비워 두면 버튼이 숨겨져요)
+const CHOMAKLE_URL = '';
 
 const UNITS = [
   { no: 1, title: 'Where Are You From?',
@@ -157,14 +203,14 @@ const UNITS = [
       { kind: 'share', name: '우리나라 주요 인물과 물건 소개하기', file: 'worksheets/04단원_우리나라 주요 인물과 물건 소개하기.hwpx' },
     ] },
   { no: 5, title: "Let's Go Shopping",
-    app: GH + '5th-grade_Let-s_/',
+    app: 'https://5th-grade-let-s.vercel.app/',
     expr: [["Let's go shopping.", 'Sounds good.'], ["Let's play a board game.", "Sorry, I can't."]],
     sheets: [
       { kind: 'talk',  name: "Let's go shopping 말하기 활동지", file: "worksheets/05단원_Let's go shopping 말하기 활동지.hwpx" },
       { kind: 'talk',  name: '다양한 활동 제안하기 서베이',      file: 'worksheets/05단원_다양한 활동 제안하기 서베이.hwpx' },
     ] },
   { no: 6, title: 'What Will You Do This Summer?',
-    app: GH + '5th_My-summer-vacation/',
+    app: 'https://5th-my-summer-vacation.vercel.app/',
     expr: [['What will you do this summer?', "I'll grow tomatoes."], ['What will you do this summer?', "I'll visit my grandpa."]],
     sheets: [
       { kind: 'talk',  name: 'What will you do? 말하기 활동지', file: 'worksheets/06단원_What will you do 말하기 활동지.hwpx' },
@@ -202,8 +248,8 @@ const UNITS = [
 ];
 
 const REVIEWS = [
-  { img: 'images/review_1_4.jpg', name: '1~4단원 복습 보드게임', desc: '1·2·3·4단원 표현',           url: GH + '5th_1_4_Review/' },
-  { img: 'images/review_1_6.jpg', name: '1~6단원 복습 보드게임', desc: '단원을 골라 시작 · 쓰기 포함', url: GH + '5th_1_6_Review/' },
+  { img: 'images/review_1_4.jpg', name: '1~4단원 복습 보드게임', desc: '1·2·3·4단원 표현',           url: 'https://5th-1-4-review.vercel.app/' },
+  { img: 'images/review_1_6.jpg', name: '1~6단원 복습 보드게임', desc: '단원을 골라 시작 · 쓰기 포함', url: 'https://5th-1-6-review.vercel.app/' },
   { img: 'images/review_7_9.jpg', name: '7~9단원 복습 보드게임', desc: '어제 한 일 · 음식 주문 · 물건 사기', url: GH + '5th_Review_7_9/' },
 ];
 
@@ -246,6 +292,9 @@ function gameRow(g) {
     <span class="gpic"><img src="${esc(g.img)}" alt="" loading="lazy"></span>
     <span class="gbody"><b>${esc(g.name)}</b><span>${esc(g.desc)}</span><span class="go">게임 열기</span></span></a>`;
 }
+
+const promoBtn = document.getElementById('promo-site');
+if (CHOMAKLE_URL) promoBtn.href = CHOMAKLE_URL; else promoBtn.remove();
 
 document.getElementById('units').innerHTML = UNITS.map(unitCard).join('');
 document.getElementById('reviews').innerHTML = REVIEWS.map(gameRow).join('');
