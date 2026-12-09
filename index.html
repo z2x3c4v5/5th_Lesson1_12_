@@ -34,10 +34,10 @@
   .unit { background: var(--card); border: 2px solid var(--line); border-radius: 18px; overflow: hidden;
           display: flex; flex-direction: column; scroll-margin-top: 80px; }
   .unit:target { border-color: var(--accent); }
-  .pic { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--accent-soft); }
+  .pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--accent-soft); }
   .pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
   .pic:hover img { transform: scale(1.03); }
-  .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
   .chip { align-self: flex-start; font-size: .8rem; font-weight: 800; color: var(--accent-dark);
           background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; }
   .unit h3 { margin: -6px 0 0; font-size: 1.3rem; font-weight: 800; line-height: 1.3; }
@@ -55,9 +55,10 @@
   .say .a { display: block; color: var(--muted); }
 
   ul.sheets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .dl { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px; border-radius: 12px;
+  .dl { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 7px 12px; border-radius: 12px;
         background: var(--card); border: 2px solid var(--line); text-decoration: none; color: var(--ink); }
   .dl:hover, .dl:focus-visible { border-color: var(--accent); background: var(--accent-soft); outline: none; }
+  .dl .file { flex: none; font-size: 1.35rem; line-height: 1; }
   .dl .name { flex: 1; font-weight: 700; line-height: 1.35; }
   .dl .name small { display: block; font-size: .8rem; font-weight: 500; color: var(--muted); }
   .dl .get { flex: none; font-size: .82rem; font-weight: 800; color: var(--accent-dark); }
@@ -203,13 +204,10 @@ const two = (n) => String(n).padStart(2, '0');
 function unitCard(u) {
   const ready = !!u.app;
   const img = `images/unit${two(u.no)}.jpg`;
-  const expr = u.expr.length
-    ? `<div class="box"><p class="label">주요 표현</p>${u.expr.map(([q, a]) =>
-        `<p class="say"><span class="q">${esc(q)}</span><span class="a">${esc(a)}</span></p>`).join('')}</div>`
-    : '';
   const sheets = u.sheets.length
     ? `<div><p class="label">워크시트</p><ul class="sheets">${u.sheets.map((s) =>
         `<li><a class="dl" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}">
+          <span class="file" aria-hidden="true">📄</span>
           <span class="name">${esc(s.name)}<small>${KIND[s.kind] || '워크시트'} · ${fileType(s.file)} 파일</small></span>
           <span class="get">내려받기</span></a></li>`).join('')}</ul></div>`
     : '';
@@ -223,7 +221,6 @@ function unitCard(u) {
       <span class="chip">${u.no}단원</span>
       <h3 id="t${u.no}">${esc(u.title)}</h3>
       <a class="open" href="${esc(u.app)}" target="_blank" rel="noopener">웹 앱 열기</a>
-      ${expr}
       ${sheets}
     </div>
   </section>`;
