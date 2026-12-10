@@ -223,6 +223,112 @@
   .grades a[aria-selected="true"] { background: var(--accent); color: #fff; }
   h2 .count { font-family: "Noto Sans KR", sans-serif; font-size: .95rem; color: var(--muted); font-weight: 700; }
 
+  /* ① 첫 화면 */
+  header.hero { padding: 44px 20px 4px; }
+  .kicker { display: inline-block; margin: 0 0 12px; padding: 5px 14px; border-radius: 999px; background: var(--accent-soft);
+            color: var(--accent-dark); font-weight: 800; font-size: .9rem; }
+  header.hero h1 { font-size: 2.7rem; }
+  .stats { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; }
+  .stats li { min-width: 112px; padding: 10px 16px; border-radius: 16px; background: var(--card); border: 2px solid var(--line); }
+  .stats b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.8rem; line-height: 1.1; color: var(--accent); }
+  .stats span { font-size: .85rem; font-weight: 700; color: var(--muted); }
+  .books { margin: 26px auto 0; max-width: 860px; }
+  .ask { margin: 0 0 10px; font-weight: 800; }
+  .bookrow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .book { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; border-radius: 16px;
+          background: var(--card); border: 2px solid var(--line); }
+  .bname { font-weight: 800; }
+  .book .grades { display: flex; gap: 6px; margin: 0; padding: 0; border: 0; background: none; }
+  .book .grades a { padding: 7px 18px; border-radius: 999px; border: 2px solid var(--line); font-family: var(--display); font-size: 1.15rem;
+                    color: var(--ink); text-decoration: none; }
+  .book .grades a:hover { border-color: var(--accent); }
+  .book .grades a[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .book.other { justify-content: center; text-decoration: none; color: var(--ink); background: #fff8e1; border-color: #ffe08a; }
+  .book.other:hover { border-color: #FFC107; }
+  .book .osub { font-size: .88rem; font-weight: 700; color: #8a6200; }
+  .now { margin: 18px 0 0; font-weight: 800; color: var(--muted); }
+  .now b { color: var(--ink); }
+  @media (max-width: 680px) {
+    header.hero { padding-top: 26px; }
+    header.hero h1 { font-size: 1.85rem; }
+    .stats { gap: 6px; flex-wrap: nowrap; }
+    .stats li { min-width: 0; flex: 1; padding: 8px 4px; }
+    .stats b { font-size: 1.4rem; } .stats span { font-size: .75rem; }
+    .bookrow { grid-template-columns: 1fr; gap: 8px; }
+    .book { flex-direction: row; justify-content: space-between; padding: 10px 12px; }
+    .book.other { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .book .grades a { padding: 6px 14px; }
+    .pic { aspect-ratio: 2 / 1; }
+    .unit h3 { min-height: 0; }
+  }
+
+  /* ② 가벼운 카드 */
+  .unit h3 { min-height: 2.5em; }
+  .line { margin: -4px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); min-height: 4.4em; }
+  .line .q { display: block; font-weight: 800; }
+  .line .a { display: block; color: #3d4458; }
+  .acts { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+  .btn-app { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border-radius: 14px;
+             background: var(--accent); color: #fff; text-decoration: none; font-weight: 800; font-size: 1.05rem; }
+  .btn-app:hover, .btn-app:focus-visible { background: var(--accent-dark); outline: none; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row2 > :only-child { grid-column: 1 / -1; }
+  details.ws { grid-column: 1 / -1; }
+  details.ws summary, .btn-cm { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 10px;
+             border-radius: 12px; border: 2px solid var(--line); background: var(--card); font-weight: 800; font-size: .93rem;
+             color: var(--ink); text-decoration: none; cursor: pointer; list-style: none; }
+  details.ws summary::-webkit-details-marker { display: none; }
+  details.ws summary::after { content: '▾'; color: var(--muted); }
+  details.ws[open] summary::after { content: '▴'; }
+  details.ws summary:hover { border-color: var(--accent); }
+  details.ws[open] summary { margin-bottom: 8px; border-color: var(--accent); }
+  .btn-cm, details.ws summary { white-space: nowrap; }
+  .btn-cm { background: #fff8e1; border-color: #ffe08a; color: #6b4d00; }
+  .btn-cm:hover, .btn-cm:focus-visible { border-color: #FFC107; outline: none; }
+  .row2.split { grid-template-columns: 1fr 1fr; }
+  .row2.split details.ws { grid-column: auto; }
+  .row2.split details.ws[open] { grid-column: 1 / -1; order: 2; }
+  .row2.split:has(details.ws[open]) .btn-cm { grid-column: 1 / -1; }
+
+  /* ③ 초마클 구간 */
+  .cm { background: #1F2D5A; color: #e4e9f7; margin-top: 40px; }
+  .cm-inner { max-width: 1120px; margin: 0 auto; padding: 44px 20px 48px; text-align: center; }
+  .cm-kicker { margin: 0 0 8px; color: #FFC107; font-weight: 800; }
+  .cm h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 2.1rem; line-height: 1.25; color: #fff; }
+  .cm h2 span { color: #FFC107; }
+  .cm-lead { max-width: 720px; margin: 14px auto 0; font-size: 1.05rem; }
+  .cm-lead b { color: #fff; }
+  .cm-stats { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; padding: 0; }
+  .cm-stats li { min-width: 170px; padding: 14px 18px; border-radius: 16px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.18); }
+  .cm-stats b { display: block; font-family: var(--display); font-weight: 400; font-size: 2.4rem; line-height: 1.1; color: #FFC107; }
+  .cm-stats b small { font-size: .5em; margin-left: 2px; color: #fff; }
+  .cm-stats span { font-size: .9rem; font-weight: 700; }
+  .cm-note { margin: 8px 0 0; font-size: .8rem; color: #a9b3d6; }
+  .cm-flow { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 0; padding: 0; text-align: left; }
+  .cm-flow li { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 16px; background: #fff; color: var(--ink); }
+  .cm-flow .step { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
+                   background: #FFC107; color: #1F2D5A; font-weight: 800; }
+  .cm-flow b { font-family: var(--display); font-weight: 400; font-size: 1.2rem; }
+  .cm-flow span:not(.step) { font-size: .92rem; color: #4a5068; }
+  .cm-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; }
+  .cm-cta a { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 14px; text-decoration: none; font-weight: 800; }
+  .cm-cta .main { background: #FFC107; color: #1F2D5A; }
+  .cm-cta .main:hover { background: #ffd24d; }
+  .cm-cta .ghost { border: 2px solid rgba(255,255,255,.6); color: #fff; }
+  .cm-cta .ghost:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+  @media (max-width: 860px) { .cm-flow { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 680px) {
+    .cm-inner { padding: 32px 16px 36px; }
+    .cm-lead { font-size: .98rem; }
+    .cm-stats { flex-wrap: nowrap; gap: 6px; } .cm-stats li { min-width: 0; flex: 1; padding: 10px 4px; }
+    .cm-stats b { font-size: 1.5rem; } .cm-stats span { font-size: .75rem; }
+    .cm-flow { grid-template-columns: 1fr; gap: 8px; }
+    .cm-flow li { display: grid; grid-template-columns: 30px 1fr; column-gap: 10px; padding: 12px 14px; }
+    .cm-flow .step { grid-row: span 2; }
+    .cm h2 { font-size: 1.6rem; }
+    .cm-cta a { flex: 1 1 100%; justify-content: center; }
+  }
+
   footer { text-align: center; margin: 28px auto 44px; padding: 0 20px; color: var(--muted); font-size: .9rem; }
 
   @media (max-width: 560px) {
@@ -247,19 +353,52 @@
   </div>
 </aside>
 
-<header>
-  <div class="grades" role="tablist" aria-label="학년 고르기">
-    <a href="?g=3" data-g="3" role="tab">3학년</a><a href="?g=4" data-g="4" role="tab">4학년</a><a href="?g=5" data-g="5" role="tab">5학년</a><a href="?g=6" data-g="6" role="tab">6학년</a>
+<header class="hero">
+  <p class="kicker">현직 초등교사가 수업하며 직접 만든 무료 자료</p>
+  <h1>교과서 단원마다 바로 여는<br><em>영어 말하기 웹 앱</em></h1>
+  <p class="sub">웹 앱으로 말하고, 워크시트로 친구와 나눠요. 회원가입 없이 누르면 바로 열려요.</p>
+  <ul class="stats" id="stats" aria-label="자료 수"></ul>
+  <div class="books" aria-label="교과서 고르기">
+    <p class="ask">우리 반 교과서를 골라 주세요</p>
+    <div class="bookrow">
+      <div class="book"><span class="bname">YBM(최희경)</span><span class="grades"><a href="?g=3" data-g="3">3학년</a><a href="?g=4" data-g="4">4학년</a></span></div>
+      <div class="book"><span class="bname">천재교육(함순애)</span><span class="grades"><a href="?g=5" data-g="5">5학년</a><a href="?g=6" data-g="6">6학년</a></span></div>
+      <a class="book other" href="#chomakle"><span class="bname">다른 교과서예요</span><span class="osub">초마클은 출판사와 상관없이 써요 →</span></a>
+    </div>
   </div>
-  <span class="badge" id="badge">천재교육(함순애) · 5학년 영어</span>
-  <h1>단원별 <em>수업 자료</em> 모음</h1>
-  <p class="sub" id="sub">웹 앱 · 주요표현 · 워크시트를 단원별로 보거나 한곳에 모아 볼 수 있어요.</p>
+  <p class="now" id="badge"></p>
   <div class="views" id="views" aria-label="보기 바꾸기"></div>
 </header>
 
 <nav aria-label="단원 바로가기"><div class="inner" id="nav"></div></nav>
 
 <main id="main"></main>
+
+<section class="cm" id="chomakle" aria-labelledby="cm-title">
+  <div class="cm-inner">
+    <p class="cm-kicker">초마클 · 초등영어마스터클래스</p>
+    <h2 id="cm-title">웹 앱으로 활동하고, <span>초마클로 말하기를 확인해요</span></h2>
+    <p class="cm-lead">학생이 말한 영어 문장을 AI가 듣고 바로 판정해 주는 <b>AI기반 영어말하기 튜터 시스템</b>이에요.
+      출판사와 상관없이 3~6학년 모든 단원에서 쓸 수 있어요.</p>
+    <ul class="cm-stats">
+      <li><b>20<small>개교</small></b><span>시범 사용 학교</span></li>
+      <li><b>1,030<small>명</small></b><span>등록·시범 사용 학생</span></li>
+      <li><b>1~12<small>단원</small></b><span>연간 수업 적용</span></li>
+    </ul>
+    <p class="cm-note">2026년 11월 23일 기준</p>
+    <ol class="cm-flow">
+      <li><span class="step">1</span><b>초마클로 익히기</b><span>AI 튜터와 1:1로 주요표현을 말하고, 막히면 힌트와 맞춤 복습을 받아요.</span></li>
+      <li><span class="step">2</span><b>웹 앱으로 넓히기</b><span>이 페이지의 단원 웹 앱으로 나만의 문장을 만들어 말해요.</span></li>
+      <li><span class="step">3</span><b>친구와 나누기</b><span>워크시트로 묻고 답하며 친구와 생각을 나눠요.</span></li>
+      <li><span class="step">✓</span><b>교사는 기록으로 확인</b><span>먼저 도울 학생을 찾고, 학생별 말하기 기록을 평가에 써요.</span></li>
+    </ol>
+    <div class="cm-cta">
+      <a class="main" id="cm-site" href="#" target="_blank" rel="noopener">초마클 둘러보기</a>
+      <a class="ghost" id="cm-video" href="#" target="_blank" rel="noopener">수업 영상 보기</a>
+      <a class="ghost" id="cm-contact" href="#" target="_blank" rel="noopener">도입 문의하기</a>
+    </div>
+  </div>
+</section>
 
 <footer>말하기·듣기 기능은 Chrome 브라우저에서 가장 잘 돼요.</footer>
 
@@ -573,21 +712,13 @@ const ofKind = (u, k) => u.sheets.filter((s) => s.kind === k);
 function unitCard(u) {
   // 그림이 없으면 단원 번호 표지가 보여요
   const pic = `<span class="num" aria-hidden="true">${esc(u.nav || u.no)}</span><img src="${unitImg(u)}" alt="" loading="lazy" onerror="this.remove()">`;
-  const list = (arr) => arr.length ? `<ul class="sheets">${arr.map(sheetItem).join('')}</ul>` : '';
-  const exprSheets = ofKind(u, 'expr'), appSheets = ofKind(u, 'app'), shareSheets = ofKind(u, 'share');
-  // ① 주요표현: 표현 상자 + 주요표현 워크시트
-  const secExpr = (u.expr && u.expr.length) || exprSheets.length
-    ? `<div class="sec"><p class="label">주요표현</p>${exprBox(u)}${exprSheets.length ? list(exprSheets) : '<p class="missing">주요표현 워크시트는 아직 없어요.</p>'}</div>` : '';
-  // ② 웹 앱 활동: 웹 앱 + 웹 앱 연계 워크시트
-  const appRow = u.app
-    ? `<ul class="sheets"><li><a class="dl app" href="${esc(u.app)}" target="_blank" rel="noopener">
-        <span class="file" aria-hidden="true">🧩</span>
-        <span class="name">웹 앱 열기<small>새 창에서 열려요</small></span><span class="get">열기 ↗</span></a></li></ul>`
-    : '';
-  const secApp = u.app || appSheets.length
-    ? `<div class="sec"><p class="label">웹 앱 활동</p>${appRow}${list(appSheets)}</div>` : '';
-  // ③ 쓰고 공유하기
-  const secShare = shareSheets.length ? `<div class="sec"><p class="label">쓰고 공유하기</p>${list(shareSheets)}</div>` : '';
+  // 대표 표현 한 줄 (바로 보이게)
+  const first = u.expr && u.expr[0];
+  const line = first ? `<p class="line"><span class="q">${esc(first[0])}</span><span class="a">${esc(first[1])}</span></p>` : '';
+  const app = u.app ? `<a class="btn-app" href="${esc(u.app)}" target="_blank" rel="noopener"><span aria-hidden="true">🧩</span>웹 앱 열기 ↗</a>` : '';
+  const ws = u.sheets.length
+    ? `<details class="ws"><summary><span aria-hidden="true">📄</span>워크시트 ${u.sheets.length}</summary><ul class="sheets">${u.sheets.map(sheetItem).join('')}</ul></details>` : '';
+  const cm = CHOMAKLE.site ? `<a class="btn-cm" href="${esc(CHOMAKLE.site)}" target="_blank" rel="noopener"><span aria-hidden="true">🎤</span>초마클 말하기</a>` : '';
   return `<section class="unit" id="u${unitKey(u)}" aria-labelledby="t${unitKey(u)}">
     ${u.app
       ? `<a class="pic" href="${esc(u.app)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pic}</a>`
@@ -595,7 +726,8 @@ function unitCard(u) {
     <div class="body">
       <span class="chip">${esc(unitLabel(u))}</span>
       <h3 id="t${unitKey(u)}">${esc(u.title || unitLabel(u))}</h3>
-      ${secExpr}${secApp}${secShare}
+      ${line}
+      <div class="acts">${app}<div class="row2 split">${ws}${cm}</div></div>
     </div>
   </section>`;
 }
@@ -614,6 +746,9 @@ function gameRow(g) {
     + '?subject=' + encodeURIComponent('[초마클 도입 문의]')
     + '&body=' + encodeURIComponent('학교명:\n담당 선생님 성함:\n연락처:\n사용할 학년 / 학급 수 / 학생 수:\n사용 교과서(출판사):\n문의 내용:\n'));
   set('promo-contact', CHOMAKLE.form || mail);
+  set('cm-site', CHOMAKLE.site);
+  set('cm-video', CHOMAKLE.video);
+  set('cm-contact', CHOMAKLE.form || mail);
   const c = document.getElementById('promo-contact'); if (c && !CHOMAKLE.form) c.removeAttribute('target');
 }
 
@@ -627,7 +762,15 @@ const qv = new URLSearchParams(location.search).get('v');
 const V = VIEWS.some(([k]) => k === qv) ? qv : 'units';
 const link = (g, v) => `?g=${g}` + (v === 'units' ? '' : `&v=${v}`);
 
-document.getElementById('badge').textContent = `${GRADE.book} · ${G}학년 영어`;
+document.getElementById('badge').innerHTML = `지금 보는 자료: <b>${esc(GRADE.book)} ${G}학년</b>`;
+{
+  const all = Object.values(GRADES);
+  const nApps = all.reduce((n, g) => n + g.units.filter((u) => u.app).length, 0);
+  const nSheets = all.reduce((n, g) => n + g.units.reduce((m, u) => m + u.sheets.length, 0), 0);
+  const nGames = all.reduce((n, g) => n + g.reviews.length, 0);
+  document.getElementById('stats').innerHTML = [[nApps, '단원 웹 앱'], [nSheets, '워크시트'], [nGames, '복습 게임'], ['3~6', '학년']]
+    .map(([n, t]) => `<li><b>${n}</b><span>${t}</span></li>`).join('');
+}
 document.title = `${G}학년 영어 단원별 수업 자료`;
 document.querySelectorAll('.grades a').forEach((a) => {
   a.setAttribute('aria-selected', String(a.dataset.g == G));
@@ -648,6 +791,15 @@ const laterLine = later.length ? `<p class="later">${later.join('·')}단원 자
 
 if (V === 'units') {
   main.innerHTML = `<div class="grid" id="units">${shown.map(unitCard).join('')}</div>${laterLine}${reviewSec}`;
+  // 대표 표현 상자 높이를 가장 긴 것에 맞춰, 카드마다 버튼 위치를 같게 해요
+  const even = () => {
+    const ls = [...main.querySelectorAll('.line')];
+    ls.forEach((l) => l.style.minHeight = '');
+    if (innerWidth <= 560) return; // 한 줄에 카드 하나일 때는 맞출 필요 없어요
+    const h = Math.max(0, ...ls.map((l) => l.offsetHeight));
+    ls.forEach((l) => l.style.minHeight = h + 'px');
+  };
+  even(); document.fonts && document.fonts.ready.then(even); addEventListener('resize', even);
   document.getElementById('nav').innerHTML =
     shown.map((u) => `<a href="#u${unitKey(u)}" aria-label="${esc(unitLabel(u))}">${esc(u.nav || u.no)}</a>`).join('') +
     (GRADE.reviews.length ? '<a href="#review">복습 활동</a>' : '');
