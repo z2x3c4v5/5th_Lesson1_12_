@@ -61,6 +61,12 @@
   .say + .say { border-top: 1px solid var(--line); }
   .say .q { display: block; font-weight: 700; }
   .say .a { display: block; color: var(--muted); }
+  details.expr summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+                         margin: 0; font-size: .95rem; color: var(--accent-dark); }
+  details.expr summary::-webkit-details-marker { display: none; }
+  details.expr summary::after { content: '보기 ▾'; font-size: .8rem; color: var(--muted); }
+  details.expr[open] summary::after { content: '접기 ▴'; }
+  details.expr[open] summary { margin-bottom: 4px; }
 
   ul.sheets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .dl { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 7px 12px; border-radius: 12px;
@@ -264,57 +270,68 @@ const REVIEWS5 = [
 const W6 = 'worksheets/6/';
 const UNITS6 = [
   { no: 1,  title: 'What Grade Are You In?', app: '',
+    expr: [['What grade are you in?', "I'm in the sixth grade."]],
     sheets: [
-      { kind: 'talk',  name: 'What grade are you in? 인포메이션 갭', file: W6 + '01단원_What grade are you in 인포메이션 갭.hwpx' },
+      { kind: 'talk',  name: 'What grade are you in? Information Gap', file: W6 + '01단원_What grade are you in Information Gap.hwpx' },
     ] },
   { no: 2,  title: 'What Season Do You Like?', app: '',
+    expr: [['What season do you like?', 'I like summer.'], ['I like summer, too.', 'I see. Good for you.']],
     sheets: [
-      { kind: 'talk',  name: 'What season do you like? 말하기 활동지', file: W6 + '02단원_What season do you like 말하기 활동지.hwpx' },
+      { kind: 'talk',  name: 'What season do you like? Speaking Activity', file: W6 + '02단원_What season do you like Speaking Activity.hwpx' },
       { kind: 'share', name: '계절 시 공유하기 워크시트',               file: W6 + '02단원_계절 시 공유하기 워크시트.hwpx' },
     ] },
   { no: 3,  title: 'When Is Your Birthday?', app: '',
+    expr: [['When is your birthday?', "It's May 5th."]],
     sheets: [
-      { kind: 'talk',  name: 'When is your birthday? 인포메이션 갭', file: W6 + '03단원_When is your birthday 인포메이션 갭.hwp' },
+      { kind: 'talk',  name: 'When is your birthday? Information Gap', file: W6 + '03단원_When is your birthday Information Gap.hwp' },
       { kind: 'share', name: '환경 기념일 포스터 공유하기 워크시트',   file: W6 + '03단원_환경 기념일 포스터 공유하기 워크시트.hwpx' },
     ] },
   { no: 4,  title: 'Why Are You Happy?', app: 'https://gemini.google.com/share/02657f62973d',
+    expr: [['How are you?', "I'm happy."], ['Why are you happy?', 'Because I got a present.']],
     sheets: [
-      { kind: 'talk',  name: 'Why are you happy? 라인 빙고', file: W6 + '04단원_Why are you happy 라인 빙고.hwpx' },
-      { kind: 'talk',  name: 'Why are you happy? 서베이',   file: W6 + '04단원_Why are you happy 서베이.hwpx' },
+      { kind: 'talk',  name: 'Why are you happy? Line Bingo', file: W6 + '04단원_Why are you happy Line Bingo.hwpx' },
+      { kind: 'talk',  name: 'Why are you happy? Survey',   file: W6 + '04단원_Why are you happy Survey.hwpx' },
     ] },
   { no: 5,  title: 'Where Is ABC Library?', app: '',
+    expr: [['Where is ABC Library?', 'Go straight and turn left.'], ['Where is ABC Library?', "It's on your right."]],
     sheets: [
       { kind: 'share', name: '우리동네 소개하기 워크시트', file: W6 + '05단원_우리동네 소개하기 워크시트.hwpx' },
     ] },
   { no: 6,  title: 'He Has Blue Eyes.', app: 'https://6th-lesson6-he-has-blue-eyes.vercel.app/',
+    expr: [['What does he look like?', 'He has blue eyes.']],
     sheets: [
-      { kind: 'talk',  name: 'He has blue eyes. 인포메이션 갭', file: W6 + '06단원_He has blue eyes 인포메이션 갭.hwpx' },
+      { kind: 'talk',  name: 'He has blue eyes. Information Gap', file: W6 + '06단원_He has blue eyes Information Gap.hwpx' },
     ] },
   { no: 7,  title: 'Can You Come to the Movie Festival?', app: 'https://6th-can-you-come-to-the.vercel.app/',
+    expr: [['Can you come to the movie festival?', 'Sure, I can.'], ['Can you come to the movie festival?', "Sorry, I can't."]],
     sheets: [
       { kind: 'app',   name: '친구 초대하기 워크시트',          file: W6 + '07단원_친구 초대하기 워크시트.hwpx' },
       { kind: 'share', name: '축제 초대장 공유하기 워크시트',    file: W6 + '07단원_축제 초대장 공유하기 워크시트.hwpx' },
     ] },
   { no: 8,  title: "It's Taller than the Tree.", app: 'https://6thcomparison.vercel.app/',
+    expr: [['Who is taller, Tom or Jake?', 'Tom is taller than Jake.'], ['Which is bigger, a goose egg or a chicken egg?', 'A goose egg is bigger than a chicken egg.']],
     sheets: [
-      { kind: 'talk',  name: '비교급 퀴즈 워크시트',                 file: W6 + '08단원_비교급 퀴즈 워크시트.hwpx' },
+      { kind: 'talk',  name: 'Comparative Challenge Quiz',                 file: W6 + '08단원_Comparative Challenge Quiz.hwpx' },
       { kind: 'app',   name: 'AI 친구 비교하기 워크시트',            file: W6 + '08단원_AI 친구 비교하기 워크시트.hwpx' },
       { kind: 'share', name: '한국과 다른 나라 비교 글쓰기 워크시트', file: W6 + '08단원_한국과 다른 나라 비교 글쓰기 워크시트.hwpx' },
     ] },
   { no: 9,  title: 'What Are You Going to Do?', app: GH + '6th_My_Plan/',
+    expr: [['What are you going to do this weekend?', "I'm going to go camping."], ['What are you going to do tomorrow?', "I'm going to visit my grandparents."]],
     sheets: [
-      { kind: 'talk',  name: 'What are you going to do? 서베이', file: W6 + '09단원_What are you going to do 서베이.hwpx' },
+      { kind: 'talk',  name: 'What are you going to do? Survey', file: W6 + '09단원_What are you going to do Survey.hwpx' },
       { kind: 'share', name: '나의 계획 공유하기 워크시트',        file: W6 + '09단원_나의 계획 공유하기 워크시트.hwpx' },
     ] },
   { no: 10, title: 'How Often Do You Exercise?', app: GH + '10th_How_Often/',
+    expr: [['How often do you exercise?', 'I exercise twice a week.']],
     sheets: [
-      { kind: 'talk',  name: 'How often do you exercise? 인포메이션 갭', file: W6 + '10단원_How often do you exercise 인포메이션 갭.hwpx' },
+      { kind: 'talk',  name: 'How often do you exercise? Information Gap', file: W6 + '10단원_How often do you exercise Information Gap.hwpx' },
       { kind: 'talk',  name: '생활 습관 묻고 답하기 워크시트',            file: W6 + '10단원_생활 습관 묻고 답하기 워크시트.hwpx' },
     ] },
   { no: 11, title: 'Do You Know Anything about Tuho?', app: '',
+    expr: [['Do you know anything about tuho?', "Yes, I do. It's a Korean game."], ['Do you know anything about saris?', "No, I don't. / I have no idea."]],
     sheets: [
       { kind: 'talk',  name: '세계 전통문화 듣고 쓰기 활동지',  file: W6 + '11단원_세계 전통문화 듣고 쓰기 활동지.hwpx' },
-      { kind: 'talk',  name: 'Tuho 인포메이션 갭 정보카드',      file: W6 + '11단원_Tuho 인포메이션 갭 정보카드.hwpx' },
+      { kind: 'talk',  name: 'Tuho Information Gap Cards',      file: W6 + '11단원_Tuho Information Gap Cards.hwpx' },
     ] },
   { no: 12, title: 'Did You Win the Quiz?', app: '', sheets: [] },
 ];
@@ -340,6 +357,11 @@ const KIND = { talk: '말하기 활동', share: '쓰고 공유하기', app: '웹
 // 파일 주소 (공백·한글이 있어도 열리도록 인코딩)
 const sheetHref = (s) => s.file.split('/').map(encodeURIComponent).join('/');
 const two = (n) => String(n).padStart(2, '0');
+// 주요표현: '주요표현'을 누르면 펼쳐지는 상자
+const exprBox = (u) => (u.expr && u.expr.length)
+  ? `<details class="box expr"><summary class="label">주요표현</summary>${u.expr.map(([q, a]) =>
+      `<p class="say"><span class="q">${esc(q)}</span><span class="a">${esc(a)}</span></p>`).join('')}</details>`
+  : '';
 
 function unitCard(u) {
   const ready = !!u.app;
@@ -353,7 +375,7 @@ function unitCard(u) {
     : '';
   if (!ready) return `<section class="unit off" id="u${u.no}">
       <div class="pic" aria-hidden="true">${u.no}</div>
-      <div class="body"><span class="chip">${u.no}단원</span><h3${u.title ? ' class="t"' : ''}>${u.title ? esc(u.title) : '준비 중'}</h3><p class="soon">${u.title ? '웹 앱은 준비 중이에요.' : '다음에 올라와요.'}</p>${sheets}</div>
+      <div class="body"><span class="chip">${u.no}단원</span><h3${u.title ? ' class="t"' : ''}>${u.title ? esc(u.title) : '준비 중'}</h3><p class="soon">${u.title ? '웹 앱은 준비 중이에요.' : '다음에 올라와요.'}</p>${exprBox(u)}${sheets}</div>
     </section>`;
   return `<section class="unit" id="u${u.no}" aria-labelledby="t${u.no}">
     <a class="pic" href="${esc(u.app)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${img}" alt="" loading="lazy"></a>
@@ -361,6 +383,7 @@ function unitCard(u) {
       <span class="chip">${u.no}단원</span>
       <h3 id="t${u.no}">${esc(u.title)}</h3>
       <a class="open" href="${esc(u.app)}" target="_blank" rel="noopener">웹 앱 열기</a>
+      ${exprBox(u)}
       ${sheets}
     </div>
   </section>`;
