@@ -81,7 +81,6 @@
   .sec + .sec { padding-top: 12px; border-top: 1px dashed var(--line); }
   .sec .label { margin: 0; }
   .missing { margin: 0; font-size: .85rem; color: #a3a9bb; }
-  .later { margin: 18px 0 0; text-align: center; color: var(--muted); }
 
   /* 보기 바꾸기 (단원별 · 웹 앱 · 주요표현 · 워크시트) */
   .views { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 18px 0 0; }
@@ -232,8 +231,6 @@
 
   /* ① 첫 화면 */
   header.hero { padding: 44px 20px 4px; }
-  .kicker { display: inline-block; margin: 0 0 12px; padding: 5px 14px; border-radius: 999px; background: var(--accent-soft);
-            color: var(--accent-dark); font-weight: 800; font-size: .9rem; }
   header.hero h1 { font-size: 2.7rem; }
   .stats { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; }
   .stats li { min-width: 112px; padding: 10px 16px; border-radius: 16px; background: var(--card); border: 2px solid var(--line); }
@@ -300,7 +297,7 @@
   <div class="inner">
     <span class="logo">초마클<small>(초등영어마스터클래스)</small></span>
     <p class="msg"><span class="l1"><span class="pre">수업시간에 바로 활용할 수 있는 </span><b class="hook">AI기반 영어말하기 <span class="nw">튜터 시스템!</span></b></span>
-      <span class="l2"><span class="pre">학생 말소리를 AI가 듣고 판정해요 · 출판사 상관없이 3~6학년 · </span><b>20개교 1,030명 사용 중</b></span></p>
+      <span class="l2"><span class="pre">학생 말소리를 AI가 듣고 판정해요 · </span><b>출판사 상관없이 5~6학년</b></span></p>
     <div class="cta">
       <a class="main" id="promo-site" href="#" target="_blank" rel="noopener">둘러보기</a>
       <a class="ghost" id="promo-video" href="#" target="_blank" rel="noopener">수업 영상</a>
@@ -310,9 +307,8 @@
 </aside>
 
 <header class="hero">
-  <p class="kicker">현직 초등교사가 수업하며 직접 만든 무료 자료</p>
-  <h1>교과서 단원마다 바로 여는<br><em>영어 말하기 웹 앱</em></h1>
-  <p class="sub">웹 앱으로 말하고, 워크시트로 친구와 나눠요. 회원가입 없이 누르면 바로 열려요.</p>
+  <h1>단원별 웹 앱부터 워크시트까지<br><em>초등 영어 수업 자료 모음</em></h1>
+  <p class="sub">단원 웹 앱 · 주요표현 · 워크시트 · 복습 게임을 단원별로 모았어요. 회원가입 없이 바로 쓸 수 있어요.</p>
   <ul class="stats" id="stats" aria-label="자료 수"></ul>
   <div class="books" aria-label="교과서 고르기">
     <p class="ask">우리 반 교과서를 골라 주세요</p>
@@ -340,7 +336,7 @@
    - expr:   주요표현 [['질문', '대답'], ...]
    - sheets: worksheets 폴더 안의 파일 [{ kind, name, file }]
              kind: 'expr' 주요표현 워크시트 · 'app' 웹 앱 연계 · 'share' 쓰고 공유하기
-   웹 앱 · 주요표현 · 워크시트가 하나도 없는 단원은 카드 없이 '준비하고 있어요' 한 줄로 보여요.
+   웹 앱 · 주요표현 · 워크시트가 하나도 없는 단원은 카드 없이 빠져요.
    ================================================================= */
 const GH = 'https://z2x3c4v5.github.io/';
 
@@ -709,14 +705,11 @@ const main = document.getElementById('main');
 const nav = document.querySelector('nav');
 const shown = GRADE.units.filter(hasAny);
 // 1~12단원 중 자료가 없는 단원 (통합 자료가 다루는 단원은 빼요)
-const covered = new Set(shown.flatMap((u) => u.covers || (u.key ? [] : [u.no])));
-const later = Array.from({ length: 12 }, (_, i) => i + 1).filter((n) => !covered.has(n));
 const reviewSec = GRADE.reviews.length
   ? `<h2 id="review">복습 활동</h2><div class="games">${GRADE.reviews.map(gameRow).join('')}</div>` : '';
-const laterLine = later.length ? `<p class="later">${later.join('·')}단원 자료는 준비하고 있어요.</p>` : '';
 
 if (V === 'units') {
-  main.innerHTML = `<div class="grid" id="units">${shown.map(unitCard).join('')}</div>${laterLine}${reviewSec}`;
+  main.innerHTML = `<div class="grid" id="units">${shown.map(unitCard).join('')}</div>${reviewSec}`;
   // 대표 표현 상자 높이를 가장 긴 것에 맞춰, 카드마다 버튼 위치를 같게 해요
   const even = () => {
     const ls = [...main.querySelectorAll('.line')];
