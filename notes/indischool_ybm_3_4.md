@@ -16,7 +16,7 @@
 | 7 | I Have a Pencil. | — | — | [Do you have a ~? Survey](https://indischool.com/boards/libForeign/37606784) ✅ | 7단원 3차시 물건 주인 Survey.hwpx → 07단원_물건 주인 서베이.hwpx |
 | 7 | I Have a Pencil. | [What's in my bag?](https://z2x3c4v5.github.io/3th_What-s_in_my_bag/) ✅ | — | [나만의 가방 꾸미고 Survey](https://indischool.com/boards/libForeign/37608696) ✅ | 3학년_7단원_4차시_Survey_Part2.hwpx → 07단원_나만의 가방 서베이.hwpx |
 | 6~8 통합 | Meet My Friends! | [3rd_6th_8th_Project](https://z2x3c4v5.github.io/3rd_6th_8th_Project/) ✅ | — | [AI 친구 Survey](https://indischool.com/boards/libForeign/37615159) ✅ | 3rd__Meet_My_AI_Friends_Worksheet.hwpx → 06-08단원_Meet my AI friends 워크시트.hwpx |
-| 9 | What Color Is It? (페이지 반영됨) | [3rd_What_Color_Is_It](https://z2x3c4v5.github.io/3rd_What_Color_Is_It/) ✅ | — | 찾지 못함 (2026-12-10 오후 3시 40분쯤 다른 크롬으로 확인하려 했으나 인디스쿨 로그인이 안 되어 있어 확인 못 함) | 3학년_색깔단원_Survey_Do_you_like.hwpx (선생님이 채팅으로 보내 주심) → 09단원_What color is it 서베이.hwpx |
+| 9 | What Color Is It? (페이지 반영됨) | [3rd_What_Color_Is_It](https://z2x3c4v5.github.io/3rd_What_Color_Is_It/) ✅ | — | [웹 앱 + Do you like ~? Survey](https://indischool.com/boards/libForeign/37624888) ✅ | 3학년_색깔단원_Survey_Do_you_like.hwpx → 09단원_What color is it 서베이.hwpx |
 
 ## 4학년
 
@@ -29,7 +29,7 @@
 
 ## 찾지 못한 것
 
-- 3학년 1~4단원, 8단원, 10~12단원 개별 글: 없음 (8단원은 6~8 통합 글만 있음, 9단원은 웹 앱·워크시트만 있고 인디스쿨 글은 확인하지 못함)
+- 3학년 1~4단원, 8단원, 10~12단원 개별 글: 없음 (8단원은 6~8 통합 글만 있음)
 - 4학년 1~4단원, 9~12단원 글: 없음
 - 4학년 복습 보드게임: 글을 찾지 못함
 - 3학년 2학기 복습 보드게임: 글을 찾지 못함
