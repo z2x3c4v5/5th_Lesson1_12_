@@ -35,6 +35,33 @@
 | 11 | Do You Know Anything about Tuho? | — | 찾지 못함 | [Information Gap](https://indischool.com/boards/libForeign/37624289) ✅ | 6학년_11단원_Do_You_Know_Anything_about_Tuho_Information_Gap_정보카드.hwpx |
 | 12 | (글 없음) | — | — | 찾지 못함 | — |
 
+## worksheets/6/에 넣은 파일
+
+글의 첨부 파일과 크기가 같은 파일을 크롬 다운로드 폴더에서 골라 이름만 바꿔 넣음.
+
+| 저장한 이름 | 인디스쿨 첨부 이름 |
+|---|---|
+| 01단원_What grade are you in 인포메이션 갭.hwpx | Speaking_Activity___1__What_grade_are_you_in.hwpx |
+| 02단원_What season do you like 말하기 활동지.hwpx | 6___Speaking_Activity___2__What_Season_Do_You_Like.hwpx |
+| 02단원_계절 시 공유하기 워크시트.hwpx | 6학년 2단원 시 공유하기 워크시트.hwpx |
+| 03단원_When is your birthday 인포메이션 갭.hwp | 6_3_Speaking_Activity (1).hwp |
+| 03단원_환경 기념일 포스터 공유하기 워크시트.hwpx | 6학년 3단원 환경 기념일 포스터 공유하기 Worksheet.hwpx |
+| 04단원_Why are you happy 라인 빙고.hwpx | 6학년 4단원 1차시 Line Bingo.hwpx |
+| 04단원_Why are you happy 서베이.hwpx | 6_Speaking_Activity___4__Why_are_you_happy.hwpx |
+| 05단원_우리동네 소개하기 워크시트.hwpx | 6___3___________________Worksheet (4).hwpx |
+| 06단원_He has blue eyes 인포메이션 갭.hwpx | 6___Speaking_Activity___6__He Has Blue eyes.hwpx |
+| 07단원_축제 초대장 공유하기 워크시트.hwpx | 6th_7단원_행사 공유_.hwpx |
+| 07단원_친구 초대하기 워크시트.hwpx | 6_다양한 행사 초대하기.hwpx (이전부터 있던 파일) |
+| 08단원_비교급 퀴즈 워크시트.hwpx | comparatives_grade6_worksheet_v7_writing_space.hwpx |
+| 08단원_AI 친구 비교하기 워크시트.hwpx | 6th_8단원_AI_Friends_Comparison_.hwpx |
+| 08단원_한국과 다른 나라 비교 글쓰기 워크시트.hwpx | 6th_8단원_Country_Comparison_Country.hwpx |
+| 09단원_What are you going to do 서베이.hwpx | 6학년_9과_Survey_Activity_.hwpx |
+| 09단원_나의 계획 공유하기 워크시트.hwpx | worksheet_나의계획공유하기.hwpx (이전부터 있던 파일) |
+| 10단원_How often do you exercise 인포메이션 갭.hwpx | 6학년_10단원_How_Often_Do_You_Exercise_Information_Gap.hwpx |
+| 10단원_생활 습관 묻고 답하기 워크시트.hwpx | worksheet_생활습관묻고답하기.hwpx (이전부터 있던 파일) |
+| 11단원_세계 전통문화 듣고 쓰기 활동지.hwpx | 6학년 세계 전통문화 듣고 쓰기 활동지.hwpx |
+| 11단원_Tuho 인포메이션 갭 정보카드.hwpx | 6학년_11단원_Do_You_Know_Anything_about_Tuho_Information_Gap_정보카드.hwpx |
+
 ## 찾지 못한 것
 
 - 1·2·3·5·11단원 웹 앱: 글에 웹 앱 주소가 없음 (1·5·6단원은 학생 결과물 캔바 사이트만 있음)
