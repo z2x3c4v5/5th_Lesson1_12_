@@ -77,6 +77,10 @@
   .dl.app:hover, .dl.app:focus-visible { background: var(--accent-dark); border-color: var(--accent-dark); }
   .dl.app small, .dl.app .get { color: #fff; }
 
+  .sec { display: flex; flex-direction: column; gap: 8px; }
+  .sec + .sec { padding-top: 12px; border-top: 1px dashed var(--line); }
+  .sec .label { margin: 0; }
+  .missing { margin: 0; font-size: .85rem; color: #a3a9bb; }
   .later { margin: 18px 0 0; text-align: center; color: var(--muted); }
 
   /* 보기 바꾸기 (단원별 · 웹 앱 · 주요표현 · 워크시트) */
@@ -103,7 +107,9 @@
   .extable tbody th .chip { display: inline-block; margin-bottom: 4px; }
   .extable tbody th b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.05rem; line-height: 1.3; }
   .extable tbody th .fn { display: block; margin-top: 4px; font-size: .82rem; color: var(--accent-dark); font-weight: 700; }
-  .extable td.q { font-weight: 700; width: 42%; }
+  .extable td.q { font-weight: 700; width: 30%; }
+  .extable td.ws { width: 250px; border-left: 1px solid var(--line); }
+  .extable td.ws > * + * { margin-top: 6px; }
   .extable td.a { color: #3d4458; }
   .extable tr.last td, .extable tr.last th { border-bottom: 2px solid var(--line); }
   .extable tbody tr:last-child td, .extable tbody tr:last-child th { border-bottom: 0; }
@@ -114,15 +120,16 @@
     .extable, .extable tbody, .extable tr, .extable th, .extable td { display: block; width: auto !important; }
     .extable tbody th { border-right: 0; }
     .extable td { border-bottom: 0; padding-top: 2px; padding-bottom: 2px; }
-    .extable td.a { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .extable td.a { padding-bottom: 10px; }
+    .extable td.ws { border-left: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
   }
 
   /* 워크시트 모아 보기: 단원(줄) × 활동 종류(칸) 표 */
   :root { --talk: #1f78c8; --talk-soft: #e7f2fc; --share: #23875a; --share-soft: #e5f4ec; --app: #6b46c9; --app-soft: #f0ebfb; }
-  .k-talk { --k: var(--talk); --ks: var(--talk-soft); } .k-share { --k: var(--share); --ks: var(--share-soft); } .k-app { --k: var(--app); --ks: var(--app-soft); }
+  .k-expr { --k: var(--talk); --ks: var(--talk-soft); } .k-share { --k: var(--share); --ks: var(--share-soft); } .k-app { --k: var(--app); --ks: var(--app-soft); }
   .summary { margin: 0 0 12px; color: var(--muted); font-weight: 700; }
-  .tools button.k-talk, .tools button.k-share, .tools button.k-app { border-color: var(--ks); }
-  .tools button.k-talk[aria-pressed="true"], .tools button.k-share[aria-pressed="true"], .tools button.k-app[aria-pressed="true"] { background: var(--k); border-color: var(--k); }
+  .tools button.k-expr, .tools button.k-share, .tools button.k-app { border-color: var(--ks); }
+  .tools button.k-expr[aria-pressed="true"], .tools button.k-share[aria-pressed="true"], .tools button.k-app[aria-pressed="true"] { background: var(--k); border-color: var(--k); }
   table.sheettable { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card);
                      border: 2px solid var(--line); border-radius: 16px; overflow: hidden; }
   .sheettable th, .sheettable td { padding: 10px 12px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); }
@@ -140,18 +147,14 @@
   .mini:hover, .mini:focus-visible { border-color: var(--k); outline: none; }
   .mini .nm { flex: 1; }
   .mini small { flex: none; font-size: .75rem; font-weight: 800; color: var(--k); }
-  .sheettable td.apps { width: 200px; }
-  .sheettable td.list .wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; }
-  .sheettable td > a + a { margin-top: 0; }
-  .sheettable td.apps a + a { margin-top: 6px; }
+  .sheettable td > * + * { margin-top: 6px; }
+  .sheettable[data-k="expr"] .c-app, .sheettable[data-k="expr"] .c-share,
+  .sheettable[data-k="app"] .c-expr, .sheettable[data-k="app"] .c-share,
+  .sheettable[data-k="share"] .c-expr, .sheettable[data-k="share"] .c-app { display: none; }
   .appbtn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 6px 10px; border-radius: 10px;
             background: var(--accent); color: #fff; text-decoration: none; font-weight: 800; font-size: .9rem; }
   .appbtn:hover, .appbtn:focus-visible { background: var(--accent-dark); outline: none; }
-  .noapp { color: var(--muted); font-size: .85rem; }
-  .mini .tag { flex: none; font-size: .72rem; font-weight: 800; color: #fff; background: var(--k); border-radius: 6px; padding: 2px 6px; }
-  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 10px; font-size: .88rem; color: var(--muted); font-weight: 700; }
-  .legend span::before { content: ''; display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--k); margin-right: 5px; }
-  .sheettable a.mini.hide { display: none; }
+  .noapp { display: block; color: #a3a9bb; font-size: .85rem; }
   .sheettable tr.empty { display: none; }
   @media (max-width: 760px) {
     .sheettable thead { display: none; }
@@ -159,8 +162,7 @@
     .sheettable tbody th { width: auto; border-bottom: 0; padding-bottom: 2px; }
     .sheettable tbody th b { display: inline; margin-left: 6px; }
     .sheettable td { border-bottom: 0; padding-top: 4px; padding-bottom: 4px; }
-    .sheettable td.apps { width: auto; }
-    .sheettable td.list .wrap { grid-template-columns: 1fr; }
+    .sheettable td::before { content: attr(data-label); display: block; font-size: .78rem; font-weight: 800; color: var(--k); margin-bottom: 4px; }
     .sheettable tr { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
     .sheettable tr:last-child { border-bottom: 0; }
   }
@@ -169,7 +171,7 @@
     .promo, nav, .views, .grades, .tools, footer, .sub { display: none !important; }
     body { background: #fff; font-size: 14px; }
     header { padding-top: 0; }
-    .extable tbody th { width: 160px; } .extable tr { break-inside: avoid; }
+    .extable tbody th { width: 160px; } .extable tr { break-inside: avoid; } .extable .ws { display: none; }
     .sheettable tbody th { width: 160px; }
   }
 
@@ -264,6 +266,7 @@
    - func:   의사소통 기능 (주요표현 모아 보기에 나와요)
    - expr:   주요표현 [['질문', '대답'], ...]
    - sheets: worksheets 폴더 안의 파일 [{ kind, name, file }]
+             kind: 'expr' 주요표현 워크시트 · 'app' 웹 앱 연계 · 'share' 쓰고 공유하기
    웹 앱 · 주요표현 · 워크시트가 하나도 없는 단원은 카드 없이 '준비하고 있어요' 한 줄로 보여요.
    ================================================================= */
 const GH = 'https://z2x3c4v5.github.io/';
@@ -283,79 +286,79 @@ const UNITS5 = [
     func: '출신 묻고 답하기 · 처음 만나 인사하기',
     expr: [['Where are you from?', "I'm from Korea."], ['Nice to meet you.', 'Nice to meet you, too.']],
     sheets: [
-      { kind: 'talk',  name: 'Where are you from? 말하기 활동지', file: 'worksheets/01단원_Where are you from 말하기 활동지.hwpx' },
-      { kind: 'share', name: '나의 AI 친구 소개하기',            file: 'worksheets/01단원_나의 AI 친구 소개하기.hwpx' },
+      { kind: 'expr',   name: 'Where are you from? 말하기 활동지', file: 'worksheets/01단원_Where are you from 말하기 활동지.hwpx' },
+      { kind: 'app',   name: '나의 AI 친구 소개하기',            file: 'worksheets/01단원_나의 AI 친구 소개하기.hwpx' },
     ] },
   { no: 2, title: 'What Are These?',
     app: 'https://gemini.google.com/share/379f28967332',
     func: '물건 이름 묻고 답하기',
     expr: [['What are these?', "They're scissors."], ['What are those?', "They're maps."]],
     sheets: [
-      { kind: 'talk',  name: 'What are these? 말하기 활동지', file: 'worksheets/02단원_What are these 말하기 활동지.hwpx' },
-      { kind: 'share', name: '내 물건 친구들에게 소개하기',    file: 'worksheets/02단원_내 물건 친구들에게 소개하기.hwpx' },
+      { kind: 'expr',   name: 'What are these? 말하기 활동지', file: 'worksheets/02단원_What are these 말하기 활동지.hwpx' },
+      { kind: 'app',   name: '내 물건 친구들에게 소개하기',    file: 'worksheets/02단원_내 물건 친구들에게 소개하기.hwpx' },
     ] },
   { no: 3, title: 'Can I Take Pictures?',
     app: 'https://gemini.google.com/share/ccba1088d40e',
     func: '허락 요청하고 답하기',
     expr: [['Can I take pictures?', 'Yes, you can.'], ['Can I eat here?', "No, you can't."]],
     sheets: [
-      { kind: 'talk',  name: 'Can I take pictures? 서베이',  file: 'worksheets/03단원_Can I take pictures 서베이.hwpx' },
-      { kind: 'share', name: '부산의 공공장소 소개하기',       file: 'worksheets/03단원_부산의 공공장소 소개하기.hwpx' },
+      { kind: 'expr',   name: 'Can I take pictures? 서베이',  file: 'worksheets/03단원_Can I take pictures 서베이.hwpx' },
+      { kind: 'app',   name: '부산의 공공장소 소개하기',       file: 'worksheets/03단원_부산의 공공장소 소개하기.hwpx' },
     ] },
   { no: 4, title: 'Whose Pen Is This?',
     app: 'https://gemini.google.com/share/6a72d1885dd0',
     func: '물건 주인 묻고 답하기',
     expr: [['Whose pen is this?', "It's mine."], ['Whose bag is that?', "It's Eric's."]],
     sheets: [
-      { kind: 'talk',  name: 'Whose pen is this? 말하기 활동지', file: 'worksheets/04단원_Whose pen is this 말하기 활동지.hwpx' },
-      { kind: 'share', name: '우리나라 주요 인물과 물건 소개하기', file: 'worksheets/04단원_우리나라 주요 인물과 물건 소개하기.hwpx' },
+      { kind: 'expr',   name: 'Whose pen is this? 말하기 활동지', file: 'worksheets/04단원_Whose pen is this 말하기 활동지.hwpx' },
+      { kind: 'app',   name: '우리나라 주요 인물과 물건 소개하기', file: 'worksheets/04단원_우리나라 주요 인물과 물건 소개하기.hwpx' },
     ] },
   { no: 5, title: "Let's Go Shopping",
     app: 'https://5th-grade-let-s.vercel.app/',
     func: '제안하고 답하기',
     expr: [["Let's go shopping.", 'Sounds good.'], ["Let's play a board game.", "Sorry, I can't."]],
     sheets: [
-      { kind: 'talk',  name: "Let's go shopping 말하기 활동지", file: "worksheets/05단원_Let's go shopping 말하기 활동지.hwpx" },
-      { kind: 'talk',  name: '다양한 활동 제안하기 서베이',      file: 'worksheets/05단원_다양한 활동 제안하기 서베이.hwpx' },
+      { kind: 'expr',   name: "Let's go shopping 말하기 활동지", file: "worksheets/05단원_Let's go shopping 말하기 활동지.hwpx" },
+      { kind: 'app',    name: '다양한 활동 제안하기 서베이',      file: 'worksheets/05단원_다양한 활동 제안하기 서베이.hwpx' },
     ] },
   { no: 6, title: 'What Will You Do This Summer?',
     app: 'https://5th-my-summer-vacation.vercel.app/',
     func: '방학 계획 묻고 답하기',
     expr: [['What will you do this summer?', "I'll grow tomatoes."], ['What will you do this summer?', "I'll visit my grandpa."]],
     sheets: [
-      { kind: 'talk',  name: 'What will you do? 말하기 활동지', file: 'worksheets/06단원_What will you do 말하기 활동지.hwpx' },
-      { kind: 'share', name: '나의 여름방학 계획 공유하기',      file: 'worksheets/06단원_나의 여름방학 계획 공유하기.hwpx' },
+      { kind: 'expr',   name: 'What will you do? 말하기 활동지', file: 'worksheets/06단원_What will you do 말하기 활동지.hwpx' },
+      { kind: 'app',   name: '나의 여름방학 계획 공유하기',      file: 'worksheets/06단원_나의 여름방학 계획 공유하기.hwpx' },
     ] },
   { no: 7, title: 'What Did You Do Yesterday?',
     app: 'https://5th-past-tense-practice.vercel.app/',
     func: '지난 일 묻고 답하기',
     expr: [['What did you do yesterday?', 'I played basketball.'], ['How was your weekend?', 'It was great. I went to a festival.']],
     sheets: [
-      { kind: 'app', name: '과거형 학습지 (1~3장)', file: 'worksheets/07단원_과거형 학습지.docx' },
-      { kind: 'app', name: '과거형 평가지 (A·B)',  file: 'worksheets/07단원_과거형 평가지 A·B.docx' },
+      { kind: 'app',   name: '과거형 학습지 (1~3장)', file: 'worksheets/07단원_과거형 학습지.docx' },
+      { kind: 'app',   name: '과거형 평가지 (A·B)',  file: 'worksheets/07단원_과거형 평가지 A·B.docx' },
     ] },
   { no: 8, title: 'What Would You Like?',
     app: GH + 'K_FOOD_INTRODUCTION/',
     func: '음식 주문하고 권하기',
     expr: [['What would you like?', "I'd like pizza, please."], ['Do you want some more?', 'Yes, please. / No, thanks.']],
     sheets: [
-      { kind: 'app', name: 'K-Food 소개하기 워크시트', file: 'worksheets/08단원_K-Food 소개하기 워크시트.hwpx' },
+      { kind: 'app',   name: 'K-Food 소개하기 워크시트', file: 'worksheets/08단원_K-Food 소개하기 워크시트.hwpx' },
     ] },
   { no: 9, title: 'How Much Are the Socks?',
     app: GH + 'K_ITMES/',
     func: '값과 색깔 묻고 답하기',
     expr: [['How much are the socks?', "They're ten thousand won."], ['What color do you want?', 'I want red, please.']],
     sheets: [
-      { kind: 'talk', name: 'How much? 말하기·쓰기 활동지', file: 'worksheets/09단원_How much 말하기·쓰기 활동지.hwpx' },
-      { kind: 'app',  name: 'K-Item 쇼핑 워크시트',         file: 'worksheets/09단원_K-Item 쇼핑 워크시트.hwpx' },
+      { kind: 'expr',  name: 'How much? 말하기·쓰기 활동지', file: 'worksheets/09단원_How much 말하기·쓰기 활동지.hwpx' },
+      { kind: 'app',    name: 'K-Item 쇼핑 워크시트',         file: 'worksheets/09단원_K-Item 쇼핑 워크시트.hwpx' },
     ] },
   { no: 10, title: 'What Time Do You Get Up?',
     app: GH + '5th_What_Time_Do_You/',
     func: '일과 시각 묻고 답하기',
     expr: [['What time do you get up?', 'I get up at seven.'], ['What time do you go to bed?', 'I go to bed at ten.']],
     sheets: [
-      { kind: 'talk', name: '하루 일과 인포메이션 갭',   file: 'worksheets/10단원_하루 일과 인포메이션 갭.hwpx' },
-      { kind: 'app',  name: '요일별 하루 일과 활동지',   file: 'worksheets/10단원_요일별 하루 일과 활동지.hwpx' },
+      { kind: 'expr',  name: '하루 일과 인포메이션 갭',   file: 'worksheets/10단원_하루 일과 인포메이션 갭.hwpx' },
+      { kind: 'app',    name: '요일별 하루 일과 활동지',   file: 'worksheets/10단원_요일별 하루 일과 활동지.hwpx' },
     ] },
   { no: 11, title: '', app: '', expr: [], sheets: [] },
   { no: 12, title: '', app: '', expr: [], sheets: [] },
@@ -374,28 +377,28 @@ const UNITS6 = [
     func: '학년 묻고 답하기',
     expr: [['What grade are you in?', "I'm in the sixth grade."]],
     sheets: [
-      { kind: 'talk',  name: 'What grade are you in? Information Gap', file: W6 + '01단원_What grade are you in Information Gap.hwpx' },
+      { kind: 'expr',   name: 'What grade are you in? Information Gap', file: W6 + '01단원_What grade are you in Information Gap.hwpx' },
     ] },
   { no: 2,  title: 'What Season Do You Like?', app: '',
     func: '좋아하는 계절 묻고 답하기',
     expr: [['What season do you like?', 'I like summer.'], ['I like summer, too.', 'I see. Good for you.']],
     sheets: [
-      { kind: 'talk',  name: 'What season do you like? Speaking Activity', file: W6 + '02단원_What season do you like Speaking Activity.hwpx' },
+      { kind: 'expr',   name: 'What season do you like? Speaking Activity', file: W6 + '02단원_What season do you like Speaking Activity.hwpx' },
       { kind: 'share', name: '계절 시 공유하기 워크시트',               file: W6 + '02단원_계절 시 공유하기 워크시트.hwpx' },
     ] },
   { no: 3,  title: 'When Is Your Birthday?', app: '',
     func: '생일(날짜) 묻고 답하기',
     expr: [['When is your birthday?', "It's May 5th."]],
     sheets: [
-      { kind: 'talk',  name: 'When is your birthday? Information Gap', file: W6 + '03단원_When is your birthday Information Gap.hwp' },
+      { kind: 'expr',   name: 'When is your birthday? Information Gap', file: W6 + '03단원_When is your birthday Information Gap.hwp' },
       { kind: 'share', name: '환경 기념일 포스터 공유하기 워크시트',   file: W6 + '03단원_환경 기념일 포스터 공유하기 워크시트.hwpx' },
     ] },
   { no: 4,  title: 'Why Are You Happy?', app: 'https://gemini.google.com/share/02657f62973d',
     func: '기분과 이유 묻고 답하기',
     expr: [['How are you?', "I'm happy."], ['Why are you happy?', 'Because I got a present.']],
     sheets: [
-      { kind: 'talk',  name: 'Why are you happy? Line Bingo', file: W6 + '04단원_Why are you happy Line Bingo.hwpx' },
-      { kind: 'talk',  name: 'Why are you happy? Survey',   file: W6 + '04단원_Why are you happy Survey.hwpx' },
+      { kind: 'expr',   name: 'Why are you happy? Line Bingo', file: W6 + '04단원_Why are you happy Line Bingo.hwpx' },
+      { kind: 'expr',   name: 'Why are you happy? Survey',   file: W6 + '04단원_Why are you happy Survey.hwpx' },
     ] },
   { no: 5,  title: 'Where Is ABC Library?', app: '',
     func: '길 묻고 안내하기',
@@ -407,43 +410,43 @@ const UNITS6 = [
     func: '생김새 묻고 답하기',
     expr: [['What does he look like?', 'He has blue eyes.']],
     sheets: [
-      { kind: 'talk',  name: 'He has blue eyes. Information Gap', file: W6 + '06단원_He has blue eyes Information Gap.hwpx' },
+      { kind: 'expr',   name: 'He has blue eyes. Information Gap', file: W6 + '06단원_He has blue eyes Information Gap.hwpx' },
     ] },
   { no: 7,  title: 'Can You Come to the Movie Festival?', app: 'https://6th-can-you-come-to-the.vercel.app/',
     func: '초대하고 답하기',
     expr: [['Can you come to the movie festival?', 'Sure, I can.'], ['Can you come to the movie festival?', "Sorry, I can't."]],
     sheets: [
-      { kind: 'app',   name: '친구 초대하기 워크시트',          file: W6 + '07단원_친구 초대하기 워크시트.hwpx' },
+      { kind: 'app',     name: '친구 초대하기 워크시트',          file: W6 + '07단원_친구 초대하기 워크시트.hwpx' },
       { kind: 'share', name: '축제 초대장 공유하기 워크시트',    file: W6 + '07단원_축제 초대장 공유하기 워크시트.hwpx' },
     ] },
   { no: 8,  title: "It's Taller than the Tree.", app: 'https://6thcomparison.vercel.app/',
     func: '둘을 비교하기',
     expr: [['Who is taller, Tom or Jake?', 'Tom is taller than Jake.'], ['Which is bigger, a goose egg or a chicken egg?', 'A goose egg is bigger than a chicken egg.']],
     sheets: [
-      { kind: 'talk',  name: 'Comparative Challenge Quiz',                 file: W6 + '08단원_Comparative Challenge Quiz.hwpx' },
-      { kind: 'app',   name: 'AI 친구 비교하기 워크시트',            file: W6 + '08단원_AI 친구 비교하기 워크시트.hwpx' },
+      { kind: 'expr',   name: 'Comparative Challenge Quiz',                 file: W6 + '08단원_Comparative Challenge Quiz.hwpx' },
+      { kind: 'app',     name: 'AI 친구 비교하기 워크시트',            file: W6 + '08단원_AI 친구 비교하기 워크시트.hwpx' },
       { kind: 'share', name: '한국과 다른 나라 비교 글쓰기 워크시트', file: W6 + '08단원_한국과 다른 나라 비교 글쓰기 워크시트.hwpx' },
     ] },
   { no: 9,  title: 'What Are You Going to Do?', app: GH + '6th_My_Plan/',
     func: '계획 묻고 답하기',
     expr: [['What are you going to do this weekend?', "I'm going to go camping."], ['What are you going to do tomorrow?', "I'm going to visit my grandparents."]],
     sheets: [
-      { kind: 'talk',  name: 'What are you going to do? Survey', file: W6 + '09단원_What are you going to do Survey.hwpx' },
-      { kind: 'share', name: '나의 계획 공유하기 워크시트',        file: W6 + '09단원_나의 계획 공유하기 워크시트.hwpx' },
+      { kind: 'expr',   name: 'What are you going to do? Survey', file: W6 + '09단원_What are you going to do Survey.hwpx' },
+      { kind: 'app',   name: '나의 계획 공유하기 워크시트',        file: W6 + '09단원_나의 계획 공유하기 워크시트.hwpx' },
     ] },
   { no: 10, title: 'How Often Do You Exercise?', app: GH + '10th_How_Often/',
     func: '얼마나 자주 하는지 묻고 답하기',
     expr: [['How often do you exercise?', 'I exercise twice a week.']],
     sheets: [
-      { kind: 'talk',  name: 'How often do you exercise? Information Gap', file: W6 + '10단원_How often do you exercise Information Gap.hwpx' },
-      { kind: 'talk',  name: '생활 습관 묻고 답하기 워크시트',            file: W6 + '10단원_생활 습관 묻고 답하기 워크시트.hwpx' },
+      { kind: 'expr',   name: 'How often do you exercise? Information Gap', file: W6 + '10단원_How often do you exercise Information Gap.hwpx' },
+      { kind: 'app',    name: '생활 습관 묻고 답하기 워크시트',            file: W6 + '10단원_생활 습관 묻고 답하기 워크시트.hwpx' },
     ] },
   { no: 11, title: 'Do You Know Anything about Tuho?', app: '',
     func: '알고 있는지 묻고 답하기',
     expr: [['Do you know anything about tuho?', "Yes, I do. It's a Korean game."], ['Do you know anything about saris?', "No, I don't. / I have no idea."]],
     sheets: [
-      { kind: 'talk',  name: '세계 전통문화 듣고 쓰기 활동지',  file: W6 + '11단원_세계 전통문화 듣고 쓰기 활동지.hwpx' },
-      { kind: 'talk',  name: 'Tuho Information Gap Cards',      file: W6 + '11단원_Tuho Information Gap Cards.hwpx' },
+      { kind: 'expr',   name: '세계 전통문화 듣고 쓰기 활동지',  file: W6 + '11단원_세계 전통문화 듣고 쓰기 활동지.hwpx' },
+      { kind: 'expr',   name: 'Tuho Information Gap Cards',      file: W6 + '11단원_Tuho Information Gap Cards.hwpx' },
     ] },
   { no: 12, title: 'Did You Win the Quiz?', app: '', sheets: [] },
 ];
@@ -465,13 +468,13 @@ const GRADE = GRADES[G];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const TYPE = { hwpx: '한글', hwp: '한글', docx: '워드', doc: '워드', pdf: 'PDF', png: '그림', jpg: '그림' };
 const fileType = (f) => TYPE[f.split('.').pop().toLowerCase()] || '파일';
-const KIND = { talk: '말하기 활동', share: '쓰고 공유하기', app: '웹 앱 연계' };
+const KIND = { expr: '주요표현', app: '웹 앱 연계', share: '쓰고 공유하기' };
 // 파일 주소 (공백·한글이 있어도 열리도록 인코딩)
 const sheetHref = (s) => s.file.split('/').map(encodeURIComponent).join('/');
 const two = (n) => String(n).padStart(2, '0');
 // 주요표현: '주요표현'을 누르면 펼쳐지는 상자
 const exprBox = (u) => (u.expr && u.expr.length)
-  ? `<details class="box expr"><summary class="label">주요표현</summary>${u.expr.map(([q, a]) =>
+  ? `<details class="box expr"><summary class="label">주요표현 문장</summary>${u.expr.map(([q, a]) =>
       `<p class="say"><span class="q">${esc(q)}</span><span class="a">${esc(a)}</span></p>`).join('')}</details>`
   : '';
 
@@ -484,16 +487,27 @@ function sheetItem(s) {
     <span class="get">내려받기</span></a></li>`;
 }
 
+const ofKind = (u, k) => u.sheets.filter((s) => s.kind === k);
+
 function unitCard(u) {
   const img = `${GRADE.img}unit${two(u.no)}.jpg`;
   // 그림이 없으면 단원 번호 표지가 보여요
   const pic = `<span class="num" aria-hidden="true">${u.no}</span><img src="${img}" alt="" loading="lazy" onerror="this.remove()">`;
+  const list = (arr) => arr.length ? `<ul class="sheets">${arr.map(sheetItem).join('')}</ul>` : '';
+  const exprSheets = ofKind(u, 'expr'), appSheets = ofKind(u, 'app'), shareSheets = ofKind(u, 'share');
+  // ① 주요표현: 표현 상자 + 주요표현 워크시트
+  const secExpr = (u.expr && u.expr.length) || exprSheets.length
+    ? `<div class="sec"><p class="label">주요표현</p>${exprBox(u)}${exprSheets.length ? list(exprSheets) : '<p class="missing">주요표현 워크시트는 아직 없어요.</p>'}</div>` : '';
+  // ② 웹 앱 활동: 웹 앱 + 웹 앱 연계 워크시트
   const appRow = u.app
-    ? `<li><a class="dl app" href="${esc(u.app)}" target="_blank" rel="noopener">
+    ? `<ul class="sheets"><li><a class="dl app" href="${esc(u.app)}" target="_blank" rel="noopener">
         <span class="file" aria-hidden="true">🧩</span>
-        <span class="name">웹 앱 열기<small>새 창에서 열려요</small></span><span class="get">열기 ↗</span></a></li>`
+        <span class="name">웹 앱 열기<small>새 창에서 열려요</small></span><span class="get">열기 ↗</span></a></li></ul>`
     : '';
-  const rows = appRow + u.sheets.map(sheetItem).join('');
+  const secApp = u.app || appSheets.length
+    ? `<div class="sec"><p class="label">웹 앱 활동</p>${appRow}${list(appSheets)}</div>` : '';
+  // ③ 쓰고 공유하기
+  const secShare = shareSheets.length ? `<div class="sec"><p class="label">쓰고 공유하기</p>${list(shareSheets)}</div>` : '';
   return `<section class="unit" id="u${u.no}" aria-labelledby="t${u.no}">
     ${u.app
       ? `<a class="pic" href="${esc(u.app)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pic}</a>`
@@ -501,8 +515,7 @@ function unitCard(u) {
     <div class="body">
       <span class="chip">${u.no}단원</span>
       <h3 id="t${u.no}">${esc(u.title || `${u.no}단원`)}</h3>
-      ${exprBox(u)}
-      ${rows ? `<div><p class="label">자료</p><ul class="sheets">${rows}</ul></div>` : ''}
+      ${secExpr}${secApp}${secShare}
     </div>
   </section>`;
 }
@@ -569,10 +582,11 @@ if (V === 'apps') {
 if (V === 'expr') {
   const units = GRADE.units.filter((u) => u.expr && u.expr.length);
   const table = (list) => `<table class="extable">
-    <thead><tr><th scope="col">단원 · 의사소통 기능</th><th scope="col">묻기 / 말하기</th><th scope="col">답하기</th></tr></thead>
+    <thead><tr><th scope="col">단원 · 의사소통 기능</th><th scope="col">묻기 / 말하기</th><th scope="col">답하기</th><th scope="col" class="ws">주요표현 워크시트</th></tr></thead>
     <tbody>${list.map((u) => u.expr.map(([q, a], i) => `<tr${i === u.expr.length - 1 ? ' class="last"' : ''}>
       ${i === 0 ? `<th scope="rowgroup" rowspan="${u.expr.length}"><span class="chip">${u.no}단원</span><b>${esc(u.title)}</b>${u.func ? `<span class="fn">${esc(u.func)}</span>` : ''}</th>` : ''}
-      <td class="q"><span>${esc(q)}</span></td><td class="a"><span>${esc(a)}</span></td></tr>`).join('')).join('')}</tbody></table>`;
+      <td class="q"><span>${esc(q)}</span></td><td class="a"><span>${esc(a)}</span></td>
+      ${i === 0 ? `<td class="ws k-expr" rowspan="${u.expr.length}">${ofKind(u, 'expr').map((s) => `<a class="mini k-expr" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}"><span aria-hidden="true">📄</span><span class="nm">${esc(s.name)}</span><small>${fileType(s.file)}</small></a>`).join('') || '<span class="noapp">아직 없어요</span>'}</td>` : ''}</tr>`).join('')).join('')}</tbody></table>`;
   const terms = [['1학기', units.filter((u) => u.no <= 6)], ['2학기', units.filter((u) => u.no > 6)]].filter(([, l]) => l.length);
   main.innerHTML = `<p class="summary">${units.length}개 단원 · 표현 ${units.reduce((n, u) => n + u.expr.length, 0)}개 · 가리기 버튼으로 말하기 연습을 할 수 있어요.</p>
     <div class="tools"><button type="button" class="grow" data-hide="q" aria-pressed="false">질문 가리기</button>
@@ -588,33 +602,36 @@ if (V === 'expr') {
 }
 
 if (V === 'sheets') {
-  const ORDER = ['app', 'talk', 'share']; // 웹 앱 연계 워크시트를 웹 앱 바로 옆에
-  const units = GRADE.units.filter((u) => u.sheets.length);
+  const units = GRADE.units.filter((u) => u.sheets.length || u.app);
   const all = units.flatMap((u) => u.sheets);
-  const kinds = ORDER.filter((k) => all.some((s) => s.kind === k));
   const count = (k) => all.filter((s) => s.kind === k).length;
-  const mini = (s) => `<a class="mini k-${s.kind}" data-kind="${s.kind}" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}">
-      <span class="tag">${KIND[s.kind]}</span><span class="nm">${esc(s.name)}</span><small>${fileType(s.file)}</small></a>`;
-  main.innerHTML = `<p class="summary">워크시트 ${all.length}개 · ${units.length}개 단원 · 이름을 누르면 바로 내려받아요.</p>
+  const hasShare = count('share') > 0;
+  const mini = (s) => `<a class="mini k-${s.kind}" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}">
+      <span aria-hidden="true">📄</span><span class="nm">${esc(s.name)}</span><small>${fileType(s.file)}</small></a>`;
+  const cell = (arr, empty) => arr.length ? arr.map(mini).join('') : `<span class="noapp">${empty}</span>`;
+  const cols = [['expr', '주요표현 워크시트'], ['app', '웹 앱 활동'], ...(hasShare ? [['share', '쓰고 공유하기']] : [])];
+  main.innerHTML = `<p class="summary">워크시트 ${all.length}개 · 주요표현 ${count('expr')} · 웹 앱 연계 ${count('app')}${hasShare ? ` · 쓰고 공유하기 ${count('share')}` : ''} · 이름을 누르면 바로 내려받아요.</p>
     <div class="tools">
-      <button type="button" data-k="all" aria-pressed="true">전체 ${all.length}</button>
-      ${kinds.map((k) => `<button type="button" class="k-${k}" data-k="${k}" aria-pressed="false">${KIND[k]} ${count(k)}</button>`).join('')}
+      <button type="button" data-k="all" aria-pressed="true">전체 보기</button>
+      ${cols.map(([k, label]) => `<button type="button" class="k-${k}" data-k="${k}" aria-pressed="false">${label}만</button>`).join('')}
     </div>
-    <table class="sheettable" id="sheettable">
-      <thead><tr><th scope="col">단원</th><th scope="col">웹 앱</th><th scope="col">워크시트</th></tr></thead>
-      <tbody>${units.map((u) => `<tr>
+    <table class="sheettable" id="sheettable" data-k="all">
+      <thead><tr><th scope="col">단원</th>${cols.map(([k, label]) =>
+        `<th scope="col" class="c-${k} k-${k}"><span class="dot"></span>${label}<small>${count(k)}</small></th>`).join('')}</tr></thead>
+      <tbody>${units.map((u) => `<tr data-kinds="${[...new Set(u.sheets.map((s) => s.kind)), u.app ? 'app' : ''].join(' ')}">
         <th scope="row"><span class="chip">${u.no}단원</span><b>${esc(u.title)}</b></th>
-        <td class="apps">${u.app ? `<a class="appbtn" href="${esc(u.app)}" target="_blank" rel="noopener">웹 앱 열기 ↗</a>` : '<span class="noapp">웹 앱 없음</span>'}</td>
-        <td class="list"><div class="wrap">${[...u.sheets].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)).map(mini).join('')}</div></td>
+        <td class="c-expr k-expr" data-label="주요표현 워크시트">${cell(ofKind(u, 'expr'), '아직 없어요')}</td>
+        <td class="c-app k-app" data-label="웹 앱 활동">${u.app ? `<a class="appbtn" href="${esc(u.app)}" target="_blank" rel="noopener">웹 앱 열기 ↗</a>` : ''}${cell(ofKind(u, 'app'), u.app ? '연계 워크시트 없음' : '웹 앱 없음')}</td>
+        ${hasShare ? `<td class="c-share k-share" data-label="쓰고 공유하기">${cell(ofKind(u, 'share'), '–')}</td>` : ''}
       </tr>`).join('')}</tbody>
     </table>`;
   const table = document.getElementById('sheettable');
   main.querySelectorAll('.tools button').forEach((b) => b.onclick = () => {
     const k = b.dataset.k;
     main.querySelectorAll('.tools button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    table.querySelectorAll('a.mini').forEach((a) => a.classList.toggle('hide', k !== 'all' && a.dataset.kind !== k));
-    // 고른 종류의 워크시트가 없는 단원 줄은 숨겨요
-    table.querySelectorAll('tbody tr').forEach((tr) => tr.classList.toggle('empty', !tr.querySelector('a.mini:not(.hide)')));
+    table.dataset.k = k;
+    // 고른 종류가 없는 단원 줄은 숨겨요
+    table.querySelectorAll('tbody tr').forEach((tr) => tr.classList.toggle('empty', k !== 'all' && !tr.dataset.kinds.split(' ').includes(k)));
   });
 }
 </script>
