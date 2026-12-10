@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fff8ef; --card: #ffffff; --ink: #2b2b2b; --muted: #7a7068; --line: #efe3d3;
+    --bg: #f6f7fb; --card: #ffffff; --ink: #1f2433; --muted: #69708a; --line: #e2e6f0;
     --display: "Jua", "Noto Sans KR", sans-serif;
-    --accent: #ff8a3d; --accent-dark: #e8701f; --accent-soft: #fff1e4;
+    --accent: #2f4ab8; --accent-dark: #22388f; --accent-soft: #eef1fc;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -93,13 +93,32 @@
   .tools button:hover { border-color: var(--accent); }
   .tools button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
   .tools .grow { margin-right: auto; }
-  .exgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-  .exunit { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 12px 16px; break-inside: avoid; }
-  .exunit h3 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: 1.2rem; }
-  .exunit h3 .chip { margin-right: 6px; vertical-align: 2px; }
+  .semester { margin: 26px 0 10px; font-family: var(--display); font-weight: 400; font-size: 1.35rem; }
+  .semester:first-of-type { margin-top: 6px; }
+  table.extable { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card);
+                  border: 2px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .extable th, .extable td { padding: 9px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .extable thead th { background: #f1f3f9; font-size: .9rem; color: var(--muted); }
+  .extable tbody th { width: 230px; font-weight: 400; border-right: 1px solid var(--line); }
+  .extable tbody th .chip { display: inline-block; margin-bottom: 4px; }
+  .extable tbody th b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.05rem; line-height: 1.3; }
+  .extable tbody th .fn { display: block; margin-top: 4px; font-size: .82rem; color: var(--accent-dark); font-weight: 700; }
+  .extable td.q { font-weight: 700; width: 42%; }
+  .extable td.a { color: #3d4458; }
+  .extable tr.last td, .extable tr.last th { border-bottom: 2px solid var(--line); }
+  .extable tbody tr:last-child td, .extable tbody tr:last-child th { border-bottom: 0; }
+  .extable.hide-a td.a span, .extable.hide-q td.q span { visibility: hidden; }
+  .extable.hide-a td.a, .extable.hide-q td.q { background: repeating-linear-gradient(-45deg, #f6f7fb 0 8px, #fff 8px 16px); }
+  @media (max-width: 760px) {
+    .extable thead { display: none; }
+    .extable, .extable tbody, .extable tr, .extable th, .extable td { display: block; width: auto !important; }
+    .extable tbody th { border-right: 0; }
+    .extable td { border-bottom: 0; padding-top: 2px; padding-bottom: 2px; }
+    .extable td.a { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  }
 
   /* 워크시트 모아 보기: 단원(줄) × 활동 종류(칸) 표 */
-  :root { --talk: #2f7dd1; --talk-soft: #e8f1fc; --share: #2e9b62; --share-soft: #e6f6ed; --app: #e8701f; --app-soft: #fff1e4; }
+  :root { --talk: #1f78c8; --talk-soft: #e7f2fc; --share: #23875a; --share-soft: #e5f4ec; --app: #6b46c9; --app-soft: #f0ebfb; }
   .k-talk { --k: var(--talk); --ks: var(--talk-soft); } .k-share { --k: var(--share); --ks: var(--share-soft); } .k-app { --k: var(--app); --ks: var(--app-soft); }
   .summary { margin: 0 0 12px; color: var(--muted); font-weight: 700; }
   .tools button.k-talk, .tools button.k-share, .tools button.k-app { border-color: var(--ks); }
@@ -108,22 +127,31 @@
                      border: 2px solid var(--line); border-radius: 16px; overflow: hidden; }
   .sheettable th, .sheettable td { padding: 10px 12px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); }
   .sheettable tr:last-child td, .sheettable tr:last-child th { border-bottom: 0; }
-  .sheettable thead th { background: #fbf4ea; font-size: .92rem; }
+  .sheettable thead th { background: #f1f3f9; font-size: .92rem; }
   .sheettable thead th .dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--k); margin-right: 6px; }
   .sheettable thead th small { color: var(--muted); font-weight: 700; margin-left: 4px; }
   .sheettable tbody th { width: 210px; font-weight: 400; }
   .sheettable tbody th .chip { display: inline-block; margin-bottom: 4px; }
   .sheettable tbody th b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.05rem; line-height: 1.3; }
-  .sheettable td.none::before { content: '–'; color: #d6cabb; }
+  .sheettable td.none::before { content: '–'; color: #c9cfdc; }
   .sheettable td > a + a { margin-top: 6px; }
   .mini { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px; text-decoration: none; color: var(--ink);
           background: var(--ks); border: 2px solid transparent; font-weight: 700; font-size: .93rem; line-height: 1.3; }
   .mini:hover, .mini:focus-visible { border-color: var(--k); outline: none; }
   .mini .nm { flex: 1; }
   .mini small { flex: none; font-size: .75rem; font-weight: 800; color: var(--k); }
-  .sheettable[data-k="talk"] .c-share, .sheettable[data-k="talk"] .c-app,
-  .sheettable[data-k="share"] .c-talk, .sheettable[data-k="share"] .c-app,
-  .sheettable[data-k="app"] .c-talk, .sheettable[data-k="app"] .c-share { display: none; }
+  .sheettable td.apps { width: 200px; }
+  .sheettable td.list .wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; }
+  .sheettable td > a + a { margin-top: 0; }
+  .sheettable td.apps a + a { margin-top: 6px; }
+  .appbtn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 6px 10px; border-radius: 10px;
+            background: var(--accent); color: #fff; text-decoration: none; font-weight: 800; font-size: .9rem; }
+  .appbtn:hover, .appbtn:focus-visible { background: var(--accent-dark); outline: none; }
+  .noapp { color: var(--muted); font-size: .85rem; }
+  .mini .tag { flex: none; font-size: .72rem; font-weight: 800; color: #fff; background: var(--k); border-radius: 6px; padding: 2px 6px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 10px; font-size: .88rem; color: var(--muted); font-weight: 700; }
+  .legend span::before { content: ''; display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--k); margin-right: 5px; }
+  .sheettable a.mini.hide { display: none; }
   .sheettable tr.empty { display: none; }
   @media (max-width: 760px) {
     .sheettable thead { display: none; }
@@ -131,8 +159,8 @@
     .sheettable tbody th { width: auto; border-bottom: 0; padding-bottom: 2px; }
     .sheettable tbody th b { display: inline; margin-left: 6px; }
     .sheettable td { border-bottom: 0; padding-top: 4px; padding-bottom: 4px; }
-    .sheettable td.none { display: none; }
-    .sheettable td::before { content: attr(data-label); display: block; font-size: .78rem; font-weight: 800; color: var(--k); margin-bottom: 4px; }
+    .sheettable td.apps { width: auto; }
+    .sheettable td.list .wrap { grid-template-columns: 1fr; }
     .sheettable tr { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
     .sheettable tr:last-child { border-bottom: 0; }
   }
@@ -141,7 +169,7 @@
     .promo, nav, .views, .grades, .tools, footer, .sub { display: none !important; }
     body { background: #fff; font-size: 14px; }
     header { padding-top: 0; }
-    .exgrid { display: block; columns: 2; } .exunit { margin: 0 0 10px; }
+    .extable tbody th { width: 160px; } .extable tr { break-inside: avoid; }
     .sheettable tbody th { width: 160px; }
   }
 
@@ -233,6 +261,7 @@
 /* =================================================================
    ✏️ 선생님용: 링크나 파일을 바꿀 때는 이 목록만 고치면 됩니다.
    - app:    웹 앱 주소 (단원마다 하나). 비워 두면 그 단원은 웹 앱 줄 없이 보여요.
+   - func:   의사소통 기능 (주요표현 모아 보기에 나와요)
    - expr:   주요표현 [['질문', '대답'], ...]
    - sheets: worksheets 폴더 안의 파일 [{ kind, name, file }]
    웹 앱 · 주요표현 · 워크시트가 하나도 없는 단원은 카드 없이 '준비하고 있어요' 한 줄로 보여요.
@@ -251,6 +280,7 @@ const CHOMAKLE = {
 const UNITS5 = [
   { no: 1, title: 'Where Are You From?',
     app: 'https://gemini.google.com/share/b1f0b671c126',
+    func: '출신 묻고 답하기 · 처음 만나 인사하기',
     expr: [['Where are you from?', "I'm from Korea."], ['Nice to meet you.', 'Nice to meet you, too.']],
     sheets: [
       { kind: 'talk',  name: 'Where are you from? 말하기 활동지', file: 'worksheets/01단원_Where are you from 말하기 활동지.hwpx' },
@@ -258,6 +288,7 @@ const UNITS5 = [
     ] },
   { no: 2, title: 'What Are These?',
     app: 'https://gemini.google.com/share/379f28967332',
+    func: '물건 이름 묻고 답하기',
     expr: [['What are these?', "They're scissors."], ['What are those?', "They're maps."]],
     sheets: [
       { kind: 'talk',  name: 'What are these? 말하기 활동지', file: 'worksheets/02단원_What are these 말하기 활동지.hwpx' },
@@ -265,6 +296,7 @@ const UNITS5 = [
     ] },
   { no: 3, title: 'Can I Take Pictures?',
     app: 'https://gemini.google.com/share/ccba1088d40e',
+    func: '허락 요청하고 답하기',
     expr: [['Can I take pictures?', 'Yes, you can.'], ['Can I eat here?', "No, you can't."]],
     sheets: [
       { kind: 'talk',  name: 'Can I take pictures? 서베이',  file: 'worksheets/03단원_Can I take pictures 서베이.hwpx' },
@@ -272,6 +304,7 @@ const UNITS5 = [
     ] },
   { no: 4, title: 'Whose Pen Is This?',
     app: 'https://gemini.google.com/share/6a72d1885dd0',
+    func: '물건 주인 묻고 답하기',
     expr: [['Whose pen is this?', "It's mine."], ['Whose bag is that?', "It's Eric's."]],
     sheets: [
       { kind: 'talk',  name: 'Whose pen is this? 말하기 활동지', file: 'worksheets/04단원_Whose pen is this 말하기 활동지.hwpx' },
@@ -279,6 +312,7 @@ const UNITS5 = [
     ] },
   { no: 5, title: "Let's Go Shopping",
     app: 'https://5th-grade-let-s.vercel.app/',
+    func: '제안하고 답하기',
     expr: [["Let's go shopping.", 'Sounds good.'], ["Let's play a board game.", "Sorry, I can't."]],
     sheets: [
       { kind: 'talk',  name: "Let's go shopping 말하기 활동지", file: "worksheets/05단원_Let's go shopping 말하기 활동지.hwpx" },
@@ -286,6 +320,7 @@ const UNITS5 = [
     ] },
   { no: 6, title: 'What Will You Do This Summer?',
     app: 'https://5th-my-summer-vacation.vercel.app/',
+    func: '방학 계획 묻고 답하기',
     expr: [['What will you do this summer?', "I'll grow tomatoes."], ['What will you do this summer?', "I'll visit my grandpa."]],
     sheets: [
       { kind: 'talk',  name: 'What will you do? 말하기 활동지', file: 'worksheets/06단원_What will you do 말하기 활동지.hwpx' },
@@ -293,6 +328,7 @@ const UNITS5 = [
     ] },
   { no: 7, title: 'What Did You Do Yesterday?',
     app: 'https://5th-past-tense-practice.vercel.app/',
+    func: '지난 일 묻고 답하기',
     expr: [['What did you do yesterday?', 'I played basketball.'], ['How was your weekend?', 'It was great. I went to a festival.']],
     sheets: [
       { kind: 'app', name: '과거형 학습지 (1~3장)', file: 'worksheets/07단원_과거형 학습지.docx' },
@@ -300,12 +336,14 @@ const UNITS5 = [
     ] },
   { no: 8, title: 'What Would You Like?',
     app: GH + 'K_FOOD_INTRODUCTION/',
+    func: '음식 주문하고 권하기',
     expr: [['What would you like?', "I'd like pizza, please."], ['Do you want some more?', 'Yes, please. / No, thanks.']],
     sheets: [
       { kind: 'app', name: 'K-Food 소개하기 워크시트', file: 'worksheets/08단원_K-Food 소개하기 워크시트.hwpx' },
     ] },
   { no: 9, title: 'How Much Are the Socks?',
     app: GH + 'K_ITMES/',
+    func: '값과 색깔 묻고 답하기',
     expr: [['How much are the socks?', "They're ten thousand won."], ['What color do you want?', 'I want red, please.']],
     sheets: [
       { kind: 'talk', name: 'How much? 말하기·쓰기 활동지', file: 'worksheets/09단원_How much 말하기·쓰기 활동지.hwpx' },
@@ -313,6 +351,7 @@ const UNITS5 = [
     ] },
   { no: 10, title: 'What Time Do You Get Up?',
     app: GH + '5th_What_Time_Do_You/',
+    func: '일과 시각 묻고 답하기',
     expr: [['What time do you get up?', 'I get up at seven.'], ['What time do you go to bed?', 'I go to bed at ten.']],
     sheets: [
       { kind: 'talk', name: '하루 일과 인포메이션 갭',   file: 'worksheets/10단원_하루 일과 인포메이션 갭.hwpx' },
@@ -332,45 +371,53 @@ const REVIEWS5 = [
 const W6 = 'worksheets/6/';
 const UNITS6 = [
   { no: 1,  title: 'What Grade Are You In?', app: '',
+    func: '학년 묻고 답하기',
     expr: [['What grade are you in?', "I'm in the sixth grade."]],
     sheets: [
       { kind: 'talk',  name: 'What grade are you in? Information Gap', file: W6 + '01단원_What grade are you in Information Gap.hwpx' },
     ] },
   { no: 2,  title: 'What Season Do You Like?', app: '',
+    func: '좋아하는 계절 묻고 답하기',
     expr: [['What season do you like?', 'I like summer.'], ['I like summer, too.', 'I see. Good for you.']],
     sheets: [
       { kind: 'talk',  name: 'What season do you like? Speaking Activity', file: W6 + '02단원_What season do you like Speaking Activity.hwpx' },
       { kind: 'share', name: '계절 시 공유하기 워크시트',               file: W6 + '02단원_계절 시 공유하기 워크시트.hwpx' },
     ] },
   { no: 3,  title: 'When Is Your Birthday?', app: '',
+    func: '생일(날짜) 묻고 답하기',
     expr: [['When is your birthday?', "It's May 5th."]],
     sheets: [
       { kind: 'talk',  name: 'When is your birthday? Information Gap', file: W6 + '03단원_When is your birthday Information Gap.hwp' },
       { kind: 'share', name: '환경 기념일 포스터 공유하기 워크시트',   file: W6 + '03단원_환경 기념일 포스터 공유하기 워크시트.hwpx' },
     ] },
   { no: 4,  title: 'Why Are You Happy?', app: 'https://gemini.google.com/share/02657f62973d',
+    func: '기분과 이유 묻고 답하기',
     expr: [['How are you?', "I'm happy."], ['Why are you happy?', 'Because I got a present.']],
     sheets: [
       { kind: 'talk',  name: 'Why are you happy? Line Bingo', file: W6 + '04단원_Why are you happy Line Bingo.hwpx' },
       { kind: 'talk',  name: 'Why are you happy? Survey',   file: W6 + '04단원_Why are you happy Survey.hwpx' },
     ] },
   { no: 5,  title: 'Where Is ABC Library?', app: '',
+    func: '길 묻고 안내하기',
     expr: [['Where is ABC Library?', 'Go straight and turn left.'], ['Where is ABC Library?', "It's on your right."]],
     sheets: [
       { kind: 'share', name: '우리동네 소개하기 워크시트', file: W6 + '05단원_우리동네 소개하기 워크시트.hwpx' },
     ] },
   { no: 6,  title: 'He Has Blue Eyes.', app: 'https://6th-lesson6-he-has-blue-eyes.vercel.app/',
+    func: '생김새 묻고 답하기',
     expr: [['What does he look like?', 'He has blue eyes.']],
     sheets: [
       { kind: 'talk',  name: 'He has blue eyes. Information Gap', file: W6 + '06단원_He has blue eyes Information Gap.hwpx' },
     ] },
   { no: 7,  title: 'Can You Come to the Movie Festival?', app: 'https://6th-can-you-come-to-the.vercel.app/',
+    func: '초대하고 답하기',
     expr: [['Can you come to the movie festival?', 'Sure, I can.'], ['Can you come to the movie festival?', "Sorry, I can't."]],
     sheets: [
       { kind: 'app',   name: '친구 초대하기 워크시트',          file: W6 + '07단원_친구 초대하기 워크시트.hwpx' },
       { kind: 'share', name: '축제 초대장 공유하기 워크시트',    file: W6 + '07단원_축제 초대장 공유하기 워크시트.hwpx' },
     ] },
   { no: 8,  title: "It's Taller than the Tree.", app: 'https://6thcomparison.vercel.app/',
+    func: '둘을 비교하기',
     expr: [['Who is taller, Tom or Jake?', 'Tom is taller than Jake.'], ['Which is bigger, a goose egg or a chicken egg?', 'A goose egg is bigger than a chicken egg.']],
     sheets: [
       { kind: 'talk',  name: 'Comparative Challenge Quiz',                 file: W6 + '08단원_Comparative Challenge Quiz.hwpx' },
@@ -378,18 +425,21 @@ const UNITS6 = [
       { kind: 'share', name: '한국과 다른 나라 비교 글쓰기 워크시트', file: W6 + '08단원_한국과 다른 나라 비교 글쓰기 워크시트.hwpx' },
     ] },
   { no: 9,  title: 'What Are You Going to Do?', app: GH + '6th_My_Plan/',
+    func: '계획 묻고 답하기',
     expr: [['What are you going to do this weekend?', "I'm going to go camping."], ['What are you going to do tomorrow?', "I'm going to visit my grandparents."]],
     sheets: [
       { kind: 'talk',  name: 'What are you going to do? Survey', file: W6 + '09단원_What are you going to do Survey.hwpx' },
       { kind: 'share', name: '나의 계획 공유하기 워크시트',        file: W6 + '09단원_나의 계획 공유하기 워크시트.hwpx' },
     ] },
   { no: 10, title: 'How Often Do You Exercise?', app: GH + '10th_How_Often/',
+    func: '얼마나 자주 하는지 묻고 답하기',
     expr: [['How often do you exercise?', 'I exercise twice a week.']],
     sheets: [
       { kind: 'talk',  name: 'How often do you exercise? Information Gap', file: W6 + '10단원_How often do you exercise Information Gap.hwpx' },
       { kind: 'talk',  name: '생활 습관 묻고 답하기 워크시트',            file: W6 + '10단원_생활 습관 묻고 답하기 워크시트.hwpx' },
     ] },
   { no: 11, title: 'Do You Know Anything about Tuho?', app: '',
+    func: '알고 있는지 묻고 답하기',
     expr: [['Do you know anything about tuho?', "Yes, I do. It's a Korean game."], ['Do you know anything about saris?', "No, I don't. / I have no idea."]],
     sheets: [
       { kind: 'talk',  name: '세계 전통문화 듣고 쓰기 활동지',  file: W6 + '11단원_세계 전통문화 듣고 쓰기 활동지.hwpx' },
@@ -460,7 +510,7 @@ function unitCard(u) {
 function gameRow(g) {
   return `<a class="game" href="${esc(g.url)}" target="_blank" rel="noopener">
     <span class="gpic"><img src="${esc(g.img)}" alt="" loading="lazy"></span>
-    <span class="gbody"><b>${esc(g.name)}</b><span>${esc(g.desc)}</span><span class="go">${esc(g.go || '게임 열기')}</span></span></a>`;
+    <span class="gbody"><b>${esc(g.name)}</b><span>${esc(g.desc)}</span><span class="go">${esc(g.go || '활동 열기')}</span></span></a>`;
 }
 
 {
@@ -476,7 +526,7 @@ function gameRow(g) {
 
 const VIEWS = [
   ['units',  '단원별 보기'],
-  ['apps',   '웹 앱 · 게임'],
+  ['apps',   '웹 앱 · 복습 활동'],
   ['expr',   '주요표현 모아 보기'],
   ['sheets', '워크시트 모아 보기'],
 ];
@@ -501,10 +551,10 @@ const laterLine = later.length ? `<p class="later">${later.join('·')}단원 자
 
 if (V === 'units') {
   main.innerHTML = `<div class="grid" id="units">${shown.map(unitCard).join('')}</div>${laterLine}
-    <h2 id="review">복습 보드게임</h2><div class="games">${GRADE.reviews.map(gameRow).join('')}</div>`;
+    <h2 id="review">복습 활동</h2><div class="games">${GRADE.reviews.map(gameRow).join('')}</div>`;
   document.getElementById('nav').innerHTML =
     shown.map((u) => `<a href="#u${u.no}" aria-label="${u.no}단원">${u.no}</a>`).join('') +
-    '<a href="#review">복습 게임</a>';
+    '<a href="#review">복습 활동</a>';
 } else {
   nav.remove();
 }
@@ -513,57 +563,58 @@ if (V === 'apps') {
   const apps = GRADE.units.filter((u) => u.app).map((u) => ({
     img: `${GRADE.img}unit${two(u.no)}.jpg`, name: `${u.no}단원 웹 앱`, desc: u.title, url: u.app, go: '웹 앱 열기' }));
   main.innerHTML = `<h2>단원 웹 앱 <small class="count">${apps.length}개</small></h2><div class="games">${apps.map(gameRow).join('')}</div>
-    <h2 id="review">복습 보드게임</h2><div class="games">${GRADE.reviews.map(gameRow).join('')}</div>`;
+    <h2 id="review">복습 활동</h2><div class="games">${GRADE.reviews.map(gameRow).join('')}</div>`;
 }
 
 if (V === 'expr') {
   const units = GRADE.units.filter((u) => u.expr && u.expr.length);
-  main.innerHTML = `<div class="tools"><button type="button" class="grow" id="hideA" aria-pressed="false">대답 가리기</button>
+  const table = (list) => `<table class="extable">
+    <thead><tr><th scope="col">단원 · 의사소통 기능</th><th scope="col">묻기 / 말하기</th><th scope="col">답하기</th></tr></thead>
+    <tbody>${list.map((u) => u.expr.map(([q, a], i) => `<tr${i === u.expr.length - 1 ? ' class="last"' : ''}>
+      ${i === 0 ? `<th scope="rowgroup" rowspan="${u.expr.length}"><span class="chip">${u.no}단원</span><b>${esc(u.title)}</b>${u.func ? `<span class="fn">${esc(u.func)}</span>` : ''}</th>` : ''}
+      <td class="q"><span>${esc(q)}</span></td><td class="a"><span>${esc(a)}</span></td></tr>`).join('')).join('')}</tbody></table>`;
+  const terms = [['1학기', units.filter((u) => u.no <= 6)], ['2학기', units.filter((u) => u.no > 6)]].filter(([, l]) => l.length);
+  main.innerHTML = `<p class="summary">${units.length}개 단원 · 표현 ${units.reduce((n, u) => n + u.expr.length, 0)}개 · 가리기 버튼으로 말하기 연습을 할 수 있어요.</p>
+    <div class="tools"><button type="button" class="grow" data-hide="q" aria-pressed="false">질문 가리기</button>
+      <button type="button" data-hide="a" aria-pressed="false">대답 가리기</button>
       <button type="button" onclick="print()">인쇄하기</button></div>
-    <div class="exgrid">${units.map((u) => `<article class="exunit">
-      <h3><span class="chip">${u.no}단원</span>${esc(u.title)}</h3>
-      ${u.expr.map(([q, a]) => `<p class="say"><span class="q">${esc(q)}</span><span class="a">${esc(a)}</span></p>`).join('')}
-    </article>`).join('')}</div>`;
-  // 대답 가리기: 질문만 보고 대답을 떠올려 보는 연습용
-  const btn = document.getElementById('hideA');
-  btn.onclick = () => {
+    ${terms.map(([t, l]) => `<h2 class="semester">${t} <small class="count">${l[0].no}~${l[l.length - 1].no}단원</small></h2>${table(l)}`).join('')}`;
+  // 질문/대답 가리기: 한쪽만 보고 나머지를 떠올려 보는 연습용
+  main.querySelectorAll('[data-hide]').forEach((btn) => btn.onclick = () => {
     const on = btn.getAttribute('aria-pressed') !== 'true';
     btn.setAttribute('aria-pressed', String(on));
-    btn.textContent = on ? '대답 보이기' : '대답 가리기';
-    main.querySelectorAll('.say .a').forEach((el) => { el.style.visibility = on ? 'hidden' : ''; });
-  };
+    main.querySelectorAll('.extable').forEach((t) => t.classList.toggle('hide-' + btn.dataset.hide, on));
+  });
 }
 
 if (V === 'sheets') {
+  const ORDER = ['app', 'talk', 'share']; // 웹 앱 연계 워크시트를 웹 앱 바로 옆에
   const units = GRADE.units.filter((u) => u.sheets.length);
   const all = units.flatMap((u) => u.sheets);
-  const kinds = Object.keys(KIND).filter((k) => all.some((s) => s.kind === k));
+  const kinds = ORDER.filter((k) => all.some((s) => s.kind === k));
   const count = (k) => all.filter((s) => s.kind === k).length;
-  const mini = (s) => `<a class="mini" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}">
-      <span aria-hidden="true">📄</span><span class="nm">${esc(s.name)}</span><small>${fileType(s.file)}</small></a>`;
+  const mini = (s) => `<a class="mini k-${s.kind}" data-kind="${s.kind}" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}">
+      <span class="tag">${KIND[s.kind]}</span><span class="nm">${esc(s.name)}</span><small>${fileType(s.file)}</small></a>`;
   main.innerHTML = `<p class="summary">워크시트 ${all.length}개 · ${units.length}개 단원 · 이름을 누르면 바로 내려받아요.</p>
     <div class="tools">
       <button type="button" data-k="all" aria-pressed="true">전체 ${all.length}</button>
       ${kinds.map((k) => `<button type="button" class="k-${k}" data-k="${k}" aria-pressed="false">${KIND[k]} ${count(k)}</button>`).join('')}
     </div>
-    <table class="sheettable" id="sheettable" data-k="all">
-      <thead><tr><th scope="col">단원</th>${kinds.map((k) =>
-        `<th scope="col" class="c-${k} k-${k}"><span class="dot"></span>${KIND[k]}<small>${count(k)}</small></th>`).join('')}</tr></thead>
-      <tbody>${units.map((u) => `<tr data-kinds="${[...new Set(u.sheets.map((s) => s.kind))].join(' ')}">
+    <table class="sheettable" id="sheettable">
+      <thead><tr><th scope="col">단원</th><th scope="col">웹 앱</th><th scope="col">워크시트</th></tr></thead>
+      <tbody>${units.map((u) => `<tr>
         <th scope="row"><span class="chip">${u.no}단원</span><b>${esc(u.title)}</b></th>
-        ${kinds.map((k) => {
-          const list = u.sheets.filter((s) => s.kind === k);
-          return `<td class="c-${k} k-${k}${list.length ? '' : ' none'}" data-label="${KIND[k]}">${list.map(mini).join('')}</td>`;
-        }).join('')}
+        <td class="apps">${u.app ? `<a class="appbtn" href="${esc(u.app)}" target="_blank" rel="noopener">웹 앱 열기 ↗</a>` : '<span class="noapp">웹 앱 없음</span>'}</td>
+        <td class="list"><div class="wrap">${[...u.sheets].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)).map(mini).join('')}</div></td>
       </tr>`).join('')}</tbody>
     </table>`;
   const table = document.getElementById('sheettable');
   main.querySelectorAll('.tools button').forEach((b) => b.onclick = () => {
+    const k = b.dataset.k;
     main.querySelectorAll('.tools button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    table.dataset.k = b.dataset.k;
+    table.querySelectorAll('a.mini').forEach((a) => a.classList.toggle('hide', k !== 'all' && a.dataset.kind !== k));
     // 고른 종류의 워크시트가 없는 단원 줄은 숨겨요
-    table.querySelectorAll('tbody tr').forEach((tr) =>
-      tr.classList.toggle('empty', b.dataset.k !== 'all' && !tr.dataset.kinds.split(' ').includes(b.dataset.k)));
+    table.querySelectorAll('tbody tr').forEach((tr) => tr.classList.toggle('empty', !tr.querySelector('a.mini:not(.hide)')));
   });
 }
 </script>
