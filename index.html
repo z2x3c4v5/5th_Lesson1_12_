@@ -267,7 +267,9 @@
   .line { margin: -4px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); min-height: 4.4em; }
   .line .q { display: block; font-weight: 800; }
   .line .a { display: block; color: #3d4458; }
-  .acts { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+  .wsl .label { margin: 4px 0 6px; }
+  .wsl .dl { min-height: 44px; padding: 6px 10px; }
+  .acts { margin-top: 0; display: flex; flex-direction: column; gap: 8px; }
   .btn-app { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border-radius: 14px;
              background: var(--accent); color: #fff; text-decoration: none; font-weight: 800; font-size: 1.05rem; }
   .btn-app:hover, .btn-app:focus-visible { background: var(--accent-dark); outline: none; }
@@ -642,8 +644,11 @@ function unitCard(u) {
   const first = u.expr && u.expr[0];
   const line = first ? `<p class="line"><span class="q">${esc(first[0])}</span><span class="a">${esc(first[1])}</span></p>` : '';
   const app = u.app ? `<a class="btn-app" href="${esc(u.app)}" target="_blank" rel="noopener"><span aria-hidden="true">🧩</span>웹 앱 열기 ↗</a>` : '';
-  const ws = u.sheets.length
-    ? `<details class="ws"><summary><span aria-hidden="true">📄</span>워크시트 ${u.sheets.length}</summary><ul class="sheets">${u.sheets.map(sheetItem).join('')}</ul></details>` : '';
+  // 워크시트는 펼치지 않아도 바로 내려받을 수 있게 보여 줘요 (주요표현 → 웹 앱 연계 → 쓰고 공유하기 순서)
+  const order = { expr: 0, app: 1, share: 2 };
+  const sorted = [...u.sheets].sort((x, y) => (order[x.kind] ?? 9) - (order[y.kind] ?? 9));
+  const ws = sorted.length
+    ? `<div class="wsl"><p class="label">워크시트 내려받기</p><ul class="sheets">${sorted.map(sheetItem).join('')}</ul></div>` : '';
   return `<section class="unit" id="u${unitKey(u)}" aria-labelledby="t${unitKey(u)}">
     ${u.app
       ? `<a class="pic" href="${esc(u.app)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pic}</a>`
