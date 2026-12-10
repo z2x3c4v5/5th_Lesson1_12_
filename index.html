@@ -263,21 +263,60 @@ const REVIEWS5 = [
 /* ---------------- 6학년 ---------------- */
 const W6 = 'worksheets/6/';
 const UNITS6 = [
-  { no: 1,  title: 'What Grade Are You In?',          app: '', sheets: [] },
-  { no: 2,  title: 'What Season Do You Like?',        app: '', sheets: [] },
-  { no: 3,  title: 'When Is Your Birthday?',          app: '', sheets: [] },
-  { no: 4,  title: 'Why Are You Happy?',              app: 'https://gemini.google.com/share/02657f62973d', sheets: [] },
-  { no: 5,  title: 'Where Is ABC Library?',           app: '', sheets: [] },
-  { no: 6,  title: 'He Has Blue Eyes.',               app: 'https://6th-lesson6-he-has-blue-eyes.vercel.app/', sheets: [] },
+  { no: 1,  title: 'What Grade Are You In?', app: '',
+    sheets: [
+      { kind: 'talk',  name: 'What grade are you in? 인포메이션 갭', file: W6 + '01단원_What grade are you in 인포메이션 갭.hwpx' },
+    ] },
+  { no: 2,  title: 'What Season Do You Like?', app: '',
+    sheets: [
+      { kind: 'talk',  name: 'What season do you like? 말하기 활동지', file: W6 + '02단원_What season do you like 말하기 활동지.hwpx' },
+      { kind: 'share', name: '계절 시 공유하기 워크시트',               file: W6 + '02단원_계절 시 공유하기 워크시트.hwpx' },
+    ] },
+  { no: 3,  title: 'When Is Your Birthday?', app: '',
+    sheets: [
+      { kind: 'talk',  name: 'When is your birthday? 인포메이션 갭', file: W6 + '03단원_When is your birthday 인포메이션 갭.hwp' },
+      { kind: 'share', name: '환경 기념일 포스터 공유하기 워크시트',   file: W6 + '03단원_환경 기념일 포스터 공유하기 워크시트.hwpx' },
+    ] },
+  { no: 4,  title: 'Why Are You Happy?', app: 'https://gemini.google.com/share/02657f62973d',
+    sheets: [
+      { kind: 'talk',  name: 'Why are you happy? 라인 빙고', file: W6 + '04단원_Why are you happy 라인 빙고.hwpx' },
+      { kind: 'talk',  name: 'Why are you happy? 서베이',   file: W6 + '04단원_Why are you happy 서베이.hwpx' },
+    ] },
+  { no: 5,  title: 'Where Is ABC Library?', app: '',
+    sheets: [
+      { kind: 'share', name: '우리동네 소개하기 워크시트', file: W6 + '05단원_우리동네 소개하기 워크시트.hwpx' },
+    ] },
+  { no: 6,  title: 'He Has Blue Eyes.', app: 'https://6th-lesson6-he-has-blue-eyes.vercel.app/',
+    sheets: [
+      { kind: 'talk',  name: 'He has blue eyes. 인포메이션 갭', file: W6 + '06단원_He has blue eyes 인포메이션 갭.hwpx' },
+    ] },
   { no: 7,  title: 'Can You Come to the Movie Festival?', app: 'https://6th-can-you-come-to-the.vercel.app/',
-    sheets: [ { kind: 'app', name: '친구 초대하기 워크시트', file: W6 + '07단원_친구 초대하기 워크시트.hwpx' } ] },
-  { no: 8,  title: "It's Taller than the Tree.",      app: 'https://6thcomparison.vercel.app/', sheets: [] },
-  { no: 9,  title: 'What Are You Going to Do?',       app: GH + '6th_My_Plan/',
-    sheets: [ { kind: 'share', name: '나의 계획 공유하기 워크시트', file: W6 + '09단원_나의 계획 공유하기 워크시트.hwpx' } ] },
-  { no: 10, title: 'How Often Do You Exercise?',      app: GH + '10th_How_Often/',
-    sheets: [ { kind: 'talk', name: '생활 습관 묻고 답하기 워크시트', file: W6 + '10단원_생활 습관 묻고 답하기 워크시트.hwpx' } ] },
-  { no: 11, title: 'Do You Know Anything about Tuho?', app: '', sheets: [] },
-  { no: 12, title: 'Did You Win the Quiz?',           app: '', sheets: [] },
+    sheets: [
+      { kind: 'app',   name: '친구 초대하기 워크시트',          file: W6 + '07단원_친구 초대하기 워크시트.hwpx' },
+      { kind: 'share', name: '축제 초대장 공유하기 워크시트',    file: W6 + '07단원_축제 초대장 공유하기 워크시트.hwpx' },
+    ] },
+  { no: 8,  title: "It's Taller than the Tree.", app: 'https://6thcomparison.vercel.app/',
+    sheets: [
+      { kind: 'talk',  name: '비교급 퀴즈 워크시트',                 file: W6 + '08단원_비교급 퀴즈 워크시트.hwpx' },
+      { kind: 'app',   name: 'AI 친구 비교하기 워크시트',            file: W6 + '08단원_AI 친구 비교하기 워크시트.hwpx' },
+      { kind: 'share', name: '한국과 다른 나라 비교 글쓰기 워크시트', file: W6 + '08단원_한국과 다른 나라 비교 글쓰기 워크시트.hwpx' },
+    ] },
+  { no: 9,  title: 'What Are You Going to Do?', app: GH + '6th_My_Plan/',
+    sheets: [
+      { kind: 'talk',  name: 'What are you going to do? 서베이', file: W6 + '09단원_What are you going to do 서베이.hwpx' },
+      { kind: 'share', name: '나의 계획 공유하기 워크시트',        file: W6 + '09단원_나의 계획 공유하기 워크시트.hwpx' },
+    ] },
+  { no: 10, title: 'How Often Do You Exercise?', app: GH + '10th_How_Often/',
+    sheets: [
+      { kind: 'talk',  name: 'How often do you exercise? 인포메이션 갭', file: W6 + '10단원_How often do you exercise 인포메이션 갭.hwpx' },
+      { kind: 'talk',  name: '생활 습관 묻고 답하기 워크시트',            file: W6 + '10단원_생활 습관 묻고 답하기 워크시트.hwpx' },
+    ] },
+  { no: 11, title: 'Do You Know Anything about Tuho?', app: '',
+    sheets: [
+      { kind: 'talk',  name: '세계 전통문화 듣고 쓰기 활동지',  file: W6 + '11단원_세계 전통문화 듣고 쓰기 활동지.hwpx' },
+      { kind: 'talk',  name: 'Tuho 인포메이션 갭 정보카드',      file: W6 + '11단원_Tuho 인포메이션 갭 정보카드.hwpx' },
+    ] },
+  { no: 12, title: 'Did You Win the Quiz?', app: '', sheets: [] },
 ];
 
 const REVIEWS6 = [
