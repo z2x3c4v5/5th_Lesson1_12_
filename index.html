@@ -197,7 +197,10 @@
   .promo { background: #1F2D5A; color: #fff; }
   .promo .inner { max-width: 1120px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 14px; }
   .promo .logo { flex: none; font-family: var(--display); font-size: 1.35rem; color: #FFC107; line-height: 1; }
-  .promo .msg { flex: 1; margin: 0; font-size: .95rem; color: #e4e9f7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .promo .msg { flex: 1; margin: 0; color: #e4e9f7; line-height: 1.45; }
+  .promo .msg .l1, .promo .msg .l2 { display: block; }
+  .promo .msg .l1 { font-size: 1.02rem; }
+  .promo .msg .l2 { font-size: .86rem; color: #c3cbe6; }
   .promo .msg b { color: #fff; }
   .promo .nw { white-space: nowrap; }
   .promo .logo small { font-family: inherit; font-size: .62em; color: #e4e9f7; margin-left: .2em; letter-spacing: -.01em; }
@@ -212,8 +215,12 @@
   .promo .cta a:focus-visible { outline: 3px solid #FFC107; outline-offset: 2px; }
   @media (max-width: 1100px) {
     .promo .inner { flex-wrap: wrap; row-gap: 8px; padding: 10px 16px; }
-    .promo .msg { flex-basis: calc(100% - 80px); white-space: normal; font-size: .88rem; line-height: 1.4; }
+    .promo .msg { flex: 1 1 0; min-width: 0; }
     .promo .msg .more { display: none; }
+  }
+  @media (max-width: 900px) { .promo .msg .pre { display: none; } }
+  @media (max-width: 560px) {
+    .promo .msg { flex-basis: 100%; }
     .promo .cta { width: 100%; } .promo .cta a { flex: 1; justify-content: center; padding: 0 8px; }
   }
 
@@ -232,9 +239,9 @@
   .stats li { min-width: 112px; padding: 10px 16px; border-radius: 16px; background: var(--card); border: 2px solid var(--line); }
   .stats b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.8rem; line-height: 1.1; color: var(--accent); }
   .stats span { font-size: .85rem; font-weight: 700; color: var(--muted); }
-  .books { margin: 26px auto 0; max-width: 860px; }
+  .books { margin: 26px auto 0; max-width: 600px; }
   .ask { margin: 0 0 10px; font-weight: 800; }
-  .bookrow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .bookrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .book { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; border-radius: 16px;
           background: var(--card); border: 2px solid var(--line); }
   .bname { font-weight: 800; }
@@ -243,9 +250,6 @@
                     color: var(--ink); text-decoration: none; }
   .book .grades a:hover { border-color: var(--accent); }
   .book .grades a[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .book.other { justify-content: center; text-decoration: none; color: var(--ink); background: #fff8e1; border-color: #ffe08a; }
-  .book.other:hover { border-color: #FFC107; }
-  .book .osub { font-size: .88rem; font-weight: 700; color: #8a6200; }
   .now { margin: 18px 0 0; font-weight: 800; color: var(--muted); }
   .now b { color: var(--ink); }
   @media (max-width: 680px) {
@@ -256,7 +260,6 @@
     .stats b { font-size: 1.4rem; } .stats span { font-size: .75rem; }
     .bookrow { grid-template-columns: 1fr; gap: 8px; }
     .book { flex-direction: row; justify-content: space-between; padding: 10px 12px; }
-    .book.other { flex-direction: column; align-items: flex-start; gap: 2px; }
     .book .grades a { padding: 6px 14px; }
     .pic { aspect-ratio: 2 / 1; }
     .unit h3 { min-height: 0; }
@@ -271,10 +274,7 @@
   .btn-app { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border-radius: 14px;
              background: var(--accent); color: #fff; text-decoration: none; font-weight: 800; font-size: 1.05rem; }
   .btn-app:hover, .btn-app:focus-visible { background: var(--accent-dark); outline: none; }
-  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .row2 > :only-child { grid-column: 1 / -1; }
-  details.ws { grid-column: 1 / -1; }
-  details.ws summary, .btn-cm { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 10px;
+  details.ws summary { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 10px;
              border-radius: 12px; border: 2px solid var(--line); background: var(--card); font-weight: 800; font-size: .93rem;
              color: var(--ink); text-decoration: none; cursor: pointer; list-style: none; }
   details.ws summary::-webkit-details-marker { display: none; }
@@ -282,52 +282,7 @@
   details.ws[open] summary::after { content: '▴'; }
   details.ws summary:hover { border-color: var(--accent); }
   details.ws[open] summary { margin-bottom: 8px; border-color: var(--accent); }
-  .btn-cm, details.ws summary { white-space: nowrap; }
-  .btn-cm { background: #fff8e1; border-color: #ffe08a; color: #6b4d00; }
-  .btn-cm:hover, .btn-cm:focus-visible { border-color: #FFC107; outline: none; }
-  .row2.split { grid-template-columns: 1fr 1fr; }
-  .row2.split details.ws { grid-column: auto; }
-  .row2.split details.ws[open] { grid-column: 1 / -1; order: 2; }
-  .row2.split:has(details.ws[open]) .btn-cm { grid-column: 1 / -1; }
-
-  /* ③ 초마클 구간 */
-  .cm { background: #1F2D5A; color: #e4e9f7; margin-top: 40px; }
-  .cm-inner { max-width: 1120px; margin: 0 auto; padding: 44px 20px 48px; text-align: center; }
-  .cm-kicker { margin: 0 0 8px; color: #FFC107; font-weight: 800; }
-  .cm h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 2.1rem; line-height: 1.25; color: #fff; }
-  .cm h2 span { color: #FFC107; }
-  .cm-lead { max-width: 720px; margin: 14px auto 0; font-size: 1.05rem; }
-  .cm-lead b { color: #fff; }
-  .cm-stats { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; padding: 0; }
-  .cm-stats li { min-width: 170px; padding: 14px 18px; border-radius: 16px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.18); }
-  .cm-stats b { display: block; font-family: var(--display); font-weight: 400; font-size: 2.4rem; line-height: 1.1; color: #FFC107; }
-  .cm-stats b small { font-size: .5em; margin-left: 2px; color: #fff; }
-  .cm-stats span { font-size: .9rem; font-weight: 700; }
-  .cm-note { margin: 8px 0 0; font-size: .8rem; color: #a9b3d6; }
-  .cm-flow { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 0; padding: 0; text-align: left; }
-  .cm-flow li { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 16px; background: #fff; color: var(--ink); }
-  .cm-flow .step { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
-                   background: #FFC107; color: #1F2D5A; font-weight: 800; }
-  .cm-flow b { font-family: var(--display); font-weight: 400; font-size: 1.2rem; }
-  .cm-flow span:not(.step) { font-size: .92rem; color: #4a5068; }
-  .cm-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; }
-  .cm-cta a { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 14px; text-decoration: none; font-weight: 800; }
-  .cm-cta .main { background: #FFC107; color: #1F2D5A; }
-  .cm-cta .main:hover { background: #ffd24d; }
-  .cm-cta .ghost { border: 2px solid rgba(255,255,255,.6); color: #fff; }
-  .cm-cta .ghost:hover { border-color: #fff; background: rgba(255,255,255,.1); }
-  @media (max-width: 860px) { .cm-flow { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 680px) {
-    .cm-inner { padding: 32px 16px 36px; }
-    .cm-lead { font-size: .98rem; }
-    .cm-stats { flex-wrap: nowrap; gap: 6px; } .cm-stats li { min-width: 0; flex: 1; padding: 10px 4px; }
-    .cm-stats b { font-size: 1.5rem; } .cm-stats span { font-size: .75rem; }
-    .cm-flow { grid-template-columns: 1fr; gap: 8px; }
-    .cm-flow li { display: grid; grid-template-columns: 30px 1fr; column-gap: 10px; padding: 12px 14px; }
-    .cm-flow .step { grid-row: span 2; }
-    .cm h2 { font-size: 1.6rem; }
-    .cm-cta a { flex: 1 1 100%; justify-content: center; }
-  }
+  details.ws summary { white-space: nowrap; }
 
   footer { text-align: center; margin: 28px auto 44px; padding: 0 20px; color: var(--muted); font-size: .9rem; }
 
@@ -344,7 +299,8 @@
 <aside class="promo" aria-label="초마클 소개">
   <div class="inner">
     <span class="logo">초마클<small>(초등영어마스터클래스)</small></span>
-    <p class="msg">수업시간에 바로 활용할 수 있는 <b class="hook">AI기반 영어말하기 <span class="nw">튜터 시스템!</span></b></p>
+    <p class="msg"><span class="l1"><span class="pre">수업시간에 바로 활용할 수 있는 </span><b class="hook">AI기반 영어말하기 <span class="nw">튜터 시스템!</span></b></span>
+      <span class="l2"><span class="pre">학생 말소리를 AI가 듣고 판정해요 · 출판사 상관없이 3~6학년 · </span><b>20개교 1,030명 사용 중</b></span></p>
     <div class="cta">
       <a class="main" id="promo-site" href="#" target="_blank" rel="noopener">둘러보기</a>
       <a class="ghost" id="promo-video" href="#" target="_blank" rel="noopener">수업 영상</a>
@@ -363,7 +319,6 @@
     <div class="bookrow">
       <div class="book"><span class="bname">YBM(최희경)</span><span class="grades"><a href="?g=3" data-g="3">3학년</a><a href="?g=4" data-g="4">4학년</a></span></div>
       <div class="book"><span class="bname">천재교육(함순애)</span><span class="grades"><a href="?g=5" data-g="5">5학년</a><a href="?g=6" data-g="6">6학년</a></span></div>
-      <a class="book other" href="#chomakle"><span class="bname">다른 교과서예요</span><span class="osub">초마클은 출판사와 상관없이 써요 →</span></a>
     </div>
   </div>
   <p class="now" id="badge"></p>
@@ -374,31 +329,6 @@
 
 <main id="main"></main>
 
-<section class="cm" id="chomakle" aria-labelledby="cm-title">
-  <div class="cm-inner">
-    <p class="cm-kicker">초마클 · 초등영어마스터클래스</p>
-    <h2 id="cm-title">웹 앱으로 활동하고, <span>초마클로 말하기를 확인해요</span></h2>
-    <p class="cm-lead">학생이 말한 영어 문장을 AI가 듣고 바로 판정해 주는 <b>AI기반 영어말하기 튜터 시스템</b>이에요.
-      출판사와 상관없이 3~6학년 모든 단원에서 쓸 수 있어요.</p>
-    <ul class="cm-stats">
-      <li><b>20<small>개교</small></b><span>시범 사용 학교</span></li>
-      <li><b>1,030<small>명</small></b><span>등록·시범 사용 학생</span></li>
-      <li><b>1~12<small>단원</small></b><span>연간 수업 적용</span></li>
-    </ul>
-    <p class="cm-note">2026년 11월 23일 기준</p>
-    <ol class="cm-flow">
-      <li><span class="step">1</span><b>초마클로 익히기</b><span>AI 튜터와 1:1로 주요표현을 말하고, 막히면 힌트와 맞춤 복습을 받아요.</span></li>
-      <li><span class="step">2</span><b>웹 앱으로 넓히기</b><span>이 페이지의 단원 웹 앱으로 나만의 문장을 만들어 말해요.</span></li>
-      <li><span class="step">3</span><b>친구와 나누기</b><span>워크시트로 묻고 답하며 친구와 생각을 나눠요.</span></li>
-      <li><span class="step">✓</span><b>교사는 기록으로 확인</b><span>먼저 도울 학생을 찾고, 학생별 말하기 기록을 평가에 써요.</span></li>
-    </ol>
-    <div class="cm-cta">
-      <a class="main" id="cm-site" href="#" target="_blank" rel="noopener">초마클 둘러보기</a>
-      <a class="ghost" id="cm-video" href="#" target="_blank" rel="noopener">수업 영상 보기</a>
-      <a class="ghost" id="cm-contact" href="#" target="_blank" rel="noopener">도입 문의하기</a>
-    </div>
-  </div>
-</section>
 
 <footer>말하기·듣기 기능은 Chrome 브라우저에서 가장 잘 돼요.</footer>
 
@@ -718,7 +648,6 @@ function unitCard(u) {
   const app = u.app ? `<a class="btn-app" href="${esc(u.app)}" target="_blank" rel="noopener"><span aria-hidden="true">🧩</span>웹 앱 열기 ↗</a>` : '';
   const ws = u.sheets.length
     ? `<details class="ws"><summary><span aria-hidden="true">📄</span>워크시트 ${u.sheets.length}</summary><ul class="sheets">${u.sheets.map(sheetItem).join('')}</ul></details>` : '';
-  const cm = CHOMAKLE.site ? `<a class="btn-cm" href="${esc(CHOMAKLE.site)}" target="_blank" rel="noopener"><span aria-hidden="true">🎤</span>초마클 말하기</a>` : '';
   return `<section class="unit" id="u${unitKey(u)}" aria-labelledby="t${unitKey(u)}">
     ${u.app
       ? `<a class="pic" href="${esc(u.app)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pic}</a>`
@@ -727,7 +656,7 @@ function unitCard(u) {
       <span class="chip">${esc(unitLabel(u))}</span>
       <h3 id="t${unitKey(u)}">${esc(u.title || unitLabel(u))}</h3>
       ${line}
-      <div class="acts">${app}<div class="row2 split">${ws}${cm}</div></div>
+      <div class="acts">${app}${ws}</div>
     </div>
   </section>`;
 }
@@ -746,9 +675,6 @@ function gameRow(g) {
     + '?subject=' + encodeURIComponent('[초마클 도입 문의]')
     + '&body=' + encodeURIComponent('학교명:\n담당 선생님 성함:\n연락처:\n사용할 학년 / 학급 수 / 학생 수:\n사용 교과서(출판사):\n문의 내용:\n'));
   set('promo-contact', CHOMAKLE.form || mail);
-  set('cm-site', CHOMAKLE.site);
-  set('cm-video', CHOMAKLE.video);
-  set('cm-contact', CHOMAKLE.form || mail);
   const c = document.getElementById('promo-contact'); if (c && !CHOMAKLE.form) c.removeAttribute('target');
 }
 
