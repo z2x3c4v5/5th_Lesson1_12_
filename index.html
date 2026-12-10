@@ -113,6 +113,12 @@
     .promo .cta { width: 100%; } .promo .cta a { flex: 1; justify-content: center; padding: 0 8px; }
   }
 
+  .grades { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 14px; background: #fff; border: 2px solid var(--line); border-radius: 999px; }
+  .grades a { padding: 8px 22px; border-radius: 999px; font-family: var(--display); font-size: 1.15rem; color: var(--muted); text-decoration: none; }
+  .grades a:hover { color: var(--ink); }
+  .grades a[aria-selected="true"] { background: var(--accent); color: #fff; }
+  .unit.off h3.t { font-size: 1.25rem; color: var(--muted); }
+
   footer { text-align: center; margin: 28px auto 44px; padding: 0 20px; color: var(--muted); font-size: .9rem; }
 
   @media (max-width: 560px) {
@@ -138,7 +144,10 @@
 </aside>
 
 <header>
-  <span class="badge">천재교육(함순애) · 5학년 영어</span>
+  <div class="grades" role="tablist" aria-label="학년 고르기">
+    <a href="?g=5" data-g="5" role="tab">5학년</a><a href="?g=6" data-g="6" role="tab">6학년</a>
+  </div>
+  <span class="badge" id="badge">천재교육(함순애) · 5학년 영어</span>
   <h1>단원별 <em>웹 앱</em> 모음</h1>
   <p class="sub">그림이나 <b>웹 앱 열기</b>를 누르면 새 창에서 열려요. 워크시트는 바로 내려받을 수 있어요.</p>
 </header>
@@ -171,7 +180,7 @@ const CHOMAKLE = {
   email: '',
 };
 
-const UNITS = [
+const UNITS5 = [
   { no: 1, title: 'Where Are You From?',
     app: 'https://gemini.google.com/share/b1f0b671c126',
     expr: [['Where are you from?', "I'm from Korea."], ['Nice to meet you.', 'Nice to meet you, too.']],
@@ -245,11 +254,43 @@ const UNITS = [
   { no: 12, title: '', app: '', expr: [], sheets: [] },
 ];
 
-const REVIEWS = [
+const REVIEWS5 = [
   { img: 'images/review_1_4.jpg', name: '1~4단원 복습 보드게임', desc: '1·2·3·4단원 표현',           url: 'https://5th-1-4-review.vercel.app/' },
   { img: 'images/review_1_6.jpg', name: '1~6단원 복습 보드게임', desc: '단원을 골라 시작 · 쓰기 포함', url: 'https://5th-1-6-review.vercel.app/' },
   { img: 'images/review_7_9.jpg', name: '7~9단원 복습 보드게임', desc: '어제 한 일 · 음식 주문 · 물건 사기', url: GH + '5th_Review_7_9/' },
 ];
+
+/* ---------------- 6학년 ---------------- */
+const W6 = 'worksheets/6/';
+const UNITS6 = [
+  { no: 1,  title: 'What Grade Are You In?',          app: '', sheets: [] },
+  { no: 2,  title: 'What Season Do You Like?',        app: '', sheets: [] },
+  { no: 3,  title: 'When Is Your Birthday?',          app: '', sheets: [] },
+  { no: 4,  title: 'Why Are You Happy?',              app: GH + '6th_sUMMER-PLAN/', sheets: [] },
+  { no: 5,  title: 'Where Is the Bank?',              app: '', sheets: [] },
+  { no: 6,  title: 'What Does He Look Like?',         app: GH + '6th_-Lesson6_He-Has-Blue-Eyes/', sheets: [] },
+  { no: 7,  title: 'Can You Come to My Party?',       app: GH + '6th_Can_You_Come_to_the_/',
+    sheets: [ { kind: 'app', name: '친구 초대하기 워크시트', file: W6 + '07단원_친구 초대하기 워크시트.hwpx' } ] },
+  { no: 8,  title: "I'm Taller Than You",             app: '', sheets: [] },
+  { no: 9,  title: 'What Are You Going to Do?',       app: GH + '6th_My_Plan/',
+    sheets: [ { kind: 'share', name: '나의 계획 공유하기 워크시트', file: W6 + '09단원_나의 계획 공유하기 워크시트.hwpx' } ] },
+  { no: 10, title: 'How Often Do You Exercise?',      app: GH + '10th_How_Often/',
+    sheets: [ { kind: 'talk', name: '생활 습관 묻고 답하기 워크시트', file: W6 + '10단원_생활 습관 묻고 답하기 워크시트.hwpx' } ] },
+  { no: 11, title: 'Do You Know Anything About Tuho?', app: '', sheets: [] },
+  { no: 12, title: 'Did You Win the Quiz?',           app: '', sheets: [] },
+];
+
+const REVIEWS6 = [
+  { img: 'images/6/review_1_6.jpg', name: '1~6단원 복습 보드게임', desc: '학년 · 계절 · 날짜 · 기분 · 길 찾기 · 생김새', url: 'https://6th-1-6-review.vercel.app/' },
+  { img: 'images/6/review_7_9.jpg', name: '7~9단원 복습 보드게임', desc: '초대하기 · 비교하기 · 계획 말하기',          url: GH + '6th_Review_7_9/' },
+];
+
+const GRADES = {
+  5: { units: UNITS5, reviews: REVIEWS5, img: 'images/' },
+  6: { units: UNITS6, reviews: REVIEWS6, img: 'images/6/' },
+};
+const G = new URLSearchParams(location.search).get('g') === '6' ? 6 : 5;
+const GRADE = GRADES[G];
 
 /* ---------------- 아래는 화면을 그리는 코드 ---------------- */
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -262,7 +303,7 @@ const two = (n) => String(n).padStart(2, '0');
 
 function unitCard(u) {
   const ready = !!u.app;
-  const img = `images/unit${two(u.no)}.jpg`;
+  const img = `${GRADE.img}unit${two(u.no)}.jpg`;
   const sheets = u.sheets.length
     ? `<div><p class="label">워크시트</p><ul class="sheets">${u.sheets.map((s) =>
         `<li><a class="dl" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}">
@@ -272,7 +313,7 @@ function unitCard(u) {
     : '';
   if (!ready) return `<section class="unit off" id="u${u.no}">
       <div class="pic" aria-hidden="true">${u.no}</div>
-      <div class="body"><span class="chip">${u.no}단원</span><h3>준비 중</h3><p class="soon">다음에 올라와요.</p></div>
+      <div class="body"><span class="chip">${u.no}단원</span><h3${u.title ? ' class="t"' : ''}>${u.title ? esc(u.title) : '준비 중'}</h3><p class="soon">${u.title ? '웹 앱은 준비 중이에요.' : '다음에 올라와요.'}</p>${sheets}</div>
     </section>`;
   return `<section class="unit" id="u${u.no}" aria-labelledby="t${u.no}">
     <a class="pic" href="${esc(u.app)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${img}" alt="" loading="lazy"></a>
@@ -302,10 +343,13 @@ function gameRow(g) {
   const c = document.getElementById('promo-contact'); if (c && !CHOMAKLE.form) c.removeAttribute('target');
 }
 
-document.getElementById('units').innerHTML = UNITS.map(unitCard).join('');
-document.getElementById('reviews').innerHTML = REVIEWS.map(gameRow).join('');
+document.getElementById('badge').textContent = `천재교육(함순애) · ${G}학년 영어`;
+document.title = `${G}학년 영어 단원별 웹 앱 · 워크시트`;
+document.querySelectorAll('.grades a').forEach((a) => a.setAttribute('aria-selected', String(a.dataset.g == G)));
+document.getElementById('units').innerHTML = GRADE.units.map(unitCard).join('');
+document.getElementById('reviews').innerHTML = GRADE.reviews.map(gameRow).join('');
 document.getElementById('nav').innerHTML =
-  UNITS.map((u) => `<a href="#u${u.no}"${u.app ? '' : ' class="off"'} aria-label="${u.no}단원">${u.no}</a>`).join('') +
+  GRADE.units.map((u) => `<a href="#u${u.no}"${u.app ? '' : ' class="off"'} aria-label="${u.no}단원">${u.no}</a>`).join('') +
   '<a href="#review">복습 게임</a>';
 </script>
 </body>
