@@ -180,8 +180,10 @@
   .game { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: var(--card);
           border: 2px solid var(--line); text-decoration: none; color: var(--ink); }
   .game:hover, .game:focus-visible { border-color: var(--accent); outline: none; }
-  .gpic { display: block; aspect-ratio: 16 / 9; overflow: hidden; }
-  .gpic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
+  .gpic { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--accent-soft); }
+  .gpic .num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+               font-family: var(--display); font-size: 2.4rem; color: var(--accent); }
+  .gpic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
   .game:hover .gpic img { transform: scale(1.03); }
   .gbody { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px 16px; }
   .gbody b { font-family: var(--display); font-weight: 400; font-size: 1.3rem; }
@@ -245,7 +247,7 @@
 
 <header>
   <div class="grades" role="tablist" aria-label="학년 고르기">
-    <a href="?g=5" data-g="5" role="tab">5학년</a><a href="?g=6" data-g="6" role="tab">6학년</a>
+    <a href="?g=3" data-g="3" role="tab">3학년</a><a href="?g=4" data-g="4" role="tab">4학년</a><a href="?g=5" data-g="5" role="tab">5학년</a><a href="?g=6" data-g="6" role="tab">6학년</a>
   </div>
   <span class="badge" id="badge">천재교육(함순애) · 5학년 영어</span>
   <h1>단원별 <em>수업 자료</em> 모음</h1>
@@ -334,7 +336,7 @@ const UNITS5 = [
     func: '지난 일 묻고 답하기',
     expr: [['What did you do yesterday?', 'I played basketball.'], ['How was your weekend?', 'It was great. I went to a festival.']],
     sheets: [
-      { kind: 'app',   name: '과거형 학습지 (1~3장)', file: 'worksheets/07단원_과거형 학습지.docx' },
+      { kind: 'expr',  name: '과거형 학습지 (1~3장)', file: 'worksheets/07단원_과거형 학습지.docx' },
       { kind: 'app',   name: '과거형 평가지 (A·B)',  file: 'worksheets/07단원_과거형 평가지 A·B.docx' },
     ] },
   { no: 8, title: 'What Would You Like?',
@@ -457,11 +459,79 @@ const REVIEWS6 = [
   { img: 'images/6/review_7_9.jpg', name: '7~9단원 복습 보드게임', desc: '초대하기 · 비교하기 · 계획 말하기',          url: GH + '6th_Review_7_9/' },
 ];
 
+/* ---------------- 3학년 · 4학년 (YBM 최희경) ----------------
+   단원 번호가 정해지지 않은 자료는 key(바로가기 주소) · label(카드 이름) · nav(위쪽 칸 글자)를 씁니다.
+   covers: 통합 자료가 다루는 단원 번호 */
+const W3 = 'worksheets/ybm3/';
+const UNITS3 = [
+  { no: 5, title: 'Do You Like Apples?', func: '좋아하는지 묻고 답하기',
+    app: 'https://3th-grade-do-you-like-wcvx.vercel.app/',
+    expr: [['Do you like apples?', 'Yes, I do.'], ['Do you like bananas?', "No, I don't."]],
+    sheets: [
+      { kind: 'expr', name: 'Do you like apples? Writing and Survey',        file: W3 + '05단원_Do you like apples 서베이.hwpx' },
+      { kind: 'app',  name: 'Do you like apples? Writing and Survey Part 2', file: W3 + '05단원_Do you like apples 서베이 2.hwpx' },
+    ] },
+  { no: 6, title: 'I Can Jump.', func: '할 수 있는지 묻고 답하기',
+    app: 'https://3rd-grade-can-you.vercel.app/',
+    expr: [['Can you jump?', 'Yes, I can.'], ['Can you swim?', "No, I can't."]],
+    sheets: [
+      { kind: 'app',  name: 'Can you ~? Writing and Survey Part 2', file: W3 + '06단원_I can jump 서베이.hwpx' },
+    ] },
+  { no: 7, title: 'I Have a Pencil.', func: '가지고 있는지 묻고 답하기',
+    app: GH + '3th_What-s_in_my_bag/',
+    expr: [['Do you have a ruler?', 'Yes, I do.'], ['Do you have a crayon?', "No, I don't."]],
+    sheets: [
+      { kind: 'expr', name: 'Do you have a ~? Writing and Survey',    file: W3 + '07단원_물건 주인 서베이.hwpx' },
+      { kind: 'app',  name: "What's in my bag? 가방 속 물건 Survey", file: W3 + '07단원_나만의 가방 서베이.hwpx' },
+    ] },
+  { no: 8, key: '6-8', label: '6~8단원 통합', nav: '6~8', covers: [6, 7, 8], title: 'Meet My Friends!',
+    func: '나를 소개하기 (이름 · 나이 · 기분 · 물건)',
+    app: GH + '3rd_6th_8th_Project/',
+    expr: [["Hi, I'm Mina.", "I'm ten years old."], ["I'm happy.", 'I have a robot.']],
+    sheets: [
+      { kind: 'app',  name: 'Meet my AI friends 워크시트', file: W3 + '06-08단원_Meet my AI friends 워크시트.hwpx' },
+    ] },
+];
+const REVIEWS3 = [
+  { name: '1~4단원 복습 보드게임', cover: '1~4', desc: '1학기 앞 단원 표현 (게임 안 제목은 2~4단원)', url: 'https://3th-grade-review.vercel.app/' },
+  { name: '1학기 복습 보드게임',   cover: '2~5', desc: '2~5단원 표현',                                url: 'https://3th-review-lesson2-5.vercel.app/' },
+];
+
+const W4 = 'worksheets/ybm4/';
+const UNITS4 = [
+  { no: 5, title: 'Where Is My Bag?', func: '물건의 위치 묻고 답하기', app: '',
+    expr: [['Where is my bag?', "It's on the desk."], ['Where is my watch?', "Sorry, I don't know."]],
+    sheets: [
+      { kind: 'expr', name: 'Where is my bag? Speaking Activity', file: W4 + '05단원_Where is my bag 서베이.hwpx' },
+    ] },
+  { no: 6, title: 'What Are You Doing?', func: '하고 있는 일 묻고 답하기', app: '',
+    expr: [['What are you doing?', "I'm reading a book."]],
+    sheets: [
+      { kind: 'expr', name: 'What are you doing? Speaking Activity', file: W4 + '06단원_What are you doing 말하기 활동지.hwpx' },
+    ] },
+  { no: 7, title: 'Is This Your Jacket?', func: '물건 주인 묻고 답하기',
+    app: GH + '4th_Is_This_Your_Jacket/',
+    expr: [['Is this your jacket?', 'Yes, it is.'], ['Is this your cap?', "No, it isn't."]],
+    sheets: [
+      { kind: 'expr', name: 'Is this your jacket? Survey', file: W4 + '07단원_Is this your jacket 서베이.hwpx' },
+    ] },
+  { no: 13, key: 'food', label: '음식 단원', nav: '음식', title: 'Do You Want Some ~?', func: '음식 권하고 답하기',
+    app: GH + '4th_Do_You_Want_Some/',
+    expr: [['Do you want some pizza?', 'Yes, please.'], ['Do you want some milk?', 'No, thanks.']],
+    sheets: [
+      { kind: 'app',  name: 'Do you want some ~? Survey', file: W4 + '음식단원_Do you want some 서베이.hwpx' },
+    ] },
+];
+const REVIEWS4 = [];
+
 const GRADES = {
-  5: { units: UNITS5, reviews: REVIEWS5, img: 'images/' },
-  6: { units: UNITS6, reviews: REVIEWS6, img: 'images/6/' },
+  3: { units: UNITS3, reviews: REVIEWS3, img: 'images/ybm3/', book: 'YBM(최희경)' },
+  4: { units: UNITS4, reviews: REVIEWS4, img: 'images/ybm4/', book: 'YBM(최희경)' },
+  5: { units: UNITS5, reviews: REVIEWS5, img: 'images/',      book: '천재교육(함순애)' },
+  6: { units: UNITS6, reviews: REVIEWS6, img: 'images/6/',    book: '천재교육(함순애)' },
 };
-const G = new URLSearchParams(location.search).get('g') === '6' ? 6 : 5;
+const qg = Number(new URLSearchParams(location.search).get('g'));
+const G = qg in GRADES ? qg : 5;
 const GRADE = GRADES[G];
 
 /* ---------------- 아래는 화면을 그리는 코드 ---------------- */
@@ -478,6 +548,9 @@ const exprBox = (u) => (u.expr && u.expr.length)
       `<p class="say"><span class="q">${esc(q)}</span><span class="a">${esc(a)}</span></p>`).join('')}</details>`
   : '';
 
+const unitLabel = (u) => u.label || `${u.no}단원`;
+const unitKey = (u) => u.key || u.no;
+const unitImg = (u) => `${GRADE.img}unit${two(unitKey(u))}.jpg`;
 const hasAny = (u) => !!(u.app || u.sheets.length || (u.expr && u.expr.length));
 
 function sheetItem(s) {
@@ -490,9 +563,8 @@ function sheetItem(s) {
 const ofKind = (u, k) => u.sheets.filter((s) => s.kind === k);
 
 function unitCard(u) {
-  const img = `${GRADE.img}unit${two(u.no)}.jpg`;
   // 그림이 없으면 단원 번호 표지가 보여요
-  const pic = `<span class="num" aria-hidden="true">${u.no}</span><img src="${img}" alt="" loading="lazy" onerror="this.remove()">`;
+  const pic = `<span class="num" aria-hidden="true">${esc(u.nav || u.no)}</span><img src="${unitImg(u)}" alt="" loading="lazy" onerror="this.remove()">`;
   const list = (arr) => arr.length ? `<ul class="sheets">${arr.map(sheetItem).join('')}</ul>` : '';
   const exprSheets = ofKind(u, 'expr'), appSheets = ofKind(u, 'app'), shareSheets = ofKind(u, 'share');
   // ① 주요표현: 표현 상자 + 주요표현 워크시트
@@ -508,13 +580,13 @@ function unitCard(u) {
     ? `<div class="sec"><p class="label">웹 앱 활동</p>${appRow}${list(appSheets)}</div>` : '';
   // ③ 쓰고 공유하기
   const secShare = shareSheets.length ? `<div class="sec"><p class="label">쓰고 공유하기</p>${list(shareSheets)}</div>` : '';
-  return `<section class="unit" id="u${u.no}" aria-labelledby="t${u.no}">
+  return `<section class="unit" id="u${unitKey(u)}" aria-labelledby="t${unitKey(u)}">
     ${u.app
       ? `<a class="pic" href="${esc(u.app)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pic}</a>`
       : `<div class="pic" aria-hidden="true">${pic}</div>`}
     <div class="body">
-      <span class="chip">${u.no}단원</span>
-      <h3 id="t${u.no}">${esc(u.title || `${u.no}단원`)}</h3>
+      <span class="chip">${esc(unitLabel(u))}</span>
+      <h3 id="t${unitKey(u)}">${esc(u.title || unitLabel(u))}</h3>
       ${secExpr}${secApp}${secShare}
     </div>
   </section>`;
@@ -522,7 +594,7 @@ function unitCard(u) {
 
 function gameRow(g) {
   return `<a class="game" href="${esc(g.url)}" target="_blank" rel="noopener">
-    <span class="gpic"><img src="${esc(g.img)}" alt="" loading="lazy"></span>
+    <span class="gpic"><span class="num" aria-hidden="true">${esc(g.cover || g.name.split(' ')[0])}</span>${g.img ? `<img src="${esc(g.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>
     <span class="gbody"><b>${esc(g.name)}</b><span>${esc(g.desc)}</span><span class="go">${esc(g.go || '활동 열기')}</span></span></a>`;
 }
 
@@ -547,7 +619,7 @@ const qv = new URLSearchParams(location.search).get('v');
 const V = VIEWS.some(([k]) => k === qv) ? qv : 'units';
 const link = (g, v) => `?g=${g}` + (v === 'units' ? '' : `&v=${v}`);
 
-document.getElementById('badge').textContent = `천재교육(함순애) · ${G}학년 영어`;
+document.getElementById('badge').textContent = `${GRADE.book} · ${G}학년 영어`;
 document.title = `${G}학년 영어 단원별 수업 자료`;
 document.querySelectorAll('.grades a').forEach((a) => {
   a.setAttribute('aria-selected', String(a.dataset.g == G));
@@ -559,24 +631,27 @@ document.getElementById('views').innerHTML = VIEWS.map(([k, label]) =>
 const main = document.getElementById('main');
 const nav = document.querySelector('nav');
 const shown = GRADE.units.filter(hasAny);
-const later = GRADE.units.filter((u) => !hasAny(u)).map((u) => u.no);
+// 1~12단원 중 자료가 없는 단원 (통합 자료가 다루는 단원은 빼요)
+const covered = new Set(shown.flatMap((u) => u.covers || (u.key ? [] : [u.no])));
+const later = Array.from({ length: 12 }, (_, i) => i + 1).filter((n) => !covered.has(n));
+const reviewSec = GRADE.reviews.length
+  ? `<h2 id="review">복습 활동</h2><div class="games">${GRADE.reviews.map(gameRow).join('')}</div>` : '';
 const laterLine = later.length ? `<p class="later">${later.join('·')}단원 자료는 준비하고 있어요.</p>` : '';
 
 if (V === 'units') {
-  main.innerHTML = `<div class="grid" id="units">${shown.map(unitCard).join('')}</div>${laterLine}
-    <h2 id="review">복습 활동</h2><div class="games">${GRADE.reviews.map(gameRow).join('')}</div>`;
+  main.innerHTML = `<div class="grid" id="units">${shown.map(unitCard).join('')}</div>${laterLine}${reviewSec}`;
   document.getElementById('nav').innerHTML =
-    shown.map((u) => `<a href="#u${u.no}" aria-label="${u.no}단원">${u.no}</a>`).join('') +
-    '<a href="#review">복습 활동</a>';
+    shown.map((u) => `<a href="#u${unitKey(u)}" aria-label="${esc(unitLabel(u))}">${esc(u.nav || u.no)}</a>`).join('') +
+    (GRADE.reviews.length ? '<a href="#review">복습 활동</a>' : '');
 } else {
   nav.remove();
 }
 
 if (V === 'apps') {
   const apps = GRADE.units.filter((u) => u.app).map((u) => ({
-    img: `${GRADE.img}unit${two(u.no)}.jpg`, name: `${u.no}단원 웹 앱`, desc: u.title, url: u.app, go: '웹 앱 열기' }));
+    img: unitImg(u), cover: u.nav || u.no, name: `${unitLabel(u)} 웹 앱`, desc: u.title, url: u.app, go: '웹 앱 열기' }));
   main.innerHTML = `<h2>단원 웹 앱 <small class="count">${apps.length}개</small></h2><div class="games">${apps.map(gameRow).join('')}</div>
-    <h2 id="review">복습 활동</h2><div class="games">${GRADE.reviews.map(gameRow).join('')}</div>`;
+    ${reviewSec}`;
 }
 
 if (V === 'expr') {
@@ -584,15 +659,16 @@ if (V === 'expr') {
   const table = (list) => `<table class="extable">
     <thead><tr><th scope="col">단원 · 의사소통 기능</th><th scope="col">묻기 / 말하기</th><th scope="col">답하기</th><th scope="col" class="ws">주요표현 워크시트</th></tr></thead>
     <tbody>${list.map((u) => u.expr.map(([q, a], i) => `<tr${i === u.expr.length - 1 ? ' class="last"' : ''}>
-      ${i === 0 ? `<th scope="rowgroup" rowspan="${u.expr.length}"><span class="chip">${u.no}단원</span><b>${esc(u.title)}</b>${u.func ? `<span class="fn">${esc(u.func)}</span>` : ''}</th>` : ''}
+      ${i === 0 ? `<th scope="rowgroup" rowspan="${u.expr.length}"><span class="chip">${esc(unitLabel(u))}</span><b>${esc(u.title)}</b>${u.func ? `<span class="fn">${esc(u.func)}</span>` : ''}</th>` : ''}
       <td class="q"><span>${esc(q)}</span></td><td class="a"><span>${esc(a)}</span></td>
       ${i === 0 ? `<td class="ws k-expr" rowspan="${u.expr.length}">${ofKind(u, 'expr').map((s) => `<a class="mini k-expr" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}"><span aria-hidden="true">📄</span><span class="nm">${esc(s.name)}</span><small>${fileType(s.file)}</small></a>`).join('') || '<span class="noapp">아직 없어요</span>'}</td>` : ''}</tr>`).join('')).join('')}</tbody></table>`;
-  const terms = [['1학기', units.filter((u) => u.no <= 6)], ['2학기', units.filter((u) => u.no > 6)]].filter(([, l]) => l.length);
+  const terms = [['1학기', units.filter((u) => !u.key && u.no <= 6)], ['2학기', units.filter((u) => !u.key && u.no > 6)],
+    ['통합 · 기타', units.filter((u) => u.key)]].filter(([, l]) => l.length);
   main.innerHTML = `<p class="summary">${units.length}개 단원 · 표현 ${units.reduce((n, u) => n + u.expr.length, 0)}개 · 가리기 버튼으로 말하기 연습을 할 수 있어요.</p>
     <div class="tools"><button type="button" class="grow" data-hide="q" aria-pressed="false">질문 가리기</button>
       <button type="button" data-hide="a" aria-pressed="false">대답 가리기</button>
       <button type="button" onclick="print()">인쇄하기</button></div>
-    ${terms.map(([t, l]) => `<h2 class="semester">${t} <small class="count">${l[0].no}~${l[l.length - 1].no}단원</small></h2>${table(l)}`).join('')}`;
+    ${terms.map(([t, l]) => `<h2 class="semester">${t} <small class="count">${l.map(unitLabel).join(' · ')}</small></h2>${table(l)}`).join('')}`;
   // 질문/대답 가리기: 한쪽만 보고 나머지를 떠올려 보는 연습용
   main.querySelectorAll('[data-hide]').forEach((btn) => btn.onclick = () => {
     const on = btn.getAttribute('aria-pressed') !== 'true';
@@ -619,7 +695,7 @@ if (V === 'sheets') {
       <thead><tr><th scope="col">단원</th>${cols.map(([k, label]) =>
         `<th scope="col" class="c-${k} k-${k}"><span class="dot"></span>${label}<small>${count(k)}</small></th>`).join('')}</tr></thead>
       <tbody>${units.map((u) => `<tr data-kinds="${[...new Set(u.sheets.map((s) => s.kind)), u.app ? 'app' : ''].join(' ')}">
-        <th scope="row"><span class="chip">${u.no}단원</span><b>${esc(u.title)}</b></th>
+        <th scope="row"><span class="chip">${esc(unitLabel(u))}</span><b>${esc(u.title)}</b></th>
         <td class="c-expr k-expr" data-label="주요표현 워크시트">${cell(ofKind(u, 'expr'), '아직 없어요')}</td>
         <td class="c-app k-app" data-label="웹 앱 활동">${u.app ? `<a class="appbtn" href="${esc(u.app)}" target="_blank" rel="noopener">웹 앱 열기 ↗</a>` : ''}${cell(ofKind(u, 'app'), u.app ? '연계 워크시트 없음' : '웹 앱 없음')}</td>
         ${hasShare ? `<td class="c-share k-share" data-label="쓰고 공유하기">${cell(ofKind(u, 'share'), '–')}</td>` : ''}
