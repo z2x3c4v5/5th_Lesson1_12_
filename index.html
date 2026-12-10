@@ -199,7 +199,9 @@
   .promo .logo { flex: none; font-family: var(--display); font-size: 1.35rem; color: #FFC107; line-height: 1; }
   .promo .msg { flex: 1; margin: 0; font-size: .95rem; color: #e4e9f7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .promo .msg b { color: #fff; }
-  .promo .msg .hook { color: #FFC107; margin-right: .25em; }
+  .promo .nw { white-space: nowrap; }
+  .promo .logo small { font-family: inherit; font-size: .62em; color: #e4e9f7; margin-left: .2em; letter-spacing: -.01em; }
+  .promo .msg .hook { color: #FFC107; }
   .promo .cta { flex: none; display: flex; gap: 6px; }
   .promo .cta a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 10px;
                   text-decoration: none; font-weight: 800; font-size: .92rem; white-space: nowrap; }
@@ -208,7 +210,7 @@
   .promo .cta .ghost { border: 1.5px solid rgba(255,255,255,.55); color: #fff; }
   .promo .cta .ghost:hover { border-color: #fff; background: rgba(255,255,255,.1); }
   .promo .cta a:focus-visible { outline: 3px solid #FFC107; outline-offset: 2px; }
-  @media (max-width: 860px) {
+  @media (max-width: 1100px) {
     .promo .inner { flex-wrap: wrap; row-gap: 8px; padding: 10px 16px; }
     .promo .msg { flex-basis: calc(100% - 80px); white-space: normal; font-size: .88rem; line-height: 1.4; }
     .promo .msg .more { display: none; }
@@ -235,8 +237,8 @@
 <body>
 <aside class="promo" aria-label="초마클 소개">
   <div class="inner">
-    <span class="logo">초마클</span>
-    <p class="msg"><b class="hook">AI기반 영어말하기튜터시스템!</b> 초등영어마스터클래스<span class="more"> · 말소리를 듣고 판정해 줘요</span></p>
+    <span class="logo">초마클<small>(초등영어마스터클래스)</small></span>
+    <p class="msg">수업시간에 바로 활용할 수 있는 <b class="hook">AI기반 영어말하기 <span class="nw">튜터 시스템!</span></b></p>
     <div class="cta">
       <a class="main" id="promo-site" href="#" target="_blank" rel="noopener">둘러보기</a>
       <a class="ghost" id="promo-video" href="#" target="_blank" rel="noopener">수업 영상</a>
