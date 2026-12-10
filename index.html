@@ -32,7 +32,6 @@
           border-radius: 999px; background: var(--card); border: 2px solid var(--line); color: var(--ink);
           text-decoration: none; font-weight: 800; }
   nav a:hover, nav a:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; outline: none; }
-  nav a.off { color: #c4b8aa; pointer-events: none; }
 
   main { max-width: 1120px; margin: 0 auto; padding: 8px 20px 24px; }
   h2 { margin: 40px 0 14px; font-family: var(--display); font-weight: 400; font-size: 1.7rem; }
@@ -41,8 +40,10 @@
   .unit { background: var(--card); border: 2px solid var(--line); border-radius: 18px; overflow: hidden;
           display: flex; flex-direction: column; scroll-margin-top: 80px; }
   .unit:target { border-color: var(--accent); }
-  .pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--accent-soft); }
-  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
+  .pic { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--accent-soft); }
+  .pic .num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+              font-family: var(--display); font-size: 3.4rem; color: var(--accent); }
+  .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
   .pic:hover img { transform: scale(1.03); }
   .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
   .chip { align-self: flex-start; font-size: .8rem; font-weight: 800; color: var(--accent-dark);
@@ -50,10 +51,6 @@
   .unit h3 { margin: -6px 0 0; font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.25;
     min-height: 2.5em; /* 제목이 한 줄이든 두 줄이든 두 줄 높이를 잡아 버튼 위치를 맞춤 */ }
 
-  .open { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 14px;
-          background: var(--accent); color: #fff; text-decoration: none; font-weight: 800; font-size: 1.08rem; }
-  .open:hover { background: var(--accent-dark); }
-  .open:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
   .box { border: 2px dashed var(--line); border-radius: 14px; padding: 10px 14px; }
   .label { margin: 0 0 4px; font-size: .85rem; font-weight: 800; color: var(--muted); }
@@ -76,11 +73,43 @@
   .dl .name { flex: 1; font-weight: 700; line-height: 1.35; }
   .dl .name small { display: block; font-size: .8rem; font-weight: 500; color: var(--muted); }
   .dl .get { flex: none; font-size: .82rem; font-weight: 800; color: var(--accent-dark); }
+  .dl.app { background: var(--accent); border-color: var(--accent); color: #fff; min-height: 52px; }
+  .dl.app:hover, .dl.app:focus-visible { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .dl.app small, .dl.app .get { color: #fff; }
 
-  .unit.off { background: transparent; border-style: dashed; }
-  .unit.off .pic { display: flex; align-items: center; justify-content: center; color: #c4b8aa; font-family: var(--display); font-size: 2.4rem; background: #fbf1e5; }
-  .unit.off h3 { color: #b3a79a; }
-  .soon { margin: auto 0 0; color: #b3a79a; }
+  .later { margin: 18px 0 0; text-align: center; color: var(--muted); }
+
+  /* 보기 바꾸기 (단원별 · 웹 앱 · 주요표현 · 워크시트) */
+  .views { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 18px 0 0; }
+  .views a { padding: 7px 16px; border-radius: 12px; border: 2px solid var(--line); background: var(--card);
+             color: var(--ink); text-decoration: none; font-weight: 800; font-size: .95rem; }
+  .views a:hover { border-color: var(--accent); }
+  .views a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  /* 주요표현 모아 보기 */
+  .tools { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin: 0 0 14px; }
+  .tools button { font: inherit; font-size: .9rem; font-weight: 800; padding: 7px 14px; border-radius: 10px; cursor: pointer;
+                  border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+  .tools button:hover { border-color: var(--accent); }
+  .tools button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tools .grow { margin-right: auto; }
+  .exgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .exunit { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 12px 16px; break-inside: avoid; }
+  .exunit h3 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: 1.2rem; }
+  .exunit h3 .chip { margin-right: 6px; vertical-align: 2px; }
+
+  /* 워크시트 모아 보기 */
+  .sheetlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; }
+  .sheetlist .unitno { flex: none; font-size: .8rem; font-weight: 800; color: var(--accent-dark); background: var(--accent-soft);
+                       border-radius: 999px; padding: 3px 9px; }
+
+  @media print {
+    .promo, nav, .views, .grades, .tools, footer, .sub { display: none !important; }
+    body { background: #fff; font-size: 14px; }
+    header { padding-top: 0; }
+    .exgrid { display: block; columns: 2; } .exunit { margin: 0 0 10px; }
+  }
+
 
   .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
   .game { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: var(--card);
@@ -123,7 +152,7 @@
   .grades a { padding: 8px 22px; border-radius: 999px; font-family: var(--display); font-size: 1.15rem; color: var(--muted); text-decoration: none; }
   .grades a:hover { color: var(--ink); }
   .grades a[aria-selected="true"] { background: var(--accent); color: #fff; }
-  .unit.off h3.t { font-size: 1.25rem; color: var(--muted); }
+  h2 .count { font-family: "Noto Sans KR", sans-serif; font-size: .95rem; color: var(--muted); font-weight: 700; }
 
   footer { text-align: center; margin: 28px auto 44px; padding: 0 20px; color: var(--muted); font-size: .9rem; }
 
@@ -154,26 +183,24 @@
     <a href="?g=5" data-g="5" role="tab">5학년</a><a href="?g=6" data-g="6" role="tab">6학년</a>
   </div>
   <span class="badge" id="badge">천재교육(함순애) · 5학년 영어</span>
-  <h1>단원별 <em>웹 앱</em> 모음</h1>
-  <p class="sub">그림이나 <b>웹 앱 열기</b>를 누르면 새 창에서 열려요. 워크시트는 바로 내려받을 수 있어요.</p>
+  <h1>단원별 <em>수업 자료</em> 모음</h1>
+  <p class="sub" id="sub">웹 앱 · 주요표현 · 워크시트를 단원별로 보거나 한곳에 모아 볼 수 있어요.</p>
+  <div class="views" id="views" aria-label="보기 바꾸기"></div>
 </header>
 
 <nav aria-label="단원 바로가기"><div class="inner" id="nav"></div></nav>
 
-<main>
-  <div class="grid" id="units"></div>
-
-  <h2 id="review">복습 보드게임</h2>
-  <div class="games" id="reviews"></div>
-</main>
+<main id="main"></main>
 
 <footer>말하기·듣기 기능은 Chrome 브라우저에서 가장 잘 돼요.</footer>
 
 <script>
 /* =================================================================
    ✏️ 선생님용: 링크나 파일을 바꿀 때는 이 목록만 고치면 됩니다.
-   - app:    웹 앱 주소 (단원마다 하나). 비워 두면 '준비 중'으로 보여요.
-   - sheets: worksheets 폴더 안의 파일 [{ name, file }]
+   - app:    웹 앱 주소 (단원마다 하나). 비워 두면 그 단원은 웹 앱 줄 없이 보여요.
+   - expr:   주요표현 [['질문', '대답'], ...]
+   - sheets: worksheets 폴더 안의 파일 [{ kind, name, file }]
+   웹 앱 · 주요표현 · 워크시트가 하나도 없는 단원은 카드 없이 '준비하고 있어요' 한 줄로 보여요.
    ================================================================= */
 const GH = 'https://z2x3c4v5.github.io/';
 
@@ -363,28 +390,34 @@ const exprBox = (u) => (u.expr && u.expr.length)
       `<p class="say"><span class="q">${esc(q)}</span><span class="a">${esc(a)}</span></p>`).join('')}</details>`
   : '';
 
+const hasAny = (u) => !!(u.app || u.sheets.length || (u.expr && u.expr.length));
+
+function sheetItem(s, unitNo) {
+  return `<li><a class="dl" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}">
+    ${unitNo ? `<span class="unitno">${unitNo}단원</span>` : '<span class="file" aria-hidden="true">📄</span>'}
+    <span class="name">${esc(s.name)}<small>${KIND[s.kind] || '워크시트'} · ${fileType(s.file)} 파일</small></span>
+    <span class="get">내려받기</span></a></li>`;
+}
+
 function unitCard(u) {
-  const ready = !!u.app;
   const img = `${GRADE.img}unit${two(u.no)}.jpg`;
-  const sheets = u.sheets.length
-    ? `<div><p class="label">워크시트</p><ul class="sheets">${u.sheets.map((s) =>
-        `<li><a class="dl" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}">
-          <span class="file" aria-hidden="true">📄</span>
-          <span class="name">${esc(s.name)}<small>${KIND[s.kind] || '워크시트'} · ${fileType(s.file)} 파일</small></span>
-          <span class="get">내려받기</span></a></li>`).join('')}</ul></div>`
+  // 그림이 없으면 단원 번호 표지가 보여요
+  const pic = `<span class="num" aria-hidden="true">${u.no}</span><img src="${img}" alt="" loading="lazy" onerror="this.remove()">`;
+  const appRow = u.app
+    ? `<li><a class="dl app" href="${esc(u.app)}" target="_blank" rel="noopener">
+        <span class="file" aria-hidden="true">🧩</span>
+        <span class="name">웹 앱 열기<small>새 창에서 열려요</small></span><span class="get">열기 ↗</span></a></li>`
     : '';
-  if (!ready) return `<section class="unit off" id="u${u.no}">
-      <div class="pic" aria-hidden="true">${u.no}</div>
-      <div class="body"><span class="chip">${u.no}단원</span><h3${u.title ? ' class="t"' : ''}>${u.title ? esc(u.title) : '준비 중'}</h3><p class="soon">${u.title ? '웹 앱은 준비 중이에요.' : '다음에 올라와요.'}</p>${exprBox(u)}${sheets}</div>
-    </section>`;
+  const rows = appRow + u.sheets.map((s) => sheetItem(s)).join('');
   return `<section class="unit" id="u${u.no}" aria-labelledby="t${u.no}">
-    <a class="pic" href="${esc(u.app)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${img}" alt="" loading="lazy"></a>
+    ${u.app
+      ? `<a class="pic" href="${esc(u.app)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pic}</a>`
+      : `<div class="pic" aria-hidden="true">${pic}</div>`}
     <div class="body">
       <span class="chip">${u.no}단원</span>
-      <h3 id="t${u.no}">${esc(u.title)}</h3>
-      <a class="open" href="${esc(u.app)}" target="_blank" rel="noopener">웹 앱 열기</a>
+      <h3 id="t${u.no}">${esc(u.title || `${u.no}단원`)}</h3>
       ${exprBox(u)}
-      ${sheets}
+      ${rows ? `<div><p class="label">자료</p><ul class="sheets">${rows}</ul></div>` : ''}
     </div>
   </section>`;
 }
@@ -392,7 +425,7 @@ function unitCard(u) {
 function gameRow(g) {
   return `<a class="game" href="${esc(g.url)}" target="_blank" rel="noopener">
     <span class="gpic"><img src="${esc(g.img)}" alt="" loading="lazy"></span>
-    <span class="gbody"><b>${esc(g.name)}</b><span>${esc(g.desc)}</span><span class="go">게임 열기</span></span></a>`;
+    <span class="gbody"><b>${esc(g.name)}</b><span>${esc(g.desc)}</span><span class="go">${esc(g.go || '게임 열기')}</span></span></a>`;
 }
 
 {
@@ -406,14 +439,80 @@ function gameRow(g) {
   const c = document.getElementById('promo-contact'); if (c && !CHOMAKLE.form) c.removeAttribute('target');
 }
 
+const VIEWS = [
+  ['units',  '단원별 보기'],
+  ['apps',   '웹 앱 · 게임'],
+  ['expr',   '주요표현 모아 보기'],
+  ['sheets', '워크시트 모아 보기'],
+];
+const qv = new URLSearchParams(location.search).get('v');
+const V = VIEWS.some(([k]) => k === qv) ? qv : 'units';
+const link = (g, v) => `?g=${g}` + (v === 'units' ? '' : `&v=${v}`);
+
 document.getElementById('badge').textContent = `천재교육(함순애) · ${G}학년 영어`;
-document.title = `${G}학년 영어 단원별 웹 앱 · 워크시트`;
-document.querySelectorAll('.grades a').forEach((a) => a.setAttribute('aria-selected', String(a.dataset.g == G)));
-document.getElementById('units').innerHTML = GRADE.units.map(unitCard).join('');
-document.getElementById('reviews').innerHTML = GRADE.reviews.map(gameRow).join('');
-document.getElementById('nav').innerHTML =
-  GRADE.units.map((u) => `<a href="#u${u.no}"${u.app ? '' : ' class="off"'} aria-label="${u.no}단원">${u.no}</a>`).join('') +
-  '<a href="#review">복습 게임</a>';
+document.title = `${G}학년 영어 단원별 수업 자료`;
+document.querySelectorAll('.grades a').forEach((a) => {
+  a.setAttribute('aria-selected', String(a.dataset.g == G));
+  a.href = link(a.dataset.g, V);
+});
+document.getElementById('views').innerHTML = VIEWS.map(([k, label]) =>
+  `<a href="${link(G, k)}"${k === V ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+
+const main = document.getElementById('main');
+const nav = document.querySelector('nav');
+const shown = GRADE.units.filter(hasAny);
+const later = GRADE.units.filter((u) => !hasAny(u)).map((u) => u.no);
+const laterLine = later.length ? `<p class="later">${later.join('·')}단원 자료는 준비하고 있어요.</p>` : '';
+
+if (V === 'units') {
+  main.innerHTML = `<div class="grid" id="units">${shown.map(unitCard).join('')}</div>${laterLine}
+    <h2 id="review">복습 보드게임</h2><div class="games">${GRADE.reviews.map(gameRow).join('')}</div>`;
+  document.getElementById('nav').innerHTML =
+    shown.map((u) => `<a href="#u${u.no}" aria-label="${u.no}단원">${u.no}</a>`).join('') +
+    '<a href="#review">복습 게임</a>';
+} else {
+  nav.remove();
+}
+
+if (V === 'apps') {
+  const apps = GRADE.units.filter((u) => u.app).map((u) => ({
+    img: `${GRADE.img}unit${two(u.no)}.jpg`, name: `${u.no}단원 웹 앱`, desc: u.title, url: u.app, go: '웹 앱 열기' }));
+  main.innerHTML = `<h2>단원 웹 앱 <small class="count">${apps.length}개</small></h2><div class="games">${apps.map(gameRow).join('')}</div>
+    <h2 id="review">복습 보드게임</h2><div class="games">${GRADE.reviews.map(gameRow).join('')}</div>`;
+}
+
+if (V === 'expr') {
+  const units = GRADE.units.filter((u) => u.expr && u.expr.length);
+  main.innerHTML = `<div class="tools"><button type="button" class="grow" id="hideA" aria-pressed="false">대답 가리기</button>
+      <button type="button" onclick="print()">인쇄하기</button></div>
+    <div class="exgrid">${units.map((u) => `<article class="exunit">
+      <h3><span class="chip">${u.no}단원</span>${esc(u.title)}</h3>
+      ${u.expr.map(([q, a]) => `<p class="say"><span class="q">${esc(q)}</span><span class="a">${esc(a)}</span></p>`).join('')}
+    </article>`).join('')}</div>`;
+  // 대답 가리기: 질문만 보고 대답을 떠올려 보는 연습용
+  const btn = document.getElementById('hideA');
+  btn.onclick = () => {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? '대답 보이기' : '대답 가리기';
+    main.querySelectorAll('.say .a').forEach((el) => { el.style.visibility = on ? 'hidden' : ''; });
+  };
+}
+
+if (V === 'sheets') {
+  const all = GRADE.units.flatMap((u) => u.sheets.map((s) => ({ ...s, no: u.no })));
+  const kinds = [['all', '전체'], ...Object.entries(KIND)].filter(([k]) => k === 'all' || all.some((s) => s.kind === k));
+  main.innerHTML = `<div class="tools">${kinds.map(([k, label], i) =>
+      `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${label} ${k === 'all' ? all.length : all.filter((s) => s.kind === k).length}</button>`).join('')}</div>
+    <ul class="sheetlist" id="sheetlist"></ul>`;
+  const list = document.getElementById('sheetlist');
+  const draw = (k) => { list.innerHTML = all.filter((s) => k === 'all' || s.kind === k).map((s) => sheetItem(s, s.no)).join(''); };
+  main.querySelectorAll('.tools button').forEach((b) => b.onclick = () => {
+    main.querySelectorAll('.tools button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    draw(b.dataset.k);
+  });
+  draw('all');
+}
 </script>
 </body>
 </html>
