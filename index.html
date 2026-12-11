@@ -124,11 +124,11 @@
   }
 
   /* 워크시트 모아 보기: 단원(줄) × 활동 종류(칸) 표 */
-  :root { --talk: #1f78c8; --talk-soft: #e7f2fc; --share: #23875a; --share-soft: #e5f4ec; --app: #6b46c9; --app-soft: #f0ebfb; }
-  .k-expr { --k: var(--talk); --ks: var(--talk-soft); } .k-share { --k: var(--share); --ks: var(--share-soft); } .k-app { --k: var(--app); --ks: var(--app-soft); }
+  :root { --talk: #1f78c8; --talk-soft: #e7f2fc; --share: #23875a; --share-soft: #e5f4ec; --app: #6b46c9; --app-soft: #f0ebfb; --ppt: #c2541b; --ppt-soft: #fdeee4; }
+  .k-expr { --k: var(--talk); --ks: var(--talk-soft); } .k-share { --k: var(--share); --ks: var(--share-soft); } .k-app { --k: var(--app); --ks: var(--app-soft); } .k-ppt { --k: var(--ppt); --ks: var(--ppt-soft); }
   .summary { margin: 0 0 12px; color: var(--muted); font-weight: 700; }
-  .tools button.k-expr, .tools button.k-share, .tools button.k-app { border-color: var(--ks); }
-  .tools button.k-expr[aria-pressed="true"], .tools button.k-share[aria-pressed="true"], .tools button.k-app[aria-pressed="true"] { background: var(--k); border-color: var(--k); }
+  .tools button[class^="k-"] { border-color: var(--ks); }
+  .tools button[class^="k-"][aria-pressed="true"] { background: var(--k); border-color: var(--k); }
   table.sheettable { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card);
                      border: 2px solid var(--line); border-radius: 16px; overflow: hidden; }
   .sheettable th, .sheettable td { padding: 10px 12px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); }
@@ -147,9 +147,7 @@
   .mini .nm { flex: 1; }
   .mini small { flex: none; font-size: .75rem; font-weight: 800; color: var(--k); }
   .sheettable td > * + * { margin-top: 6px; }
-  .sheettable[data-k="expr"] .c-app, .sheettable[data-k="expr"] .c-share,
-  .sheettable[data-k="app"] .c-expr, .sheettable[data-k="app"] .c-share,
-  .sheettable[data-k="share"] .c-expr, .sheettable[data-k="share"] .c-app { display: none; }
+  .sheettable .off { display: none; }
   .appbtn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 6px 10px; border-radius: 10px;
             background: var(--accent); color: #fff; text-decoration: none; font-weight: 800; font-size: .9rem; }
   .appbtn:hover, .appbtn:focus-visible { background: var(--accent-dark); outline: none; }
@@ -267,7 +265,7 @@
   .found .none { margin: 12px 0 4px; color: var(--muted); }
   .hit { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-top: 1px solid var(--line); }
   .hit .tg { flex: none; font-size: .75rem; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: var(--talk-soft); color: var(--talk); }
-  .hit .tg.k-app { background: var(--app-soft); color: var(--app); } .hit .tg.k-share { background: var(--share-soft); color: var(--share); }
+  .hit .tg.k-app { background: var(--app-soft); color: var(--app); } .hit .tg.k-share { background: var(--share-soft); color: var(--share); } .hit .tg.k-ppt { background: var(--ppt-soft); color: var(--ppt); }
   .hit .tg.k-unit { background: #fff3d6; color: #8a5a00; } .hit .tg.k-ai { background: #f0ebfb; color: #6b46c9; }
   .hit .t { flex: 1; min-width: 0; } .hit .t small { display: block; color: var(--muted); font-size: .8rem; }
   .hit a.go { flex: none; font-size: .85rem; font-weight: 800; color: var(--accent-dark); text-decoration: none; white-space: nowrap; }
@@ -429,7 +427,7 @@
    - func:   의사소통 기능 (주요표현 모아 보기에 나와요)
    - expr:   주요표현 [['질문', '대답'], ...]
    - sheets: worksheets 폴더 안의 파일 [{ kind, name, file }]
-             kind: 'expr' 주요표현 워크시트 · 'app' 웹 앱 연계 · 'share' 쓰고 공유하기
+             kind: 'expr' 주요표현 워크시트 · 'app' 웹 앱 연계 · 'share' 쓰고 공유하기 · 'ppt' 수업용 PPT
    - reader: 몰입형 리더 연습 글(워드) [{ name, file }]
    웹 앱 · 주요표현 · 워크시트가 하나도 없는 단원은 카드 없이 빠져요.
    ================================================================= */
@@ -634,7 +632,7 @@ const UNITS6 = [
     expr: [['Who is taller, Tom or Jake?', 'Tom is taller than Jake.'], ['Which is bigger, a goose egg or a chicken egg?', 'A goose egg is bigger than a chicken egg.']],
     sheets: [
       { kind: 'expr',   name: 'Comparative Challenge Quiz',                 file: W6 + '08단원_Comparative Challenge Quiz.hwpx' },
-      { kind: 'expr',   name: '비교급 상식 퀴즈 (수업용 PPT)',              file: W6 + '08단원_비교급 퀴즈 PPT.pptx' },
+      { kind: 'ppt',    name: '비교급 상식 퀴즈',              file: W6 + '08단원_비교급 퀴즈 PPT.pptx' },
       { kind: 'app',     name: 'AI 친구 비교하기 워크시트',            file: W6 + '08단원_AI 친구 비교하기 워크시트.hwpx' },
       { kind: 'share', name: '한국과 다른 나라 비교 글쓰기 워크시트', file: W6 + '08단원_한국과 다른 나라 비교 글쓰기 워크시트.hwpx' },
     ] },
@@ -658,7 +656,7 @@ const UNITS6 = [
     sheets: [
       { kind: 'expr',   name: '세계 전통문화 듣고 쓰기 활동지',  file: W6 + '11단원_세계 전통문화 듣고 쓰기 활동지.hwpx' },
       { kind: 'expr',   name: 'Tuho Information Gap Cards',      file: W6 + '11단원_Tuho Information Gap Cards.hwpx' },
-      { kind: 'expr',   name: '1차시 세계 전통문화 (수업용 PPT)', file: W6 + '11단원_1차시 세계 전통문화 슬라이드.pptx' },
+      { kind: 'ppt',    name: '1차시 세계 전통문화 슬라이드', file: W6 + '11단원_1차시 세계 전통문화 슬라이드.pptx' },
     ] },
   { no: 12, title: 'Did You Win the Quiz?', app: '', sheets: [] },
 ];
@@ -764,7 +762,7 @@ const GRADE = GRADES[G];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const TYPE = { hwpx: '한글', hwp: '한글', docx: '워드', doc: '워드', pdf: 'PDF', pptx: 'PPT', ppt: 'PPT', png: '그림', jpg: '그림' };
 const fileType = (f) => TYPE[f.split('.').pop().toLowerCase()] || '파일';
-const KIND = { expr: '주요표현', app: '웹 앱 연계', share: '쓰고 공유하기' };
+const KIND = { expr: '주요표현', app: '웹 앱 연계', share: '쓰고 공유하기', ppt: '수업용 PPT' };
 // 파일 주소 (공백·한글이 있어도 열리도록 인코딩)
 const sheetHref = (s) => s.file.split('/').map(encodeURIComponent).join('/');
 const two = (n) => String(n).padStart(2, '0');
@@ -781,7 +779,7 @@ const hasAny = (u) => !!(u.app || u.sheets.length || (u.expr && u.expr.length) |
 
 function sheetItem(s) {
   return `<li><a class="dl" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}">
-    <span class="file" aria-hidden="true">📄</span>
+    <span class="file" aria-hidden="true">${s.kind === 'ppt' ? '🖥️' : '📄'}</span>
     <span class="name">${esc(s.name)}<small>${KIND[s.kind] || '워크시트'} · ${fileType(s.file)} 파일</small></span>
     <span class="get">내려받기</span></a></li>`;
 }
@@ -827,10 +825,10 @@ function unitCard(u) {
   const line = first ? `<p class="line"><span class="q">${esc(first[0])}</span><span class="a">${esc(first[1])}</span></p>` : '';
   const app = u.app ? `<a class="btn-app" href="${esc(u.app)}" target="_blank" rel="noopener"><span aria-hidden="true">🧩</span>웹 앱 열기 ↗</a>` : '';
   // 워크시트는 펼치지 않아도 바로 내려받을 수 있게 보여 줘요 (주요표현 → 웹 앱 연계 → 쓰고 공유하기 순서)
-  const order = { expr: 0, app: 1, share: 2 };
+  const order = { ppt: 0, expr: 1, app: 2, share: 3 };
   const sorted = [...u.sheets].sort((x, y) => (order[x.kind] ?? 9) - (order[y.kind] ?? 9));
-  const ws = sorted.length
-    ? `<div class="wsl"><p class="label">워크시트 내려받기</p><ul class="sheets">${sorted.map(sheetItem).join('')}</ul></div>` : '';
+  const group = (label, list) => list.length ? `<div class="wsl"><p class="label">${label}</p><ul class="sheets">${list.map(sheetItem).join('')}</ul></div>` : '';
+  const ws = group('수업용 PPT', sorted.filter((x) => x.kind === 'ppt')) + group('워크시트 내려받기', sorted.filter((x) => x.kind !== 'ppt'));
   return `<section class="unit" id="u${unitKey(u)}" aria-labelledby="t${unitKey(u)}">
     ${u.app
       ? `<a class="pic" href="${esc(u.app)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pic}</a>`
@@ -866,7 +864,7 @@ const VIEWS = [
   ['units',  '📚 단원별 보기', GRADE.units.filter(hasAny).length],
   ['apps',   '🧩 웹 앱 · 복습 게임', GRADE.units.filter((u) => u.app).length + GRADE.reviews.length],
   ['expr',   '💬 주요표현', GRADE.units.reduce((n, u) => n + (u.expr || []).length, 0)],
-  ['sheets', '📄 워크시트', GRADE.units.reduce((n, u) => n + u.sheets.length, 0)],
+  ['sheets', '📄 워크시트 · PPT', GRADE.units.reduce((n, u) => n + u.sheets.length, 0)],
   ...(AI.length ? [['ai', '🤖 AI 프롬프트', AI.reduce((n, a) => n + a.prompts.length + (a.padlet ? a.padlet.prompts.length : 0), 0)]] : []),
   ...(nReader ? [['reader', '🔊 몰입형 리더', nReader]] : []),
 ];
@@ -878,7 +876,7 @@ document.getElementById('badge').innerHTML = `지금 보는 자료: <b>${esc(GRA
 {
   const all = Object.values(GRADES);
   const nApps = all.reduce((n, g) => n + g.units.filter((u) => u.app).length, 0);
-  const nSheets = all.reduce((n, g) => n + g.units.reduce((m, u) => m + u.sheets.length, 0), 0);
+  const nSheets = all.reduce((n, g) => n + g.units.reduce((m, u) => m + u.sheets.filter((x) => x.kind !== 'ppt').length, 0), 0);
   const nGames = all.reduce((n, g) => n + g.reviews.length, 0);
   const nPrompts = Object.values(window.AI_PROMPTS || {}).flat().reduce((n, a) => n + a.prompts.length + (a.padlet ? a.padlet.prompts.length : 0), 0);
   document.getElementById('stats').innerHTML = [[nApps, '단원 웹 앱'], [nSheets, '워크시트'], ...(nPrompts ? [[nPrompts, 'AI 프롬프트']] : []), [nGames, '복습 게임']]
@@ -978,12 +976,12 @@ if (V === 'sheets') {
   const units = GRADE.units.filter((u) => u.sheets.length || u.app);
   const all = units.flatMap((u) => u.sheets);
   const count = (k) => all.filter((s) => s.kind === k).length;
-  const hasShare = count('share') > 0;
+  const hasShare = count('share') > 0, hasPpt = count('ppt') > 0;
   const mini = (s) => `<a class="mini k-${s.kind}" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}">
-      <span aria-hidden="true">📄</span><span class="nm">${esc(s.name)}</span><small>${fileType(s.file)}</small></a>`;
+      <span aria-hidden="true">${s.kind === 'ppt' ? '🖥️' : '📄'}</span><span class="nm">${esc(s.name)}</span><small>${fileType(s.file)}</small></a>`;
   const cell = (arr, empty) => arr.length ? arr.map(mini).join('') : `<span class="noapp">${empty}</span>`;
-  const cols = [['expr', '주요표현 워크시트'], ['app', '웹 앱 활동'], ...(hasShare ? [['share', '쓰고 공유하기']] : [])];
-  main.innerHTML = `<p class="summary">워크시트 ${all.length}개 · 주요표현 ${count('expr')} · 웹 앱 연계 ${count('app')}${hasShare ? ` · 쓰고 공유하기 ${count('share')}` : ''} · 이름을 누르면 바로 내려받아요.</p>
+  const cols = [['expr', '주요표현 워크시트'], ['app', '웹 앱 활동'], ...(hasShare ? [['share', '쓰고 공유하기']] : []), ...(hasPpt ? [['ppt', '수업용 PPT']] : [])];
+  main.innerHTML = `<p class="summary">워크시트 ${all.length - count('ppt')}개 · 주요표현 ${count('expr')} · 웹 앱 연계 ${count('app')}${hasShare ? ` · 쓰고 공유하기 ${count('share')}` : ''}${hasPpt ? ` · 수업용 PPT ${count('ppt')}개` : ''} · 이름을 누르면 바로 내려받아요.</p>
     <div class="tools">
       <button type="button" data-k="all" aria-pressed="true">전체 보기</button>
       ${cols.map(([k, label]) => `<button type="button" class="k-${k}" data-k="${k}" aria-pressed="false">${label}만</button>`).join('')}
@@ -996,6 +994,7 @@ if (V === 'sheets') {
         <td class="c-expr k-expr" data-label="주요표현 워크시트">${cell(ofKind(u, 'expr'), '아직 없어요')}</td>
         <td class="c-app k-app" data-label="웹 앱 활동">${u.app ? `<a class="appbtn" href="${esc(u.app)}" target="_blank" rel="noopener">웹 앱 열기 ↗</a>` : ''}${cell(ofKind(u, 'app'), u.app ? '연계 워크시트 없음' : '웹 앱 없음')}</td>
         ${hasShare ? `<td class="c-share k-share" data-label="쓰고 공유하기">${cell(ofKind(u, 'share'), '–')}</td>` : ''}
+        ${hasPpt ? `<td class="c-ppt k-ppt" data-label="수업용 PPT">${cell(ofKind(u, 'ppt'), '–')}</td>` : ''}
       </tr>`).join('')}</tbody>
     </table>`;
   const table = document.getElementById('sheettable');
@@ -1003,6 +1002,7 @@ if (V === 'sheets') {
     const k = b.dataset.k;
     main.querySelectorAll('.tools button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     table.dataset.k = k;
+    table.querySelectorAll('[class*="c-"]').forEach((c) => c.classList.toggle('off', k !== 'all' && !c.classList.contains('c-' + k)));
     // 고른 종류가 없는 단원 줄은 숨겨요
     table.querySelectorAll('tbody tr').forEach((tr) => tr.classList.toggle('empty', k !== 'all' && !tr.dataset.kinds.split(' ').includes(k)));
   });
@@ -1039,8 +1039,8 @@ if (V === 'sheets') {
    SYN: 한글/영어로 다르게 불러도 같이 찾게 묶어 둔 말 */
 {
   const SYN = [['서베이', 'survey', '조사'], ['인포메이션갭', 'informationgap', '정보차'], ['빙고', 'bingo'],
-    ['보드게임', 'boardgame', '복습'], ['공유하기', '쓰고공유', 'share'], ['ai프롬프트', '프롬프트', '캔바', '제미나이'], ['웹앱', 'app']];
-  const CHIPS = ['서베이', '인포메이션 갭', '빙고', '공유하기', '보드게임', 'AI 프롬프트'];
+    ['보드게임', 'boardgame', '복습'], ['공유하기', '쓰고공유', 'share'], ['ai프롬프트', '프롬프트', '캔바', '제미나이'], ['웹앱', 'app'], ['ppt', '수업용ppt', '슬라이드']];
+  const CHIPS = ['서베이', '인포메이션 갭', '빙고', '공유하기', '보드게임', 'AI 프롬프트', 'PPT'];
   const norm = (t) => String(t || '').toLowerCase().replace(/[\s·\-~?!.,'’()]/g, '');
   const items = [];
   Object.entries(GRADES).forEach(([g, gr]) => {
@@ -1052,8 +1052,8 @@ if (V === 'sheets') {
       items.push({ g, tag: 'unit', label: '단원', title: u.title || unitLabel(u), sub: `${where(u)} · ${u.func || ''}`,
         text: [u.title, u.func, ...(u.expr || []).flat(), u.app ? '웹앱 app' : '', /board-game/.test(u.app || '') ? '보드게임' : ''].join(' '),
         go: unitUrl(u), goLabel: '단원 보기 →' });
-      u.sheets.forEach((sh) => items.push({ g, tag: sh.kind, label: '워크시트', title: sh.name,
-        sub: `${where(u)} · ${u.title} · ${KIND[sh.kind] || ''} · ${fileType(sh.file)}`, text: [sh.name, KIND[sh.kind], u.title, sh.kind === 'share' ? '공유하기' : ''].join(' '),
+      u.sheets.forEach((sh) => items.push({ g, tag: sh.kind, label: sh.kind === 'ppt' ? '수업용 PPT' : '워크시트', title: sh.name,
+        sub: `${where(u)} · ${u.title} · ${sh.kind === 'ppt' ? 'PPT 파일' : `${KIND[sh.kind] || ''} · ${fileType(sh.file)}`}`, text: [sh.name, KIND[sh.kind], sh.kind === 'ppt' ? 'ppt 슬라이드' : '', u.title, sh.kind === 'share' ? '공유하기' : ''].join(' '),
         go: sheetHref(sh), dl: sh.file.split('/').pop(), goLabel: '내려받기' }));
       if (ai) items.push({ g, tag: 'ai', label: 'AI 프롬프트', title: `${ai.tool} 활용 수업 · 프롬프트 ${ai.prompts.length + (ai.padlet ? ai.padlet.prompts.length : 0)}개`,
         sub: `${where(u)} · ${ai.activity}`, text: ['프롬프트 ai', ai.tool, ai.activity, u.title].join(' '), go: `${link(g, 'ai')}#ai${ai.unit}`, goLabel: '프롬프트 보기 →' });
