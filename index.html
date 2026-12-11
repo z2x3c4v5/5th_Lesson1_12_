@@ -318,13 +318,23 @@
   .padlet-v { margin-top: 18px; padding: 4px 14px 14px; border-radius: 14px; border: 2px dashed #ddd0fb; }
   .padlet-v ol.prompts li { background: #fff; }
   .pv-ex { margin: 0 0 8px; font-size: .9rem; color: var(--muted); } .pv-ex a { color: var(--accent-dark); font-weight: 700; }
-  .rdr { margin-top: 10px; } .rdr .label { margin: 4px 0 6px; }
-  .rdr .label small { font-weight: 600; color: var(--muted); margin-left: 4px; }
-  .rchips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .rchips a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 12px; border-radius: 999px;
-              border: 2px solid var(--talk-soft); background: #fff; color: var(--talk); font-weight: 700; font-size: .88rem; text-decoration: none; }
-  .rchips a:hover, .rchips a:focus-visible { border-color: var(--talk); outline: none; }
-  .sheettable .rchips { margin-top: 6px; } .sheettable .rchips a { min-height: 30px; font-size: .8rem; }
+  .rdr-link { display: inline-flex; gap: 6px; margin-top: 10px; font-size: .88rem; font-weight: 700; color: var(--talk); text-decoration: none; }
+  .rdr-link:hover, .rdr-link:focus-visible { text-decoration: underline; outline: none; }
+  .rd-guide { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 20px 24px; margin-bottom: 18px; }
+  .rd-guide h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: 1.4rem; }
+  .rd-guide p { margin: 0; line-height: 1.6; }
+  .rd-guide h4 { margin: 16px 0 6px; font-size: 1rem; } .rd-guide h4 small { color: var(--muted); font-weight: 600; margin-left: 4px; }
+  .rd-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .rd-cols section { background: var(--talk-soft); border-radius: 14px; padding: 2px 16px 12px; }
+  .rd-guide ol { margin: 0; padding-left: 1.3em; display: grid; gap: 3px; line-height: 1.5; }
+  .rd-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 2px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .rd-table th, .rd-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .rd-table tbody tr:last-child > * { border-bottom: 0; }
+  .rd-table th[scope=row] b { display: block; margin-top: 4px; }
+  .rd-table tr:target { background: var(--talk-soft); }
+  @media (max-width: 700px) { .rd-cols { grid-template-columns: 1fr; } .rd-guide { padding: 16px; }
+    .rd-table thead { display: none; } .rd-table tr { display: grid; grid-template-columns: 1fr 1fr; } .rd-table th[scope=row] { grid-column: 1 / -1; border-bottom: 0; }
+    .rd-table td::before { content: attr(data-label); display: block; font-size: .78rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; } }
   @media (max-width: 560px) { .ai-card { padding: 16px; } ol.prompts li { grid-template-columns: 28px 1fr; } ol.prompts .copy { grid-column: 2; justify-self: start; } }
 
   footer { text-align: center; margin: 28px auto 44px; padding: 0 20px; color: var(--muted); font-size: .9rem; }
@@ -748,7 +758,7 @@ const ofKind = (u, k) => u.sheets.filter((s) => s.kind === k);
 // 몰입형 리더 연습 글 (워드 파일 → 워드에서 '몰입형 리더'로 열면 AI 음성을 듣고 따라 읽어요)
 const readerChips = (u) => (u.reader || []).map((r) => `<a href="${esc(sheetHref(r))}" download="${esc(r.file.split('/').pop())}"><span aria-hidden="true">🔊</span>${esc(r.name)}</a>`).join('');
 const readerBox = (u) => (u.reader && u.reader.length)
-  ? `<div class="rdr"><p class="label">몰입형 리더 연습 글<small>워드 → 보기 → 몰입형 리더</small></p><div class="rchips">${readerChips(u)}</div></div>` : '';
+  ? `<a class="rdr-link" href="${link(G, 'reader')}#r${u.no}"><span aria-hidden="true">🔊</span>몰입형 리더 · 리딩 프로그레스로 읽기 연습 →</a>` : '';
 
 // AI 활용 수업 (프롬프트) — data/prompts.js
 const AI = ((window.AI_PROMPTS || {})[G] || []);
@@ -825,6 +835,7 @@ const VIEWS = [
   ['expr',   '주요표현 모아 보기'],
   ['sheets', '워크시트 모아 보기'],
   ...(AI.length ? [['ai', 'AI 프롬프트 모아 보기']] : []),
+  ...(GRADE.units.some((u) => u.reader && u.reader.length) ? [['reader', '몰입형 리더 · 리딩 프로그레스']] : []),
 ];
 const qv = new URLSearchParams(location.search).get('v');
 const V = VIEWS.some(([k]) => k === qv) ? qv : 'units';
@@ -834,7 +845,7 @@ document.getElementById('badge').innerHTML = `지금 보는 자료: <b>${esc(GRA
 {
   const all = Object.values(GRADES);
   const nApps = all.reduce((n, g) => n + g.units.filter((u) => u.app).length, 0);
-  const nSheets = all.reduce((n, g) => n + g.units.reduce((m, u) => m + u.sheets.length + (u.reader || []).length, 0), 0);
+  const nSheets = all.reduce((n, g) => n + g.units.reduce((m, u) => m + u.sheets.length, 0), 0);
   const nGames = all.reduce((n, g) => n + g.reviews.length, 0);
   const nPrompts = Object.values(window.AI_PROMPTS || {}).flat().reduce((n, a) => n + a.prompts.length + (a.padlet ? a.padlet.prompts.length : 0), 0);
   document.getElementById('stats').innerHTML = [[nApps, '단원 웹 앱'], [nSheets, '워크시트'], ...(nPrompts ? [[nPrompts, 'AI 프롬프트']] : []), [nGames, '복습 게임']]
@@ -908,8 +919,29 @@ if (V === 'ai') {
     <div class="ai-all">${AI.map((a) => `<section class="ai-card" id="ai${a.unit}">${aiDetail(a, GRADE.units.find((u) => u.no === a.unit && !u.key))}</section>`).join('')}</div>`;
 }
 
+if (V === 'reader') {
+  const units = GRADE.units.filter((u) => u.reader && u.reader.length);
+  main.innerHTML = `<div class="rd-guide">
+      <h3>몰입형 리더 · 리딩 프로그레스로 읽기 연습하기</h3>
+      <p>아래 워드 파일에는 단원의 <b>주요단어·주요표현</b>과 <b>Let's Read 본문</b>이 들어 있어요. 내려받아 바로 쓰는 활동지가 아니라, 마이크로소프트 도구에 올려서 쓰는 <b>읽기 연습용 글</b>이에요.</p>
+      <div class="rd-cols">
+        <section><h4>몰입형 리더 <small>수업 중 다 같이</small></h4>
+          <ol><li>파일을 원드라이브에 올려 <b>Word 웹</b>에서 열어요.</li><li><b>보기 → 몰입형 리더</b>를 눌러요.</li><li>학생들이 AI 음성을 듣고 따라 읽어요.</li></ol></section>
+        <section><h4>리딩 프로그레스 <small>읽기 과제로</small></h4>
+          <ol><li><b>Teams 과제 → 새 과제 → 리딩 프로그레스</b>를 골라요.</li><li>이 워드 파일을 읽기 글로 올려요.</li><li>학생이 소리 내어 읽고 녹음해 내면, 정확도와 틀린 단어가 자동으로 정리돼요.</li></ol></section>
+      </div>
+      <h4>수업에서 이렇게 썼어요 <small>몰입형 리더 활동 순서</small></h4>
+      <ol class="rd-steps"><li>AI가 읽어 주는 음성을 그대로 3번 듣기</li><li>모르는 단어를 눌러 뜻과 그림 확인하기</li><li>한 문장씩 따라 읽기</li><li>AI 음성 속도에 맞춰 함께 읽기</li><li><b>읽기 연습</b>을 켜고 AI가 재는 정확도 확인하기</li></ol>
+    </div>
+    <table class="rd-table"><thead><tr><th scope="col">단원</th><th scope="col">주요단어·주요표현</th><th scope="col">Let's Read 본문</th></tr></thead>
+    <tbody>${units.map((u) => {
+      const f = (k) => { const r = u.reader.find((x) => x.name.includes(k)); return r ? `<a class="mini k-expr" href="${esc(sheetHref(r))}" download="${esc(r.file.split('/').pop())}"><span aria-hidden="true">📄</span><span class="nm">워드 파일</span><small>내려받기</small></a>` : '<span class="noapp">–</span>'; };
+      return `<tr id="r${u.no}"><th scope="row"><span class="chip">${esc(unitLabel(u))}</span><b>${esc(u.title)}</b></th><td data-label="주요단어·주요표현">${f('주요')}</td><td data-label="Let's Read 본문">${f('Read')}</td></tr>`;
+    }).join('')}</tbody></table>`;
+}
+
 if (V === 'sheets') {
-  const units = GRADE.units.filter((u) => u.sheets.length || u.app || (u.reader && u.reader.length));
+  const units = GRADE.units.filter((u) => u.sheets.length || u.app);
   const all = units.flatMap((u) => u.sheets);
   const count = (k) => all.filter((s) => s.kind === k).length;
   const hasShare = count('share') > 0;
@@ -925,9 +957,9 @@ if (V === 'sheets') {
     <table class="sheettable" id="sheettable" data-k="all">
       <thead><tr><th scope="col">단원</th>${cols.map(([k, label]) =>
         `<th scope="col" class="c-${k} k-${k}"><span class="dot"></span>${label}<small>${count(k)}</small></th>`).join('')}</tr></thead>
-      <tbody>${units.map((u) => `<tr data-kinds="${[...new Set(u.sheets.map((s) => s.kind)), u.app ? 'app' : '', u.reader ? 'expr' : ''].join(' ')}">
+      <tbody>${units.map((u) => `<tr data-kinds="${[...new Set(u.sheets.map((s) => s.kind)), u.app ? 'app' : ''].join(' ')}">
         <th scope="row"><span class="chip">${esc(unitLabel(u))}</span><b>${esc(u.title)}</b></th>
-        <td class="c-expr k-expr" data-label="주요표현 워크시트">${ofKind(u, 'expr').length || !u.reader ? cell(ofKind(u, 'expr'), '아직 없어요') : ''}${u.reader ? `<div class="rchips" title="몰입형 리더 연습 글">${readerChips(u)}</div>` : ''}</td>
+        <td class="c-expr k-expr" data-label="주요표현 워크시트">${cell(ofKind(u, 'expr'), '아직 없어요')}</td>
         <td class="c-app k-app" data-label="웹 앱 활동">${u.app ? `<a class="appbtn" href="${esc(u.app)}" target="_blank" rel="noopener">웹 앱 열기 ↗</a>` : ''}${cell(ofKind(u, 'app'), u.app ? '연계 워크시트 없음' : '웹 앱 없음')}</td>
         ${hasShare ? `<td class="c-share k-share" data-label="쓰고 공유하기">${cell(ofKind(u, 'share'), '–')}</td>` : ''}
       </tr>`).join('')}</tbody>
