@@ -283,6 +283,40 @@
   details.ws[open] summary { margin-bottom: 8px; border-color: var(--accent); }
   details.ws summary { white-space: nowrap; }
 
+  /* AI 활용 수업 (프롬프트) */
+  .btn-ai { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; border-radius: 12px; cursor: pointer;
+            font: inherit; font-weight: 800; font-size: .95rem; text-align: left; color: #4b2a9a; background: #f3eefe; border: 2px solid #ddd0fb; }
+  .btn-ai { white-space: nowrap; }
+  .btn-ai small { margin-left: auto; font-size: .78rem; font-weight: 700; color: #6b4fc0; }
+  .btn-ai:hover, .btn-ai:focus-visible { border-color: #7c5ce0; outline: none; }
+  .ai-dlg { width: min(760px, 94vw); max-height: 88vh; padding: 0; border: 0; border-radius: 20px; box-shadow: 0 20px 60px rgba(20,25,50,.35); }
+  .ai-dlg::backdrop { background: rgba(20,25,50,.5); }
+  .ai-dlg .x { position: sticky; top: 10px; float: right; margin: 10px 10px 0 0; width: 40px; height: 40px; border-radius: 50%;
+               border: 2px solid var(--line); background: #fff; font-size: 1.1rem; cursor: pointer; }
+  .ai-card { padding: 22px 24px 24px; background: var(--card); }
+  .ai-all { display: grid; gap: 18px; }
+  .ai-all .ai-card { border: 2px solid var(--line); border-radius: 18px; scroll-margin-top: 20px; }
+  .ai-head { display: flex; align-items: center; gap: 10px; }
+  .ai-head b { font-family: var(--display); font-weight: 400; font-size: 1.45rem; }
+  .ai-act { margin: 8px 0 0; font-weight: 700; }
+  .ai-meta { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 8px 0 0; font-size: .92rem; }
+  .ai-meta dt { font-weight: 800; color: var(--muted); } .ai-meta dd { margin: 0; }
+  .ai-card h4 { margin: 18px 0 8px; font-size: 1rem; } .ai-card h4 small { color: var(--muted); font-weight: 600; margin-left: 4px; }
+  ol.prompts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  ol.prompts li { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: start; padding: 10px 12px;
+                  border-radius: 12px; background: #f3eefe; }
+  ol.prompts .pn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%;
+                   background: #6b46c9; color: #fff; font-weight: 800; }
+  ol.prompts p { margin: 2px 0 0; line-height: 1.55; }
+  .copy { font: inherit; font-size: .82rem; font-weight: 800; padding: 6px 12px; border-radius: 10px; cursor: pointer;
+          border: 2px solid #ddd0fb; background: #fff; color: #4b2a9a; white-space: nowrap; }
+  .copy:hover { border-color: #7c5ce0; } .copy.ok { background: #23875a; border-color: #23875a; color: #fff; }
+  ol.flow { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; } ul.tips { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+  .results { display: flex; flex-wrap: wrap; gap: 6px; }
+  .results a, .ai-post a { padding: 6px 12px; border-radius: 10px; border: 2px solid var(--line); text-decoration: none; color: var(--accent-dark); font-weight: 700; font-size: .9rem; }
+  .ai-post { margin: 16px 0 0; }
+  @media (max-width: 560px) { .ai-card { padding: 16px; } ol.prompts li { grid-template-columns: 28px 1fr; } ol.prompts .copy { grid-column: 2; justify-self: start; } }
+
   footer { text-align: center; margin: 28px auto 44px; padding: 0 20px; color: var(--muted); font-size: .9rem; }
 
   @media (max-width: 560px) {
@@ -310,7 +344,7 @@
 
 <header class="hero">
   <h1>단원별 웹 앱부터 워크시트까지<br><em>초등 영어 수업 자료 모음</em></h1>
-  <p class="sub">단원 웹 앱 · 주요표현 · 워크시트 · 복습 게임을 단원별로 모았어요. 회원가입 없이 바로 쓸 수 있어요.</p>
+  <p class="sub">단원 웹 앱 · 주요표현 · 워크시트 · AI 활용 수업 프롬프트 · 복습 게임을 단원별로 모았어요. 회원가입 없이 바로 쓸 수 있어요.</p>
   <ul class="stats" id="stats" aria-label="자료 수"></ul>
   <div class="books" aria-label="교과서 고르기">
     <p class="ask">우리 반 교과서를 골라 주세요</p>
@@ -330,6 +364,7 @@
 
 <footer>말하기·듣기 기능은 Chrome 브라우저에서 가장 잘 돼요.</footer>
 
+<script src="data/prompts.js"></script>
 <script>
 /* =================================================================
    ✏️ 선생님용: 링크나 파일을 바꿀 때는 이 목록만 고치면 됩니다.
@@ -637,6 +672,28 @@ function sheetItem(s) {
 
 const ofKind = (u, k) => u.sheets.filter((s) => s.kind === k);
 
+// AI 활용 수업 (프롬프트) — data/prompts.js
+const AI = ((window.AI_PROMPTS || {})[G] || []);
+const aiOf = (u) => !u.key && AI.find((a) => a.unit === u.no);
+const aiBtn = (u) => {
+  const a = aiOf(u);
+  return a ? `<button type="button" class="btn-ai" data-ai="${a.unit}"><span aria-hidden="true">🤖</span>AI 프롬프트 ${a.prompts.length}개<small>${esc(a.tool)} 활용 수업</small></button>` : '';
+};
+function aiDetail(a, u) {
+  const list = (arr, cls) => arr.length ? `<ol class="${cls}">${arr.map((t) => `<li>${t}</li>`).join('')}</ol>` : '';
+  return `<div class="ai-head"><span class="chip">${a.unit}단원</span><b>${esc(u ? u.title : '')}</b></div>
+    <p class="ai-act">${esc(a.activity)}</p>
+    <dl class="ai-meta"><dt>도구</dt><dd>${esc(a.toolNote)}</dd>${a.example ? `<dt>예시</dt><dd>${esc(a.example)}</dd>` : ''}</dl>
+    <h4>프롬프트 <small>순서대로 입력해요</small></h4>
+    <ol class="prompts">${a.prompts.map((t, i) => `<li><span class="pn">${i + 1}</span><p>${esc(t)}</p>
+      <button type="button" class="copy" data-copy="${esc(t)}">복사</button></li>`).join('')}</ol>
+    ${a.flow.length ? `<h4>수업 흐름</h4>${list(a.flow.map(esc), 'flow')}` : ''}
+    ${a.tips.length ? `<h4>수업 팁</h4><ul class="tips">${a.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+    ${a.results.length ? `<h4>학생 결과물 예시</h4><div class="results">${a.results.map((r, i) =>
+      `<a href="${esc(r)}" target="_blank" rel="noopener">결과물 ${i + 1} ↗</a>`).join('')}</div>` : ''}
+    ${a.post ? `<p class="ai-post"><a href="${esc(a.post)}" target="_blank" rel="noopener">인디스쿨 수업 글 보기 ↗</a></p>` : ''}`;
+}
+
 function unitCard(u) {
   // 그림이 없으면 단원 번호 표지가 보여요
   const pic = `<span class="num" aria-hidden="true">${esc(u.nav || u.no)}</span><img src="${unitImg(u)}" alt="" loading="lazy" onerror="this.remove()">`;
@@ -657,7 +714,7 @@ function unitCard(u) {
       <span class="chip">${esc(unitLabel(u))}</span>
       <h3 id="t${unitKey(u)}">${esc(u.title || unitLabel(u))}</h3>
       ${line}
-      <div class="acts">${app}${ws}</div>
+      <div class="acts">${app}${aiBtn(u)}${ws}</div>
     </div>
   </section>`;
 }
@@ -684,6 +741,7 @@ const VIEWS = [
   ['apps',   '웹 앱 · 복습 활동'],
   ['expr',   '주요표현 모아 보기'],
   ['sheets', '워크시트 모아 보기'],
+  ...(AI.length ? [['ai', 'AI 프롬프트 모아 보기']] : []),
 ];
 const qv = new URLSearchParams(location.search).get('v');
 const V = VIEWS.some(([k]) => k === qv) ? qv : 'units';
@@ -695,7 +753,8 @@ document.getElementById('badge').innerHTML = `지금 보는 자료: <b>${esc(GRA
   const nApps = all.reduce((n, g) => n + g.units.filter((u) => u.app).length, 0);
   const nSheets = all.reduce((n, g) => n + g.units.reduce((m, u) => m + u.sheets.length, 0), 0);
   const nGames = all.reduce((n, g) => n + g.reviews.length, 0);
-  document.getElementById('stats').innerHTML = [[nApps, '단원 웹 앱'], [nSheets, '워크시트'], [nGames, '복습 게임'], ['3~6', '학년']]
+  const nPrompts = Object.values(window.AI_PROMPTS || {}).flat().reduce((n, a) => n + a.prompts.length, 0);
+  document.getElementById('stats').innerHTML = [[nApps, '단원 웹 앱'], [nSheets, '워크시트'], ...(nPrompts ? [[nPrompts, 'AI 프롬프트']] : []), [nGames, '복습 게임']]
     .map(([n, t]) => `<li><b>${n}</b><span>${t}</span></li>`).join('');
 }
 document.title = `${G}학년 영어 단원별 수업 자료`;
@@ -761,6 +820,11 @@ if (V === 'expr') {
   });
 }
 
+if (V === 'ai') {
+  main.innerHTML = `<p class="summary">${AI.length}개 단원 · 프롬프트 ${AI.reduce((n, a) => n + a.prompts.length, 0)}개 · 학생과 함께 순서대로 입력하며 쓴 프롬프트예요. 복사해서 바로 쓸 수 있어요.</p>
+    <div class="ai-all">${AI.map((a) => `<section class="ai-card" id="ai${a.unit}">${aiDetail(a, GRADE.units.find((u) => u.no === a.unit && !u.key))}</section>`).join('')}</div>`;
+}
+
 if (V === 'sheets') {
   const units = GRADE.units.filter((u) => u.sheets.length || u.app);
   const all = units.flatMap((u) => u.sheets);
@@ -792,6 +856,32 @@ if (V === 'sheets') {
     table.dataset.k = k;
     // 고른 종류가 없는 단원 줄은 숨겨요
     table.querySelectorAll('tbody tr').forEach((tr) => tr.classList.toggle('empty', k !== 'all' && !tr.dataset.kinds.split(' ').includes(k)));
+  });
+}
+
+// AI 프롬프트 창 열기 · 복사
+{
+  const dlg = document.createElement('dialog');
+  dlg.className = 'ai-dlg';
+  document.body.appendChild(dlg);
+  document.addEventListener('click', (e) => {
+    const open = e.target.closest('[data-ai]');
+    if (open) {
+      const a = AI.find((x) => x.unit == open.dataset.ai);
+      dlg.innerHTML = `<button type="button" class="x" aria-label="닫기">✕</button><div class="ai-card">${aiDetail(a, GRADE.units.find((u) => u.no === a.unit && !u.key))}</div>`;
+      dlg.showModal();
+      return;
+    }
+    if (e.target.closest('.ai-dlg .x') || e.target === dlg) { dlg.close(); return; }
+    const c = e.target.closest('[data-copy]');
+    if (c) {
+      const done = () => { c.textContent = '복사됨 ✓'; c.classList.add('ok'); setTimeout(() => { c.textContent = '복사'; c.classList.remove('ok'); }, 1500); };
+      const t = c.dataset.copy;
+      const fallback = () => { const ta = document.createElement('textarea'); ta.value = t; (c.closest('dialog') || document.body).appendChild(ta);
+        ta.select(); document.execCommand('copy'); ta.remove(); done(); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback);
+      else fallback();
+    }
   });
 }
 </script>
