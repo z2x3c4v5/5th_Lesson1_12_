@@ -458,17 +458,36 @@
      "indischool": [
       {
        "id": 37555822,
-       "date": null,
+       "date": "2026-03-10",
        "title": "천재(함) 1.Where are you from? 3차시 조사활동(쓰기,말하기 통합)",
        "url": "https://indischool.com/boards/libForeign/37555822",
-       "note": "2026-12-11 인디스쿨 접속 제한(429)으로 다시 읽지 못함 — 첨부 목록 미확인"
+       "images": 0,
+       "files": [
+        {
+         "name": "Speaking_Activity___1__Where_are_you_from.hwpx",
+         "size": 260417,
+         "type": "한글",
+         "repo_file": "worksheets/01단원_Where are you from 말하기 활동지.hwpx"
+        }
+       ]
       },
       {
        "id": 37557988,
-       "date": null,
+       "date": "2026-03-16",
        "title": "천재(함) 나의 AI 친구 우리반 친구들에게 소개하기",
        "url": "https://indischool.com/boards/libForeign/37557988",
-       "note": "2026-12-11 인디스쿨 접속 제한(429)으로 다시 읽지 못함 — 첨부 목록 미확인"
+       "images": 1,
+       "links": [
+        "https://gemini.google.com/share/b1f0b671c126"
+       ],
+       "files": [
+        {
+         "name": "Speaking Activity_5_나의 AI 친구 소개하기_워크시트.hwpx",
+         "size": 43448,
+         "type": "한글",
+         "repo_file": "worksheets/01단원_나의 AI 친구 소개하기.hwpx"
+        }
+       ]
       }
      ],
      "padlet": [
@@ -1731,7 +1750,7 @@
        "date": "2026-03-10",
        "title": "1단원 What Grade Are You In? 3차시 Information Gap 활동",
        "url": "https://indischool.com/boards/libForeign/37555791",
-       "note": "2026-12-11 인디스쿨 접속 제한(429)으로 다시 읽지 못함",
+       "images": 0,
        "files": [
         {
          "name": "Speaking_Activity___1__What_grade_are_you_in.hwpx",
@@ -1746,7 +1765,7 @@
        "date": "2026-03-25",
        "title": "1.What Grade Are You In? (서수를 활용해서 나의 올해 다짐문 E- mail 써보기)",
        "url": "https://indischool.com/boards/libForeign/37561248",
-       "note": "2026-12-11 인디스쿨 접속 제한(429)으로 다시 읽지 못함"
+       "images": 7
       }
      ],
      "padlet": [
@@ -1955,10 +1974,10 @@
       },
       {
        "id": 37561776,
-       "date": "2026-03-31",
+       "date": "2026-03-27",
        "title": "천재(함) 2.What Season Do You Like? (Survey 또는 Information Gap 활동)",
        "url": "https://indischool.com/boards/libForeign/37561776",
-       "note": "2026-12-11 인디스쿨 접속 제한(429)으로 다시 읽지 못함",
+       "images": 0,
        "files": [
         {
          "name": "6___Speaking_Activity___2__What_Season_Do_You_Like.hwpx",

@@ -173,10 +173,12 @@
 
 **인디스쿨 글**
 
-- [천재(함) 1.Where are you from? 3차시 조사활동(쓰기,말하기 통합)](https://indischool.com/boards/libForeign/37555822) (날짜 미확인)
-  - 참고: 2026-12-11 인디스쿨 접속 제한(429)으로 다시 읽지 못함 — 첨부 목록 미확인
-- [천재(함) 나의 AI 친구 우리반 친구들에게 소개하기](https://indischool.com/boards/libForeign/37557988) (날짜 미확인)
-  - 참고: 2026-12-11 인디스쿨 접속 제한(429)으로 다시 읽지 못함 — 첨부 목록 미확인
+- [천재(함) 1.Where are you from? 3차시 조사활동(쓰기,말하기 통합)](https://indischool.com/boards/libForeign/37555822) (2026-03-10)
+  - 첨부 [한글] Speaking_Activity___1__Where_are_you_from.hwpx → 저장소: `worksheets/01단원_Where are you from 말하기 활동지.hwpx`
+- [천재(함) 나의 AI 친구 우리반 친구들에게 소개하기](https://indischool.com/boards/libForeign/37557988) (2026-03-16)
+  - 첨부 [한글] Speaking Activity_5_나의 AI 친구 소개하기_워크시트.hwpx → 저장소: `worksheets/01단원_나의 AI 친구 소개하기.hwpx`
+  - 사진 1장
+  - 링크: https://gemini.google.com/share/b1f0b671c126
 
 **패들렛 차시 기록**
 
@@ -421,9 +423,8 @@
 
 - [1단원 What Grade Are You In? 3차시 Information Gap 활동](https://indischool.com/boards/libForeign/37555791) (2026-03-10)
   - 첨부 [한글] Speaking_Activity___1__What_grade_are_you_in.hwpx → 저장소: `worksheets/6/01단원_What grade are you in Information Gap.hwpx`
-  - 참고: 2026-12-11 인디스쿨 접속 제한(429)으로 다시 읽지 못함
 - [1.What Grade Are You In? (서수를 활용해서 나의 올해 다짐문 E- mail 써보기)](https://indischool.com/boards/libForeign/37561248) (2026-03-25)
-  - 참고: 2026-12-11 인디스쿨 접속 제한(429)으로 다시 읽지 못함
+  - 사진 7장
 
 **패들렛 차시 기록**
 
@@ -448,9 +449,8 @@
 
 **인디스쿨 글**
 
-- [천재(함) 2.What Season Do You Like? (Survey 또는 Information Gap 활동)](https://indischool.com/boards/libForeign/37561776) (2026-03-31)
+- [천재(함) 2.What Season Do You Like? (Survey 또는 Information Gap 활동)](https://indischool.com/boards/libForeign/37561776) (2026-03-27)
   - 첨부 [한글] 6___Speaking_Activity___2__What_Season_Do_You_Like.hwpx → 저장소: `worksheets/6/02단원_What season do you like Speaking Activity.hwpx`
-  - 참고: 2026-12-11 인디스쿨 접속 제한(429)으로 다시 읽지 못함
 - [천재(함)2. What Season Do You Like? (좋아하는 계절을 선택하고 시 쓰기)](https://indischool.com/boards/libForeign/37568433) (2026-04-17)
   - 첨부 [한글] 6학년 2단원 시 공유하기 워크시트.hwpx → 저장소: `worksheets/6/02단원_계절 시 공유하기 워크시트.hwpx`
   - 사진 5장
@@ -802,7 +802,6 @@
 
 ## 확인하지 못한 것
 
-- 인디스쿨 글 5개(5학년 1단원 2개, 6학년 1·2단원 3개)는 다시 읽는 중 접속 제한(429)이 걸려 본문을 새로 읽지 못함. 6학년 3개는 2026-12-10에 읽은 내용으로 채움
 - 패들렛 첨부 파일 이름은 한글이 빠져 내려오므로(예: `_6_______1__________________.docx`) 저장소에는 단원·내용을 보고 새 이름을 붙임
 - 6학년 9단원 `worksheet_나의계획공유하기.hwpx`(96,868바이트)와 10단원 `worksheet_생활습관묻고답하기.hwpx`(120,193바이트)는 인디스쿨 첨부와 저장소 파일 크기가 달라(다른 판) 저장소 파일을 바꾸지 않음
 - 5학년 4단원 패들렛 Information Gap 파일(4.6MB)은 인디스쿨의 워크시트·교실 비치용 카드와 내용이 같은 판으로 보여 저장소에 넣지 않음
