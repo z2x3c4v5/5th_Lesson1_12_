@@ -634,6 +634,7 @@ const UNITS6 = [
     expr: [['Who is taller, Tom or Jake?', 'Tom is taller than Jake.'], ['Which is bigger, a goose egg or a chicken egg?', 'A goose egg is bigger than a chicken egg.']],
     sheets: [
       { kind: 'expr',   name: 'Comparative Challenge Quiz',                 file: W6 + '08단원_Comparative Challenge Quiz.hwpx' },
+      { kind: 'expr',   name: '비교급 상식 퀴즈 (수업용 PPT)',              file: W6 + '08단원_비교급 퀴즈 PPT.pptx' },
       { kind: 'app',     name: 'AI 친구 비교하기 워크시트',            file: W6 + '08단원_AI 친구 비교하기 워크시트.hwpx' },
       { kind: 'share', name: '한국과 다른 나라 비교 글쓰기 워크시트', file: W6 + '08단원_한국과 다른 나라 비교 글쓰기 워크시트.hwpx' },
     ] },
@@ -657,6 +658,7 @@ const UNITS6 = [
     sheets: [
       { kind: 'expr',   name: '세계 전통문화 듣고 쓰기 활동지',  file: W6 + '11단원_세계 전통문화 듣고 쓰기 활동지.hwpx' },
       { kind: 'expr',   name: 'Tuho Information Gap Cards',      file: W6 + '11단원_Tuho Information Gap Cards.hwpx' },
+      { kind: 'expr',   name: '1차시 세계 전통문화 (수업용 PPT)', file: W6 + '11단원_1차시 세계 전통문화 슬라이드.pptx' },
     ] },
   { no: 12, title: 'Did You Win the Quiz?', app: '', sheets: [] },
 ];
@@ -760,7 +762,7 @@ const GRADE = GRADES[G];
 
 /* ---------------- 아래는 화면을 그리는 코드 ---------------- */
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const TYPE = { hwpx: '한글', hwp: '한글', docx: '워드', doc: '워드', pdf: 'PDF', png: '그림', jpg: '그림' };
+const TYPE = { hwpx: '한글', hwp: '한글', docx: '워드', doc: '워드', pdf: 'PDF', pptx: 'PPT', ppt: 'PPT', png: '그림', jpg: '그림' };
 const fileType = (f) => TYPE[f.split('.').pop().toLowerCase()] || '파일';
 const KIND = { expr: '주요표현', app: '웹 앱 연계', share: '쓰고 공유하기' };
 // 파일 주소 (공백·한글이 있어도 열리도록 인코딩)
