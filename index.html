@@ -248,6 +248,33 @@
   .book .grades a:hover { border-color: var(--accent); }
   .book .grades a[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
   .now { margin: 18px 0 0; font-weight: 800; color: var(--muted); }
+  .now + .ask { margin: 22px 0 0; }
+  .step { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%;
+          background: var(--accent); color: #fff; font-size: .85rem; vertical-align: 1px; }
+  .views a small { margin-left: 5px; font-size: .78rem; opacity: .7; }
+  .find { max-width: 760px; margin: 26px auto 0; text-align: left; }
+  .find-ask { text-align: center; font-weight: 700; color: var(--muted); }
+  .find-box { display: flex; align-items: center; gap: 8px; padding: 0 8px 0 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--card); }
+  .find-box:focus-within { border-color: var(--accent); }
+  .find-box input::-webkit-search-cancel-button { display: none; }
+  .find-box input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: inherit; padding: 12px 0; }
+  .find-box button { font: inherit; font-size: .85rem; font-weight: 700; border: 0; background: var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  .find-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+  .find-chips button { font: inherit; font-size: .85rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); cursor: pointer; color: var(--ink); }
+  .find-chips button:hover, .find-chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-dark); }
+  .found { margin-top: 14px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 6px 16px 12px; max-height: 60vh; overflow: auto; }
+  .found h4 { margin: 12px 0 4px; font-size: .9rem; color: var(--muted); }
+  .found .none { margin: 12px 0 4px; color: var(--muted); }
+  .hit { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-top: 1px solid var(--line); }
+  .hit .tg { flex: none; font-size: .75rem; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: var(--talk-soft); color: var(--talk); }
+  .hit .tg.k-app { background: var(--app-soft); color: var(--app); } .hit .tg.k-share { background: var(--share-soft); color: var(--share); }
+  .hit .tg.k-unit { background: #fff3d6; color: #8a5a00; } .hit .tg.k-ai { background: #f0ebfb; color: #6b46c9; }
+  .hit .t { flex: 1; min-width: 0; } .hit .t small { display: block; color: var(--muted); font-size: .8rem; }
+  .hit a.go { flex: none; font-size: .85rem; font-weight: 800; color: var(--accent-dark); text-decoration: none; white-space: nowrap; }
+  .hit a.go:hover { text-decoration: underline; }
+  h2.term { display: flex; align-items: baseline; gap: 10px; margin: 30px 0 12px; font-family: var(--display); font-weight: 400; font-size: 1.4rem; }
+  h2.term:first-child { margin-top: 4px; } h2.term small { font-family: inherit; font-size: .9rem; color: var(--muted); }
+  @media (max-width: 560px) { .hit { gap: 8px; } .hit .tg { display: none; } }
   .now b { color: var(--ink); }
   @media (max-width: 680px) {
     header.hero { padding-top: 26px; }
@@ -332,8 +359,9 @@
   .rd-table tbody tr:last-child > * { border-bottom: 0; }
   .rd-table th[scope=row] b { display: block; margin-top: 4px; }
   .rd-table tr:target { background: var(--talk-soft); }
+  .rd-ex span { display: block; font-size: .9rem; color: var(--muted); }
   @media (max-width: 700px) { .rd-cols { grid-template-columns: 1fr; } .rd-guide { padding: 16px; }
-    .rd-table thead { display: none; } .rd-table tr { display: grid; grid-template-columns: 1fr 1fr; } .rd-table th[scope=row] { grid-column: 1 / -1; border-bottom: 0; }
+    .rd-table thead { display: none; } .rd-table tr { display: grid; grid-template-columns: 1fr; } .rd-table th[scope=row] { grid-column: 1 / -1; border-bottom: 0; }
     .rd-table td::before { content: attr(data-label); display: block; font-size: .78rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; } }
   @media (max-width: 560px) { .ai-card { padding: 16px; } ol.prompts li { grid-template-columns: 28px 1fr; } ol.prompts .copy { grid-column: 2; justify-self: start; } }
 
@@ -367,14 +395,23 @@
   <p class="sub">단원 웹 앱 · 주요표현 · 워크시트 · AI 활용 수업 프롬프트 · 복습 게임을 단원별로 모았어요. 회원가입 없이 바로 쓸 수 있어요.</p>
   <ul class="stats" id="stats" aria-label="자료 수"></ul>
   <div class="books" aria-label="교과서 고르기">
-    <p class="ask">우리 반 교과서를 골라 주세요</p>
+    <p class="ask"><span class="step">1</span>우리 반 교과서와 학년을 골라 주세요</p>
     <div class="bookrow">
       <div class="book"><span class="bname">YBM(최희경)</span><span class="grades"><a href="?g=3" data-g="3">3학년</a><a href="?g=4" data-g="4">4학년</a></span></div>
       <div class="book"><span class="bname">천재교육(함순애)</span><span class="grades"><a href="?g=5" data-g="5">5학년</a><a href="?g=6" data-g="6">6학년</a></span></div>
     </div>
   </div>
   <p class="now" id="badge"></p>
+  <p class="ask"><span class="step">2</span>어떻게 볼지 골라 주세요</p>
   <div class="views" id="views" aria-label="보기 바꾸기"></div>
+  <div class="find" role="search">
+    <p class="ask find-ask">찾는 자료가 있으면 <b>전 학년</b>에서 바로 찾아요</p>
+    <div class="find-box"><span aria-hidden="true">🔍</span>
+      <input id="q" type="search" placeholder="단원 제목 · 영어 표현 · 활동 이름 (예: Whose, 서베이, 빙고)" autocomplete="off" aria-label="자료 찾기">
+      <button type="button" id="q-clear" hidden>지우기</button></div>
+    <div class="find-chips" id="q-chips"></div>
+    <div class="found" id="found" aria-live="polite" hidden></div>
+  </div>
 </header>
 
 <nav aria-label="단원 바로가기"><div class="inner" id="nav"></div></nav>
@@ -424,7 +461,6 @@ const UNITS5 = [
     func: '물건 이름 묻고 답하기',
     reader: [
       { name: '주요단어·주요표현', file: 'worksheets/02단원_주요단어 주요표현 몰입형 연습.docx' },
-      { name: "Let's Read",       file: 'worksheets/02단원_Lets Read 몰입형 연습.docx' },
     ],
     expr: [['What are these?', "They're scissors."], ['What are those?', "They're maps."]],
     sheets: [
@@ -436,7 +472,6 @@ const UNITS5 = [
     func: '허락 요청하고 답하기',
     reader: [
       { name: '주요단어·주요표현', file: 'worksheets/03단원_주요단어 주요표현 몰입형 연습.docx' },
-      { name: "Let's Read",       file: 'worksheets/03단원_Lets Read 몰입형 연습.docx' },
     ],
     expr: [['Can I take pictures?', 'Yes, you can.'], ['Can I eat here?', "No, you can't."]],
     sheets: [
@@ -448,7 +483,6 @@ const UNITS5 = [
     func: '물건 주인 묻고 답하기',
     reader: [
       { name: '주요단어·주요표현', file: 'worksheets/04단원_주요단어 주요표현 몰입형 연습.docx' },
-      { name: "Let's Read",       file: 'worksheets/04단원_Lets Read 몰입형 연습.docx' },
     ],
     expr: [['Whose pen is this?', "It's mine."], ['Whose bag is that?', "It's Eric's."]],
     sheets: [
@@ -462,7 +496,6 @@ const UNITS5 = [
     func: '제안하고 답하기',
     reader: [
       { name: '주요단어·주요표현', file: 'worksheets/05단원_주요단어 주요표현 몰입형 연습.docx' },
-      { name: "Let's Read",       file: 'worksheets/05단원_Lets Read 몰입형 연습.docx' },
     ],
     expr: [["Let's go shopping.", 'Sounds good.'], ["Let's play a board game.", "Sorry, I can't."]],
     sheets: [
@@ -531,7 +564,6 @@ const UNITS6 = [
     func: '학년 묻고 답하기',
     reader: [
       { name: '주요단어·주요표현', file: W6 + '01단원_주요단어 주요표현 몰입형 연습.docx' },
-      { name: "Let's Read",       file: W6 + '01단원_Lets Read 몰입형 연습.docx' },
     ],
     expr: [['What grade are you in?', "I'm in the sixth grade."]],
     sheets: [
@@ -542,7 +574,6 @@ const UNITS6 = [
     func: '좋아하는 계절 묻고 답하기',
     reader: [
       { name: '주요단어·주요표현', file: W6 + '02단원_주요단어 주요표현 몰입형 연습.docx' },
-      { name: "Let's Read",       file: W6 + '02단원_Lets Read 몰입형 연습.docx' },
     ],
     expr: [['What season do you like?', 'I like summer.'], ['I like summer, too.', 'I see. Good for you.']],
     sheets: [
@@ -553,7 +584,6 @@ const UNITS6 = [
     func: '생일(날짜) 묻고 답하기',
     reader: [
       { name: '주요단어·주요표현', file: W6 + '03단원_주요단어 주요표현 몰입형 연습.docx' },
-      { name: "Let's Read",       file: W6 + '03단원_Lets Read 몰입형 연습.docx' },
     ],
     expr: [['When is your birthday?', "It's May 5th."]],
     sheets: [
@@ -564,7 +594,6 @@ const UNITS6 = [
     func: '기분과 이유 묻고 답하기',
     reader: [
       { name: '주요단어·주요표현', file: W6 + '04단원_주요단어 주요표현 몰입형 연습.docx' },
-      { name: "Let's Read",       file: W6 + '04단원_Lets Read 몰입형 연습.docx' },
     ],
     expr: [['How are you?', "I'm happy."], ['Why are you happy?', 'Because I got a present.']],
     sheets: [
@@ -575,7 +604,6 @@ const UNITS6 = [
     func: '길 묻고 안내하기',
     reader: [
       { name: '주요단어·주요표현', file: W6 + '05단원_주요단어 주요표현 몰입형 연습.docx' },
-      { name: "Let's Read",       file: W6 + '05단원_Lets Read 몰입형 연습.docx' },
     ],
     expr: [['Where is ABC Library?', 'Go straight and turn left.'], ['Where is ABC Library?', "It's on your right."]],
     sheets: [
@@ -725,7 +753,9 @@ const GRADES = {
   6: { units: UNITS6, reviews: REVIEWS6, img: 'images/6/',    book: '천재교육(함순애)' },
 };
 const qg = Number(new URLSearchParams(location.search).get('g'));
-const G = qg in GRADES ? qg : 5;
+let saved = 0; try { saved = Number(localStorage.getItem('grade')); } catch (e) {}
+const G = qg in GRADES ? qg : (saved in GRADES ? saved : 5);
+try { localStorage.setItem('grade', G); } catch (e) {}
 const GRADE = GRADES[G];
 
 /* ---------------- 아래는 화면을 그리는 코드 ---------------- */
@@ -829,13 +859,14 @@ function gameRow(g) {
   const c = document.getElementById('promo-contact'); if (c && !CHOMAKLE.form) c.removeAttribute('target');
 }
 
+const nReader = GRADE.units.reduce((n, u) => n + (u.reader || []).length, 0);
 const VIEWS = [
-  ['units',  '단원별 보기'],
-  ['apps',   '웹 앱 · 복습 활동'],
-  ['expr',   '주요표현 모아 보기'],
-  ['sheets', '워크시트 모아 보기'],
-  ...(AI.length ? [['ai', 'AI 프롬프트 모아 보기']] : []),
-  ...(GRADE.units.some((u) => u.reader && u.reader.length) ? [['reader', '몰입형 리더 · 리딩 프로그레스']] : []),
+  ['units',  '📚 단원별 보기', GRADE.units.filter(hasAny).length],
+  ['apps',   '🧩 웹 앱 · 복습 게임', GRADE.units.filter((u) => u.app).length + GRADE.reviews.length],
+  ['expr',   '💬 주요표현', GRADE.units.reduce((n, u) => n + (u.expr || []).length, 0)],
+  ['sheets', '📄 워크시트', GRADE.units.reduce((n, u) => n + u.sheets.length, 0)],
+  ...(AI.length ? [['ai', '🤖 AI 프롬프트', AI.reduce((n, a) => n + a.prompts.length + (a.padlet ? a.padlet.prompts.length : 0), 0)]] : []),
+  ...(nReader ? [['reader', '🔊 몰입형 리더', nReader]] : []),
 ];
 const qv = new URLSearchParams(location.search).get('v');
 const V = VIEWS.some(([k]) => k === qv) ? qv : 'units';
@@ -856,8 +887,8 @@ document.querySelectorAll('.grades a').forEach((a) => {
   a.setAttribute('aria-selected', String(a.dataset.g == G));
   a.href = link(a.dataset.g, V);
 });
-document.getElementById('views').innerHTML = VIEWS.map(([k, label]) =>
-  `<a href="${link(G, k)}"${k === V ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+document.getElementById('views').innerHTML = VIEWS.map(([k, label, n]) =>
+  `<a href="${link(G, k)}"${k === V ? ' aria-current="page"' : ''}>${label}${n ? `<small>${n}</small>` : ''}</a>`).join('');
 
 const main = document.getElementById('main');
 const nav = document.querySelector('nav');
@@ -867,7 +898,8 @@ const reviewSec = GRADE.reviews.length
   ? `<h2 id="review">복습 활동</h2><div class="games">${GRADE.reviews.map(gameRow).join('')}</div>` : '';
 
 if (V === 'units') {
-  main.innerHTML = `<div class="grid" id="units">${shown.map(unitCard).join('')}</div>${reviewSec}`;
+  const terms = [['1학기', shown.filter((u) => u.no <= 6 && !u.key)], ['2학기', shown.filter((u) => u.no > 6 || u.key)]].filter(([, l]) => l.length);
+  main.innerHTML = terms.map(([t, l]) => `<h2 class="term">${t}<small>${l.map(unitLabel).join(' · ')}</small></h2><div class="grid">${l.map(unitCard).join('')}</div>`).join('') + reviewSec;
   // 대표 표현 상자 높이를 가장 긴 것에 맞춰, 카드마다 버튼 위치를 같게 해요
   const even = () => {
     const ls = [...main.querySelectorAll('.line')];
@@ -923,7 +955,7 @@ if (V === 'reader') {
   const units = GRADE.units.filter((u) => u.reader && u.reader.length);
   main.innerHTML = `<div class="rd-guide">
       <h3>몰입형 리더 · 리딩 프로그레스로 읽기 연습하기</h3>
-      <p>아래 워드 파일에는 단원의 <b>주요단어·주요표현</b>과 <b>Let's Read 본문</b>이 들어 있어요. 내려받아 바로 쓰는 활동지가 아니라, 마이크로소프트 도구에 올려서 쓰는 <b>읽기 연습용 글</b>이에요.</p>
+      <p>아래 워드 파일에는 단원의 <b>주요단어·주요표현</b>이 들어 있어요. 내려받아 바로 쓰는 활동지가 아니라, 마이크로소프트 도구에 올려서 쓰는 <b>읽기 연습용 글</b>이에요.</p>
       <div class="rd-cols">
         <section><h4>몰입형 리더 <small>수업 중 다 같이</small></h4>
           <ol><li>파일을 원드라이브에 올려 <b>Word 웹</b>에서 열어요.</li><li><b>보기 → 몰입형 리더</b>를 눌러요.</li><li>학생들이 AI 음성을 듣고 따라 읽어요.</li></ol></section>
@@ -933,10 +965,10 @@ if (V === 'reader') {
       <h4>수업에서 이렇게 썼어요 <small>몰입형 리더 활동 순서</small></h4>
       <ol class="rd-steps"><li>AI가 읽어 주는 음성을 그대로 3번 듣기</li><li>모르는 단어를 눌러 뜻과 그림 확인하기</li><li>한 문장씩 따라 읽기</li><li>AI 음성 속도에 맞춰 함께 읽기</li><li><b>읽기 연습</b>을 켜고 AI가 재는 정확도 확인하기</li></ol>
     </div>
-    <table class="rd-table"><thead><tr><th scope="col">단원</th><th scope="col">주요단어·주요표현</th><th scope="col">Let's Read 본문</th></tr></thead>
+    <table class="rd-table"><thead><tr><th scope="col">단원</th><th scope="col">주요표현</th><th scope="col">주요단어·주요표현 글</th></tr></thead>
     <tbody>${units.map((u) => {
       const f = (k) => { const r = u.reader.find((x) => x.name.includes(k)); return r ? `<a class="mini k-expr" href="${esc(sheetHref(r))}" download="${esc(r.file.split('/').pop())}"><span aria-hidden="true">📄</span><span class="nm">워드 파일</span><small>내려받기</small></a>` : '<span class="noapp">–</span>'; };
-      return `<tr id="r${u.no}"><th scope="row"><span class="chip">${esc(unitLabel(u))}</span><b>${esc(u.title)}</b></th><td data-label="주요단어·주요표현">${f('주요')}</td><td data-label="Let's Read 본문">${f('Read')}</td></tr>`;
+      return `<tr id="r${u.no}"><th scope="row"><span class="chip">${esc(unitLabel(u))}</span><b>${esc(u.title)}</b></th><td data-label="주요표현" class="rd-ex">${(u.expr || []).map(([q, a]) => `<span>${esc(q)} — ${esc(a)}</span>`).join('')}</td><td data-label="주요단어·주요표현 글">${f('주요')}</td></tr>`;
     }).join('')}</tbody></table>`;
 }
 
@@ -997,6 +1029,69 @@ if (V === 'sheets') {
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback);
       else fallback();
     }
+  });
+}
+
+/* ---------------- 전 학년 자료 찾기 ----------------
+   단원 제목 · 의사소통 기능 · 영어 표현 · 워크시트 이름 · 복습 게임을 한 번에 찾아요.
+   SYN: 한글/영어로 다르게 불러도 같이 찾게 묶어 둔 말 */
+{
+  const SYN = [['서베이', 'survey', '조사'], ['인포메이션갭', 'informationgap', '정보차'], ['빙고', 'bingo'],
+    ['보드게임', 'boardgame', '복습'], ['공유하기', '쓰고공유', 'share'], ['ai프롬프트', '프롬프트', '캔바', '제미나이'], ['웹앱', 'app']];
+  const CHIPS = ['서베이', '인포메이션 갭', '빙고', '공유하기', '보드게임', 'AI 프롬프트'];
+  const norm = (t) => String(t || '').toLowerCase().replace(/[\s·\-~?!.,'’()]/g, '');
+  const items = [];
+  Object.entries(GRADES).forEach(([g, gr]) => {
+    const where = (u) => `${g}학년 ${unitLabel(u)}`;
+    const unitUrl = (u) => `${link(g, 'units')}#u${unitKey(u)}`;
+    const ais = (window.AI_PROMPTS || {})[g] || [];
+    gr.units.filter(hasAny).forEach((u) => {
+      const ai = !u.key && ais.find((a) => a.unit === u.no);
+      items.push({ g, tag: 'unit', label: '단원', title: u.title || unitLabel(u), sub: `${where(u)} · ${u.func || ''}`,
+        text: [u.title, u.func, ...(u.expr || []).flat(), u.app ? '웹앱 app' : '', /board-game/.test(u.app || '') ? '보드게임' : ''].join(' '),
+        go: unitUrl(u), goLabel: '단원 보기 →' });
+      u.sheets.forEach((sh) => items.push({ g, tag: sh.kind, label: '워크시트', title: sh.name,
+        sub: `${where(u)} · ${u.title} · ${KIND[sh.kind] || ''} · ${fileType(sh.file)}`, text: [sh.name, KIND[sh.kind], u.title, sh.kind === 'share' ? '공유하기' : ''].join(' '),
+        go: sheetHref(sh), dl: sh.file.split('/').pop(), goLabel: '내려받기' }));
+      if (ai) items.push({ g, tag: 'ai', label: 'AI 프롬프트', title: `${ai.tool} 활용 수업 · 프롬프트 ${ai.prompts.length + (ai.padlet ? ai.padlet.prompts.length : 0)}개`,
+        sub: `${where(u)} · ${ai.activity}`, text: ['프롬프트 ai', ai.tool, ai.activity, u.title].join(' '), go: `${link(g, 'ai')}#ai${ai.unit}`, goLabel: '프롬프트 보기 →' });
+    });
+    gr.reviews.forEach((r) => items.push({ g, tag: 'app', label: '복습 게임', title: r.name, sub: `${g}학년 · ${r.desc}`,
+      text: [r.name, r.desc, '보드게임 복습'].join(' '), go: r.url, ext: true, goLabel: '열기 ↗' }));
+  });
+  items.forEach((it) => { it.n = norm(`${it.text} ${it.title} ${it.g}학년`); });
+  const expand = (q) => { const n = norm(q); const grp = SYN.find((s) => s.some((w) => n === w || (n.length > 1 && w.startsWith(n)))); return grp || [n]; };
+
+  const input = document.getElementById('q'), found = document.getElementById('found'), clear = document.getElementById('q-clear');
+  const chips = document.getElementById('q-chips');
+  chips.innerHTML = CHIPS.map((c) => `<button type="button" aria-pressed="false">${c}</button>`).join('');
+  const run = () => {
+    const q = input.value.trim();
+    clear.hidden = !q;
+    chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(norm(b.textContent) === norm(q))));
+    if (!q) { found.hidden = true; found.innerHTML = ''; return; }
+    // 띄어 쓴 말은 모두 들어 있어야 찾아요 (각 말은 비슷한 말도 같이 봐요)
+    const words = q.split(/\s+/).filter(Boolean);
+    const terms = (CHIPS.some((c) => norm(c) === norm(q)) ? [q] : words).map(expand);
+    const hits = items.filter((it) => terms.every((alts) => alts.some((w) => it.n.includes(w))));
+    const byG = Object.keys(GRADES).map((g) => [g, hits.filter((h) => h.g === g)]).filter(([, l]) => l.length)
+      .sort(([a], [b]) => (b === String(G)) - (a === String(G)));
+    found.hidden = false;
+    found.innerHTML = hits.length
+      ? `<h4>${hits.length}개 찾았어요</h4>` + byG.map(([g, l]) => `<h4>${g}학년 · ${GRADES[g].book}</h4>${l.map((h) =>
+          `<div class="hit"><span class="tg k-${h.tag}">${esc(h.label)}</span><span class="t">${esc(h.title)}<small>${esc(h.sub)}</small></span>
+           <a class="go" href="${esc(h.go)}"${h.dl ? ` download="${esc(h.dl)}"` : ''}${h.ext ? ' target="_blank" rel="noopener"' : ''}>${h.goLabel}</a></div>`).join('')}`).join('')
+      : `<p class="none">‘${esc(q)}’에 맞는 자료가 없어요. 단원 제목이나 영어 표현 한 단어로 찾아 보세요.</p>`;
+  };
+  input.addEventListener('input', run);
+  clear.onclick = () => { input.value = ''; run(); input.focus(); };
+  chips.onclick = (e) => { const b = e.target.closest('button'); if (!b) return;
+    input.value = b.getAttribute('aria-pressed') === 'true' ? '' : b.textContent; run(); };
+  // 같은 학년 단원으로 가는 링크는 페이지를 다시 그리지 않고 그 카드로 이동해요
+  found.addEventListener('click', (e) => {
+    const a = e.target.closest('a.go'); if (!a || a.hasAttribute('download') || a.target) return;
+    const u = new URL(a.href, location.href);
+    if (u.search === location.search && u.hash) { e.preventDefault(); const el = document.querySelector(u.hash); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
 }
 </script>

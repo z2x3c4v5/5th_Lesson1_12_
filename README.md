@@ -8,3 +8,8 @@
 
 ## AI 프롬프트 자료 고치기
 - 원본은 `notes/prompts_6.json`이에요. 고친 뒤 `python3 tools/build_prompts.py`를 실행하면 웹페이지가 읽는 `data/prompts.js`가 다시 만들어져요.
+
+## 몰입형 리더 글
+
+- `reader` 목록에는 **주요단어·주요표현** 워드 파일만 넣어요.
+- 교과서 Let's Read 본문을 옮긴 파일은 출판사 저작권 때문에 저장소에 올리지 않아요.
