@@ -25,7 +25,17 @@ window.AI_PROMPTS = {
     "https://whenisearthday.my.canva.site/c4mzbcpwjr1htgh3",
     "https://whenisearthday.my.canva.site/c4mzqfk4csce35fh"
    ],
-   "post": "https://indischool.com/boards/libForeign/37561248"
+   "post": "https://indischool.com/boards/libForeign/37561248",
+   "padlet": {
+    "section": "Lesson1. What Grade Are You In? (5-6/8)",
+    "example": "",
+    "exampleScreen": "",
+    "prompts": [
+     "초등학교 6학년 생활을 하면서 내가 꼭 이루고 싶고 달성하고 싶은 목표 20가지(영어공부 포함)를 간단한 설명과 함께 표로 생성해줘",
+     "위 표중에서 7번, 13번, 15번 내용만 뽑아서 다시 표로 생성해줘., 표 안의 내용은 비영어권의 수준이 낮은 초등학생들이 이해할 수 있는 수준의 단어와 문장으로 해주고 I will 로 시작하는 문장으로 생성해줘~!",
+     "표 안의 내용을 들어볼 수 있는 기능을 구글번역 기능을 활용해서 생성해줘. 그리고 각 단어를 클릭하면 그 단어를 듣고 단어의 뜻도 알 수 있는 기능도 생성해주고!!!"
+    ]
+   }
   },
   {
    "unit": 2,
@@ -49,7 +59,16 @@ window.AI_PROMPTS = {
     "기본 1개 단어를 고르되, 희망자는 2~3개 단어를 조합해 더 풍성한 문장을 만들 수 있게 함"
    ],
    "results": [],
-   "post": "https://indischool.com/boards/libForeign/37568433"
+   "post": "https://indischool.com/boards/libForeign/37568433",
+   "padlet": {
+    "section": "Lesson2. What Season Do You Like? (5-6/8)",
+    "example": "가을, 14번 단어",
+    "exampleScreen": "https://whenisearthday.my.canva.site/20-walk-https-translate-google-com-sl-en-tl-ko-text-walk-op-tran",
+    "prompts": [
+     "(예 :가을을 선택했다면), 가을에 관한 시를 쓰려고 해. 봄을 잘 표현할 수 있는 리듬감이 있는 동작단어 20가지를 비영어권의 수준이 낮은 영어수준이 낮은 학생이 이해할 수 있는 영어단어와 한글 뜻을 표로생성해줘. 그리고 구글 번역기능을 활용해서 영어단어를 들어볼 수 있는 기능도 추가해줘.",
+     "14번 단어를 이용해서 I can~으로 시작하는 문장 5개를 비영어권의 수준이 낮은 학생이 이해할 수 있는 영어단어와 문장길이로 한글 번역과 함께 표로 생성해줘."
+    ]
+   }
   },
   {
    "unit": 3,
@@ -72,7 +91,18 @@ window.AI_PROMPTS = {
    ],
    "tips": [],
    "results": [],
-   "post": "https://indischool.com/boards/libForeign/37573084"
+   "post": "https://indischool.com/boards/libForeign/37573084",
+   "padlet": {
+    "section": "Lesson3. When Is Your Birthday? (5-6/8)",
+    "example": "세계 해양의 날",
+    "exampleScreen": "",
+    "prompts": [
+     "전 세계의 환경 관련 기념일 20가지를 간단한 설명과 함께 표로 생성해줘.",
+     "위 표 중에서 세계 해양의 날(예시)에 대한 설명만 다시 표로 생성해줘. 표 안의 내용은 영어로 생성해주고 설명은 이 날에 우리가 할 수 있는 활동 3가지만 생성해줘.",
+     "표 안의 영어 문장들이 너무 어려워. 비영어권의 영어 수준이 낮은 초등학생이 이해할 수 있는 단어와 문장 길이로 수정해주고 Let's~ 로 시작하는 문장으로 다시 생성해줘., 그리고 한글 번역도 추가해줘.",
+     "표 안의 영어문장들을 들어볼 수 있는 기능을 구글번역 기능을 활용해서 생성해줘. 그리고 각 단어를 클릭했을 때 단어의 뜻과 들을 수 있는 기능이 팝업으로 나올 수 있는 기능도 생성해줘,"
+    ]
+   }
   },
   {
    "unit": 5,
@@ -108,7 +138,8 @@ window.AI_PROMPTS = {
     "https://whenisearthday.my.canva.site/cbd9bjge6rnnhyy4",
     "https://whenisearthday.my.canva.site/cbd94bs61dkvqk85"
    ],
-   "post": "https://indischool.com/boards/libForeign/37584452"
+   "post": "https://indischool.com/boards/libForeign/37584452",
+   "padlet": null
   },
   {
    "unit": 6,
@@ -141,7 +172,18 @@ window.AI_PROMPTS = {
     "https://whenisearthday.my.canva.site/cdnbva87qzjcf9g1",
     "https://whenisearthday.my.canva.site/cdnca390xm1eedjs"
    ],
-   "post": "https://indischool.com/boards/libForeign/37591230"
+   "post": "https://indischool.com/boards/libForeign/37591230",
+   "padlet": {
+    "section": "Lesson6. He Has Blue Eyes. (7-8/8)",
+    "example": "",
+    "exampleScreen": "",
+    "prompts": [
+     "우리나라 요즘 유명인 30명(남 15명, 여15명)을 표로 소개해줘. 표 안에는 그 사람이 하는 일과 사람마다 눈/머리(색깔,길이), 입고쓴것(옷,모자,안경,장신구)를 써줘. 운동선수,연예인, 방송인, 과학자 등 여러 분야에서 골고루 뽑아줘.",
+     "위 표중에서 임영웅(예시)에 대한 내용만 다시 표로 생성해줘. 표 안의 문장들은 영어로 번역해주고 생김새 관련 부분은 He has~ 나 He's wearing~으로 시작하는 문장으로 생성해줘",
+     "표 안의 영어단어가 너무 어려워. 비영어권의 영어 수준이 낮은 초등학생들이 이해할 수 있는 단어로 해주고 문장의 시작은 그대로 유지하도록 해. 그리고 한글번역도 추가해줘.",
+     "표 안의 영어문장들을 들어볼 수 있는 기능을 웹음성 기능을 추가해서 생성해줘. 그리고 영어문장의 각 단어를 클릭하면 단어의 한글뜻도 나오고 들어볼 수 있는 기능도 추가해줘."
+    ]
+   }
   },
   {
    "unit": 7,
@@ -170,7 +212,8 @@ window.AI_PROMPTS = {
     "Can you come to ~?, You can ~, It's on ~ 같은 짧은 문장 틀로 부담이 적음"
    ],
    "results": [],
-   "post": "https://indischool.com/boards/libForeign/37605220"
+   "post": "https://indischool.com/boards/libForeign/37605220",
+   "padlet": null
   },
   {
    "unit": 8,
@@ -198,7 +241,9 @@ window.AI_PROMPTS = {
     "쓰기 6문장, 발표 3문장으로 나눠 부담을 줄임"
    ],
    "results": [],
-   "post": "https://indischool.com/boards/libForeign/37612395"
+   "post": "https://indischool.com/boards/libForeign/37612395",
+   "padlet": null
   }
  ]
 };
+window.AI_PADLET = "https://padlet.com/fglucky35/2026-park-s-creative-english-strategies-nzbp7bto5zqr5vsk";

@@ -16,6 +16,17 @@ def flow_steps(f):
     parts = [p.strip() for p in re.split(r'\s*→\s*(?=(?:\d단계|\[))', f or '') if p.strip()]
     return [re.sub(r'^\d단계\s*', '', p) for p in parts]
 
+def padlet_of(u):
+    p = u.get('padlet') or {}
+    if not p.get('prompts'):
+        return None
+    return {
+        'section': p.get('section', ''),
+        'example': p.get('example', ''),
+        'exampleScreen': p.get('example_screen', ''),
+        'prompts': p['prompts'],
+    }
+
 out = []
 for u in d['units']:
     if not u.get('prompts'):
@@ -31,9 +42,11 @@ for u in d['units']:
         'tips': [t.strip() for t in (u.get('tips') or '').split(' / ') if t.strip()],
         'results': u.get('student_results', []),
         'post': u.get('indischool_url', ''),
+        'padlet': padlet_of(u),
     })
 
 js = ('/* 자동 생성: tools/build_prompts.py (원본 notes/prompts_6.json) — 직접 고치지 마세요 */\n'
-      'window.AI_PROMPTS = ' + json.dumps({6: out}, ensure_ascii=False, indent=1) + ';\n')
+      'window.AI_PROMPTS = ' + json.dumps({6: out}, ensure_ascii=False, indent=1) + ';\n'
+      'window.AI_PADLET = ' + json.dumps(d.get('sources', {}).get('padlet', ''), ensure_ascii=False) + ';\n')
 (root / 'data/prompts.js').write_text(js, encoding='utf-8')
 print('units:', [u['unit'] for u in out])
