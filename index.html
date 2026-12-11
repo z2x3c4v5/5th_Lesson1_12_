@@ -83,11 +83,6 @@
   .missing { margin: 0; font-size: .85rem; color: #a3a9bb; }
 
   /* 보기 바꾸기 (단원별 · 웹 앱 · 주요표현 · 워크시트) */
-  .views { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 18px 0 0; }
-  .views a { padding: 7px 16px; border-radius: 12px; border: 2px solid var(--line); background: var(--card);
-             color: var(--ink); text-decoration: none; font-weight: 800; font-size: .95rem; }
-  .views a:hover { border-color: var(--accent); }
-  .views a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 
   /* 주요표현 모아 보기 */
   .tools { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin: 0 0 14px; }
@@ -228,38 +223,47 @@
   h2 .count { font-family: "Noto Sans KR", sans-serif; font-size: .95rem; color: var(--muted); font-weight: 700; }
 
   /* ① 첫 화면 */
-  header.hero { padding: 44px 20px 4px; }
+  header.hero { padding: 36px 20px 0; }
   header.hero h1 { font-size: 2.7rem; }
   .stats { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; }
-  .stats li { min-width: 112px; padding: 10px 16px; border-radius: 16px; background: var(--card); border: 2px solid var(--line); }
-  .stats b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.8rem; line-height: 1.1; color: var(--accent); }
+  .stats li { display: flex; align-items: baseline; gap: 6px; padding: 6px 14px; border-radius: 999px; background: var(--card); border: 2px solid var(--line); }
+  .stats b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; line-height: 1.1; color: var(--accent); }
   .stats span { font-size: .85rem; font-weight: 700; color: var(--muted); }
-  .books { margin: 26px auto 0; max-width: 600px; }
-  .ask { margin: 0 0 10px; font-weight: 800; }
-  .bookrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .book { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; border-radius: 16px;
-          background: var(--card); border: 2px solid var(--line); }
-  .bname { font-weight: 800; }
-  .book .grades { display: flex; gap: 6px; margin: 0; padding: 0; border: 0; background: none; }
-  .book .grades a { padding: 7px 18px; border-radius: 999px; border: 2px solid var(--line); font-family: var(--display); font-size: 1.15rem;
-                    color: var(--ink); text-decoration: none; }
-  .book .grades a:hover { border-color: var(--accent); }
-  .book .grades a[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .now { margin: 18px 0 0; font-weight: 800; color: var(--muted); }
-  .now + .ask { margin: 22px 0 0; }
-  .step { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%;
-          background: var(--accent); color: #fff; font-size: .85rem; vertical-align: 1px; }
-  .views a small { margin-left: 5px; font-size: .78rem; opacity: .7; }
-  .find { max-width: 760px; margin: 26px auto 0; text-align: left; }
-  .find-ask { text-align: center; font-weight: 700; color: var(--muted); }
-  .find-box { display: flex; align-items: center; gap: 8px; padding: 0 8px 0 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--card); }
-  .find-box:focus-within { border-color: var(--accent); }
+  /* 교과서·학년 + 찾기 + 보기 탭을 한 판에 */
+  .panel { max-width: 1120px; margin: 26px auto 0; padding: 0 20px; box-sizing: border-box; }
+  .prow { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start;
+          background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 14px; }
+  .pick { display: flex; gap: 8px; }
+  .pbook { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border-radius: 14px; background: var(--bg); }
+  .bname { font-weight: 800; font-size: .95rem; line-height: 1.15; white-space: nowrap; }
+  .bname small { display: block; font-size: .75rem; font-weight: 600; color: var(--muted); }
+  .pbook .grades { display: flex; gap: 4px; margin: 0; padding: 0; border: 0; background: none; }
+  .pbook .grades a { padding: 8px 14px; border-radius: 10px; font-family: var(--display); font-size: 1.1rem; color: var(--ink);
+                     text-decoration: none; background: var(--card); border: 2px solid var(--line); white-space: nowrap; }
+  .pbook .grades a:hover { border-color: var(--accent); }
+  .pbook .grades a[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .find { min-width: 0; }
+  .find-box { display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 8px 0 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--card); color: var(--muted); }
+  .find-box:focus-within { border-color: var(--accent); color: var(--accent); }
   .find-box input::-webkit-search-cancel-button { display: none; }
-  .find-box input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: inherit; padding: 12px 0; }
-  .find-box button { font: inherit; font-size: .85rem; font-weight: 700; border: 0; background: var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
-  .find-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
-  .find-chips button { font: inherit; font-size: .85rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); cursor: pointer; color: var(--ink); }
-  .find-chips button:hover, .find-chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-dark); }
+  .find-box input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: inherit; color: var(--ink); }
+  .find-box button { font: inherit; font-size: .82rem; font-weight: 700; border: 0; background: var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; color: var(--ink); }
+  .find-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; font-size: .85rem; }
+  .find-chips > span:first-child { color: var(--muted); font-weight: 700; }
+  #q-chips { display: contents; }
+  .find-chips button { font: inherit; font-weight: 700; padding: 0; border: 0; background: none; cursor: pointer; color: var(--accent-dark);
+                       text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .find-chips button:hover, .find-chips button[aria-pressed="true"] { text-decoration-color: currentColor; }
+  .views { display: flex; gap: 2px; margin: 18px 0 0; border-bottom: 2px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+  .views a { flex: none; padding: 10px 14px; margin-bottom: -2px; border-bottom: 3px solid transparent; color: var(--muted);
+             text-decoration: none; font-weight: 800; font-size: .98rem; }
+  .views a:hover { color: var(--ink); }
+  .views a[aria-current="page"] { color: var(--accent-dark); border-bottom-color: var(--accent); }
+  .views a small { margin-left: 4px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+  @media (max-width: 900px) {
+    .prow { grid-template-columns: 1fr; }
+    .pick { flex-wrap: wrap; } .pbook { flex: 1 1 260px; justify-content: space-between; }
+  }
   .found { margin-top: 14px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 6px 16px 12px; max-height: 60vh; overflow: auto; }
   .found h4 { margin: 12px 0 4px; font-size: .9rem; color: var(--muted); }
   .found .none { margin: 12px 0 4px; color: var(--muted); }
@@ -392,25 +396,24 @@
   <h1>단원별 웹 앱부터 워크시트까지<br><em>초등 영어 수업 자료 모음</em></h1>
   <p class="sub">단원 웹 앱 · 주요표현 · 워크시트 · AI 활용 수업 프롬프트 · 복습 게임을 단원별로 모았어요. 회원가입 없이 바로 쓸 수 있어요.</p>
   <ul class="stats" id="stats" aria-label="자료 수"></ul>
-  <div class="books" aria-label="교과서 고르기">
-    <p class="ask"><span class="step">1</span>우리 반 교과서와 학년을 골라 주세요</p>
-    <div class="bookrow">
-      <div class="book"><span class="bname">YBM(최희경)</span><span class="grades"><a href="?g=3" data-g="3">3학년</a><a href="?g=4" data-g="4">4학년</a></span></div>
-      <div class="book"><span class="bname">천재교육(함순애)</span><span class="grades"><a href="?g=5" data-g="5">5학년</a><a href="?g=6" data-g="6">6학년</a></span></div>
+</header>
+
+<section class="panel" aria-label="자료 고르기">
+  <div class="prow">
+    <div class="pick" aria-label="교과서와 학년 고르기">
+      <div class="pbook"><span class="bname">YBM<small>최희경</small></span><span class="grades"><a href="?g=3" data-g="3">3학년</a><a href="?g=4" data-g="4">4학년</a></span></div>
+      <div class="pbook"><span class="bname">천재교육<small>함순애</small></span><span class="grades"><a href="?g=5" data-g="5">5학년</a><a href="?g=6" data-g="6">6학년</a></span></div>
+    </div>
+    <div class="find" role="search">
+      <div class="find-box"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="전 학년 자료 찾기 (단원·표현·활동)" autocomplete="off" aria-label="전 학년 자료 찾기">
+        <button type="button" id="q-clear" hidden>지우기</button></div>
+      <div class="find-chips"><span>자주 찾는 활동</span><span id="q-chips"></span></div>
     </div>
   </div>
-  <p class="now" id="badge"></p>
-  <p class="ask"><span class="step">2</span>어떻게 볼지 골라 주세요</p>
+  <div class="found" id="found" aria-live="polite" hidden></div>
   <div class="views" id="views" aria-label="보기 바꾸기"></div>
-  <div class="find" role="search">
-    <p class="ask find-ask">찾는 자료가 있으면 <b>전 학년</b>에서 바로 찾아요</p>
-    <div class="find-box"><span aria-hidden="true">🔍</span>
-      <input id="q" type="search" placeholder="단원 제목 · 영어 표현 · 활동 이름 (예: Whose, 서베이, 빙고)" autocomplete="off" aria-label="자료 찾기">
-      <button type="button" id="q-clear" hidden>지우기</button></div>
-    <div class="find-chips" id="q-chips"></div>
-    <div class="found" id="found" aria-live="polite" hidden></div>
-  </div>
-</header>
+</section>
 
 <nav aria-label="단원 바로가기"><div class="inner" id="nav"></div></nav>
 
@@ -861,18 +864,17 @@ function gameRow(g) {
 
 const nReader = GRADE.units.reduce((n, u) => n + (u.reader || []).length, 0);
 const VIEWS = [
-  ['units',  '📚 단원별 보기', GRADE.units.filter(hasAny).length],
-  ['apps',   '🧩 웹 앱 · 복습 게임', GRADE.units.filter((u) => u.app).length + GRADE.reviews.length],
-  ['expr',   '💬 주요표현', GRADE.units.reduce((n, u) => n + (u.expr || []).length, 0)],
-  ['sheets', '📄 워크시트 · PPT', GRADE.units.reduce((n, u) => n + u.sheets.length, 0)],
-  ...(AI.length ? [['ai', '🤖 AI 프롬프트', AI.reduce((n, a) => n + a.prompts.length + (a.padlet ? a.padlet.prompts.length : 0), 0)]] : []),
-  ...(nReader ? [['reader', '🔊 몰입형 리더', nReader]] : []),
+  ['units',  '단원별 보기', GRADE.units.filter(hasAny).length],
+  ['apps',   '웹 앱 · 복습 게임', GRADE.units.filter((u) => u.app).length + GRADE.reviews.length],
+  ['expr',   '주요표현', GRADE.units.reduce((n, u) => n + (u.expr || []).length, 0)],
+  ['sheets', '워크시트 · PPT', GRADE.units.reduce((n, u) => n + u.sheets.length, 0)],
+  ...(AI.length ? [['ai', 'AI 프롬프트', AI.reduce((n, a) => n + a.prompts.length + (a.padlet ? a.padlet.prompts.length : 0), 0)]] : []),
+  ...(nReader ? [['reader', '몰입형 리더', nReader]] : []),
 ];
 const qv = new URLSearchParams(location.search).get('v');
 const V = VIEWS.some(([k]) => k === qv) ? qv : 'units';
 const link = (g, v) => `?g=${g}` + (v === 'units' ? '' : `&v=${v}`);
 
-document.getElementById('badge').innerHTML = `지금 보는 자료: <b>${esc(GRADE.book)} ${G}학년</b>`;
 {
   const all = Object.values(GRADES);
   const nApps = all.reduce((n, g) => n + g.units.filter((u) => u.app).length, 0);
