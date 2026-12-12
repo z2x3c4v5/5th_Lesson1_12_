@@ -376,99 +376,18 @@
     .grid, .games { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pic img { transition: none; } }
-  /* ---------- 수업 바로 시작 모드 (전자칠판용 큰 화면) ---------- */
-  .unit { position: relative; }
-  .btn-class { position: absolute; top: 12px; right: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
-               min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; cursor: pointer;
-               background: rgba(31,36,51,.82); color: #fff; font: 800 .92rem/1 "Noto Sans KR", sans-serif;
-               box-shadow: 0 4px 14px rgba(20,25,50,.25); }
-  .btn-class:hover, .btn-class:focus-visible { background: var(--accent); outline: 3px solid #fff; outline-offset: -3px; }
-  .cls { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: var(--bg); }
-  .cls[hidden] { display: none; }
-  body.cls-open { overflow: hidden; }
-  .cls-top { display: flex; align-items: center; gap: 14px; padding: 12px 20px; background: #1F2D5A; color: #fff; flex-wrap: wrap; }
-  .cls-top .who { display: flex; align-items: baseline; gap: 12px; min-width: 0; flex: 1 1 260px; }
-  .cls-top .who span { flex: none; padding: 4px 12px; border-radius: 999px; background: #FFC107; color: #1F2D5A; font-weight: 800; font-size: .95rem; }
-  .cls-top .who b { font-family: var(--display); font-weight: 400; font-size: clamp(1.3rem, 2.4vw, 2rem); line-height: 1.2;
-                    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cls-steps { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .cls-steps button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px;
-                      border: 2px solid rgba(255,255,255,.35); background: transparent; color: #dfe5f7; cursor: pointer;
-                      font: 700 1rem/1 "Noto Sans KR", sans-serif; }
-  .cls-steps button i { font-style: normal; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
-                        background: rgba(255,255,255,.18); font-size: .85rem; }
-  .cls-steps button[aria-current="step"] { background: #fff; border-color: #fff; color: #1F2D5A; }
-  .cls-steps button[aria-current="step"] i { background: var(--accent); color: #fff; }
-  .cls-tools { display: flex; gap: 6px; }
-  .cls-tools button { width: 44px; height: 44px; border-radius: 12px; border: 2px solid rgba(255,255,255,.35); background: transparent;
-                      color: #fff; font-size: 1.15rem; cursor: pointer; }
-  .cls-steps button:hover, .cls-tools button:hover, .cls-steps button:focus-visible, .cls-tools button:focus-visible { border-color: #FFC107; outline: none; }
-  .cls-stage { flex: 1; overflow: auto; padding: clamp(18px, 3vw, 40px) clamp(16px, 4vw, 56px); }
-  .cls-stage > div { max-width: 1280px; margin: 0 auto; }
-  .cls-h { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 18px; font-family: var(--display); font-weight: 400;
-           font-size: clamp(1.4rem, 2.6vw, 2.2rem); color: var(--accent-dark); }
-  .cls-h small { font-family: "Noto Sans KR", sans-serif; font-size: 1rem; font-weight: 700; color: var(--muted); }
-  .cls-h .sp { margin-left: auto; display: flex; gap: 8px; }
-  .cls-h .sp button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 2px solid var(--line); background: #fff; cursor: pointer;
-                      font: 700 1rem/1 "Noto Sans KR", sans-serif; color: var(--ink); }
-  .cls-h .sp button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .cls-ex { display: grid; gap: clamp(12px, 2vw, 22px); }
-  .cls-ex .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.6vw, 18px); }
-  .cls-ex .pair > div { position: relative; display: flex; align-items: center; gap: 14px; min-height: clamp(90px, 14vh, 150px);
-                        padding: 14px clamp(16px, 2vw, 28px); border-radius: 22px; background: #fff; border: 3px solid var(--line); }
-  .cls-ex .q { border-color: #c9d3f4 !important; }
-  .cls-ex .a { background: #fff8e1 !important; border-color: #ffe08a !important; }
-  .cls-ex p { flex: 1; margin: 0; font-family: var(--display); font-size: clamp(1.7rem, 3.6vw, 3.4rem); line-height: 1.2; color: var(--ink);
-              transition: filter .2s, opacity .2s; }
-  .cls-ex .tag { position: absolute; top: -12px; left: 18px; padding: 1px 10px; border-radius: 999px; background: #fff;
-                 font-size: .85rem; font-weight: 800; color: var(--muted); }
-  .cls-ex .hide p { filter: blur(14px); opacity: .5; user-select: none; }
-  .cls-ex .hide { cursor: pointer; }
-  .cls-ex .say { flex: none; width: clamp(50px, 5vw, 64px); height: clamp(50px, 5vw, 64px); border-radius: 50%; border: 0; cursor: pointer;
-                 background: var(--accent); color: #fff; font-size: clamp(1.3rem, 2vw, 1.7rem); }
-  .cls-ex .say:hover, .cls-ex .say:focus-visible { background: var(--accent-dark); outline: 3px solid #FFC107; }
-  .cls-fn { margin: -6px 0 18px; font-size: 1.05rem; color: var(--muted); font-weight: 700; }
-  .cls-app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 40px); align-items: center; }
-  .cls-app .shot { aspect-ratio: 1; border-radius: 26px; overflow: hidden; background: var(--accent-soft); display: grid; place-items: center;
-                   font-family: var(--display); font-size: 6rem; color: var(--accent); max-height: 62vh; justify-self: center; width: 100%; max-width: 62vh; }
-  .cls-app .shot { position: relative; }
-  .cls-app .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cls-go { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: clamp(84px, 13vh, 130px); padding: 0 28px;
-            border-radius: 24px; background: var(--accent); color: #fff; text-decoration: none; font-family: var(--display);
-            font-size: clamp(1.8rem, 3.4vw, 3rem); box-shadow: 0 10px 30px rgba(47,74,184,.3); }
-  .cls-go:hover, .cls-go:focus-visible { background: var(--accent-dark); outline: 4px solid #FFC107; outline-offset: 3px; }
-  .cls-app .side { display: grid; gap: 14px; }
-  .cls-app .side .btn-ai { min-height: 64px; font-size: 1.1rem; }
-  .cls-note { margin: 0; color: var(--muted); font-size: 1rem; }
-  .cls-files { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-  .cls-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px 18px; align-items: start; }
-  .cls-groups .cls-files { grid-template-columns: 1fr; }
-  .cls-groups h4 { margin: 0 0 10px; font-size: 1.05rem; color: var(--muted); }
-  .cls-files a { display: flex; align-items: center; gap: 14px; min-height: 88px; padding: 14px 18px; border-radius: 18px; background: #fff;
-                 border: 3px solid var(--line); text-decoration: none; color: var(--ink); }
-  .cls-files a:hover, .cls-files a:focus-visible { border-color: var(--accent); outline: none; }
-  .cls-files a > span:first-child { font-size: 2rem; }
-  .cls-files b { flex: 1; font-size: 1.2rem; line-height: 1.3; }
-  .cls-files b small { display: block; margin-top: 2px; font-size: .85rem; color: var(--muted); font-weight: 700; }
-  .cls-files em { font-style: normal; font-weight: 800; color: var(--accent); white-space: nowrap; }
-  .cls-files .k-expr { border-left: 10px solid #1f78c8; } .cls-files .k-app { border-left: 10px solid #6b46c9; }
-  .cls-files .k-share { border-left: 10px solid #23875a; } .cls-files .k-ppt { border-left: 10px solid #d9822b; }
-  .cls-bot { display: flex; align-items: center; gap: 10px; padding: 12px 20px; background: #fff; border-top: 2px solid var(--line); }
-  .cls-bot button { min-height: 54px; padding: 0 22px; border-radius: 14px; border: 2px solid var(--line); background: #fff; cursor: pointer;
-                    font: 800 1.08rem/1 "Noto Sans KR", sans-serif; color: var(--ink); }
-  .cls-bot .next { margin-left: auto; background: var(--accent); border-color: var(--accent); color: #fff; }
-  .cls-bot button:hover:not(:disabled), .cls-bot button:focus-visible { border-color: var(--accent-dark); outline: none; }
-  .cls-bot .next:hover:not(:disabled) { background: var(--accent-dark); }
-  .cls-bot button:disabled { opacity: .35; cursor: default; }
-  .cls-bot .unitnav { font-size: .95rem; color: var(--muted); }
-  .cls-bot .hint { flex: 1; text-align: center; color: var(--muted); font-size: .9rem; }
-  @media (max-width: 760px) {
-    .cls-ex .pair, .cls-app { grid-template-columns: 1fr; }
-    .cls-top { gap: 10px; padding: 10px 14px; } .cls-top .who { flex: 1 1 0; flex-wrap: wrap; row-gap: 4px; }
-    .cls-steps { width: 100%; order: 3; } .cls-steps li { flex: 1; } .cls-steps button { width: 100%; justify-content: center; padding: 0 6px; }
-    .cls-bot .hint, .cls-bot .unitnav { display: none; }
-    .cls-bot { flex-wrap: wrap; } .cls-bot button { flex: 1; }
-  }
+  /* 단원 링크 복사 · 한꺼번에 받기 */
+  .chiprow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .linkcopy { font: inherit; font-size: .8rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+              border: 1.5px solid var(--line); background: #fff; color: var(--muted); white-space: nowrap; }
+  .linkcopy:hover, .linkcopy:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+  .linkcopy.ok { background: #23875a; border-color: #23875a; color: #fff; }
+  .zipbtn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 42px; padding: 0 12px;
+            border-radius: 12px; border: 2px dashed #b9c4ea; background: var(--accent-soft); color: var(--accent-dark); cursor: pointer;
+            font: inherit; font-size: .9rem; font-weight: 800; }
+  .zipbtn:hover, .zipbtn:focus-visible { border-style: solid; border-color: var(--accent); outline: none; }
+  .zipbtn[disabled] { opacity: .6; cursor: progress; }
+  .tools .zipbtn { width: auto; min-height: 0; padding: 7px 14px; border-radius: 10px; }
 </style>
 </head>
 <body>
@@ -924,14 +843,14 @@ function unitCard(u) {
   const order = { ppt: 0, expr: 1, app: 2, share: 3 };
   const sorted = [...u.sheets].sort((x, y) => (order[x.kind] ?? 9) - (order[y.kind] ?? 9));
   const group = (label, list) => list.length ? `<div class="wsl"><p class="label">${label}</p><ul class="sheets">${list.map(sheetItem).join('')}</ul></div>` : '';
-  const ws = group('수업용 PPT', sorted.filter((x) => x.kind === 'ppt')) + group('워크시트 내려받기', sorted.filter((x) => x.kind !== 'ppt'));
+  const zip = u.sheets.length > 1 ? `<button type="button" class="zipbtn" data-zip="${esc(unitKey(u))}"><span aria-hidden="true">📦</span>이 단원 자료 ${u.sheets.length}개 한꺼번에 받기</button>` : '';
+  const ws = group('수업용 PPT', sorted.filter((x) => x.kind === 'ppt')) + group('워크시트 내려받기', sorted.filter((x) => x.kind !== 'ppt')) + zip;
   return `<section class="unit" id="u${unitKey(u)}" aria-labelledby="t${unitKey(u)}">
-    <button type="button" class="btn-class" data-class="${esc(unitKey(u))}" aria-label="${esc(unitLabel(u))} 수업 시작 (큰 화면)"><span aria-hidden="true">▶</span>수업 시작</button>
     ${u.app
       ? `<a class="pic" href="${esc(u.app)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pic}</a>`
       : `<div class="pic" aria-hidden="true">${pic}</div>`}
     <div class="body">
-      <span class="chip">${esc(unitLabel(u))}</span>
+      <div class="chiprow"><span class="chip">${esc(unitLabel(u))}</span><button type="button" class="linkcopy" data-link="u${esc(unitKey(u))}" aria-label="${esc(unitLabel(u))} 링크 복사">🔗 링크 복사</button></div>
       <h3 id="t${unitKey(u)}">${esc(u.title || unitLabel(u))}</h3>
       ${line}
       <div class="acts">${app}${aiBtn(u)}${ws}${readerBox(u)}</div>
@@ -1081,6 +1000,7 @@ if (V === 'sheets') {
     <div class="tools">
       <button type="button" data-k="all" aria-pressed="true">전체 보기</button>
       ${cols.map(([k, label]) => `<button type="button" class="k-${k}" data-k="${k}" aria-pressed="false">${label}만</button>`).join('')}
+      <button type="button" class="zipbtn" data-zip="*"><span aria-hidden="true">📦</span><span class="zl">보이는 자료 ${all.length}개 한꺼번에 받기</span></button>
     </div>
     <table class="sheettable" id="sheettable" data-k="all">
       <thead><tr><th scope="col">단원</th>${cols.map(([k, label]) =>
@@ -1094,9 +1014,12 @@ if (V === 'sheets') {
       </tr>`).join('')}</tbody>
     </table>`;
   const table = document.getElementById('sheettable');
-  main.querySelectorAll('.tools button').forEach((b) => b.onclick = () => {
+  main.querySelectorAll('.tools [data-k]').forEach((b) => b.onclick = () => {
     const k = b.dataset.k;
-    main.querySelectorAll('.tools button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const zb = main.querySelector('.tools [data-zip]');
+    zb.dataset.zip = k === 'all' ? '*' : '*' + k;
+    zb.querySelector('.zl').textContent = `보이는 자료 ${k === 'all' ? all.length : count(k)}개 한꺼번에 받기`;
+    main.querySelectorAll('.tools [data-k]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     table.dataset.k = k;
     table.querySelectorAll('[class*="c-"]').forEach((c) => c.classList.toggle('off', k !== 'all' && !c.classList.contains('c-' + k)));
     // 고른 종류가 없는 단원 줄은 숨겨요
@@ -1192,133 +1115,80 @@ if (V === 'sheets') {
     if (u.search === location.search && u.hash) { e.preventDefault(); const el = document.querySelector(u.hash); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
 }
-/* ---------------- 수업 바로 시작 모드 ----------------
-   단원 카드의 '수업 시작'을 누르면 전자칠판에 띄우기 좋은 큰 화면으로
-   ① 주요표현 → ② 웹 앱 → ③ 워크시트 순서로 넘겨 가며 수업해요.
-   주소 끝에 #class-7 처럼 붙어서, 새로 고쳐도 그 단원 화면이 그대로 열려요.
-   키보드: ← → 단계 넘기기 · Esc 닫기 */
+/* ---------------- 링크 복사 · 한꺼번에 받기 ----------------
+   링크 복사: 동료 선생님께 그 단원 카드로 바로 가는 주소를 보내요.
+   한꺼번에 받기: 단원(또는 워크시트 보기에서 보이는 자료) 파일을 zip 하나로 묶어 받아요.
+   (압축 없이 묶기만 하는 zip이라 프로그램 없이 브라우저에서 만들어요) */
 {
-  const units = GRADE.units.filter(hasAny);
-  const byKey = (k) => units.find((u) => String(unitKey(u)) === String(k));
-  const box = document.createElement('div');
-  box.className = 'cls'; box.hidden = true; box.tabIndex = -1;
-  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '수업 모드');
-  document.body.appendChild(box);
-  const canSay = 'speechSynthesis' in window;
-  let cur = null, steps = [], at = 0, back = null;
-
-  const say = (t) => {
-    if (!canSay) return;
-    speechSynthesis.cancel();
-    const m = new SpeechSynthesisUtterance(t); m.lang = 'en-US'; m.rate = 0.85;
-    const v = speechSynthesis.getVoices().find((x) => /^en[-_]US/i.test(x.lang)); if (v) m.voice = v;
-    speechSynthesis.speak(m);
-  };
-  const fileTile = (s) => `<a class="k-${s.kind}" href="${esc(sheetHref(s))}" download="${esc(s.file.split('/').pop())}">
-      <span aria-hidden="true">${s.kind === 'ppt' ? '🖥️' : '📄'}</span><b>${esc(s.name)}<small>${KIND[s.kind] || '워크시트'} · ${fileType(s.file)} 파일</small></b><em>내려받기</em></a>`;
-
-  const STEP = {
-    expr: { label: '주요표현', html: (u) => `
-      <h2 class="cls-h">주요표현 <small>${u.expr.length}개 · 🔊 를 누르면 읽어 줘요</small>
-        <span class="sp"><button type="button" data-hide="q" aria-pressed="false">질문 가리기</button><button type="button" data-hide="a" aria-pressed="false">대답 가리기</button></span></h2>
-      ${u.func ? `<p class="cls-fn">${esc(u.func)}</p>` : ''}
-      <div class="cls-ex">${u.expr.map(([q, a]) => `<div class="pair">
-        <div class="q"><span class="tag">묻기</span><p lang="en">${esc(q)}</p>${canSay ? `<button type="button" class="say" data-say="${esc(q)}" aria-label="질문 듣기">🔊</button>` : ''}</div>
-        <div class="a"><span class="tag">답하기</span><p lang="en">${esc(a)}</p>${canSay ? `<button type="button" class="say" data-say="${esc(a)}" aria-label="대답 듣기">🔊</button>` : ''}</div>
-      </div>`).join('')}</div>` },
-    app: { label: '웹 앱', html: (u) => {
-      const sheets = ofKind(u, 'app');
-      return `<h2 class="cls-h">웹 앱 활동 <small>${u.app ? '버튼을 누르면 새 창으로 열려요' : 'AI 활용 수업'}</small></h2>
-      <div class="cls-app">
-        <div class="shot"><span aria-hidden="true">${esc(u.nav || u.no)}</span><img src="${unitImg(u)}" alt="" onerror="this.remove()"></div>
-        <div class="side">
-          ${u.app ? `<a class="cls-go" href="${esc(u.app)}" target="_blank" rel="noopener"><span aria-hidden="true">🧩</span>웹 앱 열기 ↗</a>` : ''}
-          ${aiBtn(u)}
-          ${sheets.length ? `<p class="cls-note">이 활동에 쓰는 워크시트</p><div class="cls-files">${sheets.map(fileTile).join('')}</div>` : ''}
-        </div>
-      </div>`; } },
-    sheets: { label: '워크시트', html: (u) => {
-      const order = [['ppt', '수업용 PPT'], ['expr', '주요표현 워크시트'], ['app', '웹 앱 활동 워크시트'], ['share', '쓰고 공유하기']];
-      const groups = order.map(([k, t]) => [t, ofKind(u, k)]).filter(([, l]) => l.length);
-      const rest = u.sheets.filter((x) => !order.some(([k]) => k === x.kind));
-      if (rest.length) groups.push(['기타 자료', rest]);
-      return `<h2 class="cls-h">워크시트 · 자료 <small>누르면 바로 내려받아요</small></h2>
-        <div class="cls-groups">${groups.map(([t, l]) => `<section><h4>${t}</h4><div class="cls-files">${l.map(fileTile).join('')}</div></section>`).join('')}</div>`; } },
-  };
-  const stepsOf = (u) => [
-    (u.expr && u.expr.length) && 'expr',
-    (u.app || aiOf(u)) && 'app',
-    u.sheets.length && 'sheets',
-  ].filter(Boolean);
-
-  const draw = () => {
-    const u = cur, k = steps[at];
-    const i = units.indexOf(u), pu = units[i - 1], nu = units[i + 1];
-    box.innerHTML = `
-      <div class="cls-top">
-        <div class="who"><span>${G}학년 ${esc(unitLabel(u))}</span><b>${esc(u.title || unitLabel(u))}</b></div>
-        <ol class="cls-steps">${steps.map((s, n) => `<li><button type="button" data-step="${n}"${n === at ? ' aria-current="step"' : ''}><i>${n + 1}</i>${STEP[s].label}</button></li>`).join('')}</ol>
-        <div class="cls-tools">${document.fullscreenEnabled ? '<button type="button" data-full aria-label="전체 화면">⛶</button>' : ''}<button type="button" data-close aria-label="수업 모드 닫기">✕</button></div>
-      </div>
-      <div class="cls-stage"><div>${STEP[k].html(u)}</div></div>
-      <div class="cls-bot">
-        <button type="button" data-go="-1"${at === 0 ? ' disabled' : ''}>◀ 이전</button>
-        <button type="button" class="unitnav" data-unit="${pu ? esc(unitKey(pu)) : ''}"${pu ? '' : ' disabled'}>${pu ? `‹ ${esc(unitLabel(pu))}` : '처음 단원'}</button>
-        <span class="hint">← → 키로 넘기고 Esc로 닫아요</span>
-        <button type="button" class="unitnav" data-unit="${nu ? esc(unitKey(nu)) : ''}"${nu ? '' : ' disabled'}>${nu ? `${esc(unitLabel(nu))} ›` : '마지막 단원'}</button>
-        <button type="button" class="next" data-go="1"${at === steps.length - 1 ? ' disabled' : ''}>${at < steps.length - 1 ? `다음: ${STEP[steps[at + 1]].label} ▶` : '마지막 단계'}</button>
-      </div>`;
-    box.querySelector('.cls-stage').scrollTop = 0;
-  };
-  const open = (key, step) => {
-    const u = byKey(key); if (!u) return false;
-    if (box.hidden) back = document.activeElement;
-    cur = u; steps = stepsOf(u); at = Math.max(0, steps.indexOf(step));
-    if (!steps.length) return false;
-    draw();
-    box.hidden = false; document.body.classList.add('cls-open');
-    history.replaceState(null, '', `#class-${unitKey(u)}`);
-    (box.querySelector('.cls-steps [aria-current]') || box).focus();
-    return true;
-  };
-  const close = () => {
-    if (box.hidden) return;
-    if (canSay) speechSynthesis.cancel();
-    if (document.fullscreenElement) document.exitFullscreen();
-    box.hidden = true; document.body.classList.remove('cls-open');
-    history.replaceState(null, '', location.pathname + location.search + (V === 'units' ? `#u${unitKey(cur)}` : ''));
-    if (back && back.focus) back.focus();
-  };
-  const go = (d) => { const n = at + d; if (n < 0 || n >= steps.length) return; at = n; draw(); box.querySelector('.cls-steps [aria-current]').focus(); };
-
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-class]'); if (b) open(b.dataset.class); });
-  box.addEventListener('click', (e) => {
-    const t = e.target;
-    const b = t.closest('button');
-    const hidden = t.closest('.cls-ex .hide');
-    if (hidden && !t.closest('.say')) { hidden.classList.remove('hide'); return; } // 가린 칸을 누르면 그 칸만 보여요
-    if (!b) return;
-    if (b.dataset.step) { at = Number(b.dataset.step); draw(); box.querySelector('.cls-steps [aria-current]').focus(); }
-    else if (b.dataset.go) go(Number(b.dataset.go));
-    else if ('unit' in b.dataset && b.dataset.unit) open(b.dataset.unit, steps[at]);
-    else if ('close' in b.dataset) close();
-    else if ('full' in b.dataset) { if (document.fullscreenElement) document.exitFullscreen(); else box.requestFullscreen().catch(() => {}); }
-    else if (b.dataset.say) say(b.dataset.say);
-    else if (b.dataset.hide) {
-      const on = b.getAttribute('aria-pressed') !== 'true';
-      b.setAttribute('aria-pressed', String(on));
-      box.querySelectorAll('.cls-ex .' + b.dataset.hide).forEach((c) => c.classList.toggle('hide', on));
+  const crcT = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc32 = (u8) => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = crcT[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function makeZip(files) { // files: [{name, data: Uint8Array}]
+    const enc = new TextEncoder(), parts = [], central = [];
+    const d = new Date(), time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1),
+      date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    let off = 0;
+    for (const f of files) {
+      const nm = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+      const h = new DataView(new ArrayBuffer(30));
+      [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [8, 0, 2], [10, time, 2], [12, date, 2], [14, crc, 4], [18, sz, 4], [22, sz, 4], [26, nm.length, 2], [28, 0, 2]]
+        .forEach(([o, v, n]) => n === 4 ? h.setUint32(o, v, true) : h.setUint16(o, v, true));
+      const c = new DataView(new ArrayBuffer(46));
+      [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [10, 0, 2], [12, time, 2], [14, date, 2], [16, crc, 4], [20, sz, 4], [24, sz, 4],
+       [28, nm.length, 2], [30, 0, 2], [32, 0, 2], [34, 0, 2], [36, 0, 2], [38, 0, 4], [42, off, 4]]
+        .forEach(([o, v, n]) => n === 4 ? c.setUint32(o, v, true) : c.setUint16(o, v, true));
+      parts.push(h, nm, f.data); central.push(c, nm);
+      off += 30 + nm.length + sz;
+    }
+    const csz = central.reduce((n, x) => n + x.byteLength, 0);
+    const e = new DataView(new ArrayBuffer(22));
+    [[0, 0x06054b50, 4], [4, 0, 2], [6, 0, 2], [8, files.length, 2], [10, files.length, 2], [12, csz, 4], [16, off, 4], [20, 0, 2]]
+      .forEach(([o, v, n]) => n === 4 ? e.setUint32(o, v, true) : e.setUint16(o, v, true));
+    return new Blob([...parts, ...central, e], { type: 'application/zip' });
+  }
+  const safe = (t) => String(t).replace(/[\\/:*?"<>|]/g, '').trim();
+  async function zipDownload(btn, zipName, sheets) {
+    const label = btn.innerHTML; btn.disabled = true;
+    try {
+      const used = new Set(), files = [];
+      for (const [i, s] of sheets.entries()) {
+        btn.textContent = `묶는 중… ${i + 1}/${sheets.length}`;
+        const r = await fetch(sheetHref(s)); if (!r.ok) throw new Error(s.file);
+        let nm = s.file.split('/').pop(), n = 2;
+        while (used.has(nm)) nm = nm.replace(/(\.[^.]+)?$/, ` (${n++})$1`);
+        used.add(nm); files.push({ name: nm, data: new Uint8Array(await r.arrayBuffer()) });
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(makeZip(files)); a.download = safe(zipName) + '.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      btn.innerHTML = label;
+    } catch (err) {
+      btn.textContent = '받지 못했어요. 파일을 하나씩 받아 주세요.';
+      setTimeout(() => { btn.innerHTML = label; }, 3000);
+    } finally { btn.disabled = false; }
+  }
+  document.addEventListener('click', (e) => {
+    const z = e.target.closest('[data-zip]');
+    if (z && !z.disabled) {
+      const k = z.dataset.zip;
+      if (k[0] === '*') { // 워크시트 보기: 지금 보이는 종류
+        const kind = k.slice(1);
+        const list = GRADE.units.flatMap((u) => u.sheets).filter((s) => !kind || s.kind === kind);
+        zipDownload(z, `${G}학년 영어 ${kind ? KIND[kind] : '워크시트·PPT'} 모음`, list);
+      } else {
+        const u = GRADE.units.find((x) => String(unitKey(x)) === k);
+        if (u) zipDownload(z, `${G}학년 영어 ${unitLabel(u)} ${u.title}`, u.sheets);
+      }
+      return;
+    }
+    const l = e.target.closest('[data-link]');
+    if (l) {
+      const url = `${location.origin}${location.pathname}?g=${G}#${l.dataset.link}`;
+      const done = () => { l.textContent = '복사됨 ✓'; l.classList.add('ok'); setTimeout(() => { l.textContent = '🔗 링크 복사'; l.classList.remove('ok'); }, 1500); };
+      const fallback = () => { const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
     }
   });
-  document.addEventListener('keydown', (e) => {
-    if (box.hidden || document.querySelector('dialog[open]')) return;
-    if (e.key === 'Escape' && !document.fullscreenElement) { e.preventDefault(); close(); }
-    else if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(1); }
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
-  });
-  const fromHash = () => { const m = location.hash.match(/^#class-(.+)$/); if (m) open(decodeURIComponent(m[1])); };
-  fromHash();
-  addEventListener('hashchange', fromHash);
 }
 </script>
 </body>
