@@ -212,10 +212,11 @@
   }
   @media (max-width: 900px) { .promo .msg .pre { display: none; } }
   @media (max-width: 1100px) { .promo .msg .lg { display: none; } }
-  @media (max-width: 560px) {
+  @media (max-width: 900px) {
     .promo .msg { flex-basis: 100%; }
     .promo .cta { width: 100%; } .promo .cta a { flex: 1; justify-content: center; padding: 0 8px; }
   }
+  @media (max-width: 560px) { .promo .msg .sep { display: none; } .promo .msg .use { display: block; } }
 
   .grades { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 14px; background: #fff; border: 2px solid var(--line); border-radius: 999px; }
   .grades a { padding: 8px 22px; border-radius: 999px; font-family: var(--display); font-size: 1.15rem; color: var(--muted); text-decoration: none; }
@@ -396,7 +397,7 @@
   <div class="inner">
     <span class="logo">초마클<small>(초등영어마스터클래스)</small></span>
     <p class="msg"><span class="l1"><span class="pre">수업시간에 바로 활용할 수 있는 </span><b class="hook">AI기반 영어말하기 <span class="nw">튜터 시스템!</span></b></span>
-      <span class="l2"><b>우리 반에 맞는 표현을 내가 직접 디자인</b> · <span class="lg">출판사 상관없이 </span>5~6학년</span></p>
+      <span class="l2"><b>우리 반에 맞는 표현을 내가 직접 디자인</b><span class="sep"> · </span><span class="use"><span class="lg">출판사 상관없이 </span>5, 6학년 어느 교실에서나 활용 가능</span></span></p>
     <div class="cta">
       <a class="main" id="promo-site" href="#" target="_blank" rel="noopener">둘러보기</a>
       <a class="ghost" id="promo-video" href="#" target="_blank" rel="noopener">수업 영상</a>
